@@ -10,6 +10,24 @@ will, going to, can, should, must · preguntas, in/on/at y comparativos · conec
 much/many) · pronombres y posesivos · present perfect · superlativos, adverbios y
 too/enough · orden de las palabras y puntuación · repaso general.
 
+## Qué incluye cada día
+
+Cinco pasos: **vocabulario** (20 tarjetas), **gramática** (explicación, 3 ejemplos y
+5 ejercicios corregidos al instante), **lectura** (texto original con glosario tocable
+y 4 preguntas), **escritura** (tema, contador, autorrevisión y texto modelo) y
+**examen** del día.
+
+El examen son 12 preguntas de vocabulario y gramática que se generan a partir del
+contenido de ese día: se aprueba con 9 aciertos, cada intento cambia las preguntas y
+el orden de las opciones, se guarda la mejor nota y lo que falles pasa solo a tu
+lista de repaso. Los cuatro primeros pasos marcan el día como completado; el examen
+es aparte y añade la marca 🎓.
+
+En **Repaso** hay tres pestañas: *Tarjetas* (sesiones libres de 10, 20, 40 o todas las
+palabras, de cualquier día o solo las pendientes, en inglés → español, al revés o
+mezcladas), *Palabras* (las que marcaste «Repasar») y *Ejercicios* (los que fallaste,
+en la lección o en un examen).
+
 ## Cómo abrirla
 
 Abre `index.html` con doble clic en cualquier navegador moderno. No necesita
@@ -57,4 +75,6 @@ No hay que tocar nada más: las pantallas de inicio, plan, repaso y progreso
 leen la longitud de `CURSO` y se ajustan solas. El plan se agrupa en semanas de
 siete días automáticamente, así que un día 15 abriría una «Semana 3». Las claves del `glosario` deben
 ir en minúsculas y ser una sola palabra; la app las busca dentro del texto.
-El paso de escritura se marca como completo al llegar a `minPalabras`.
+El paso de escritura se marca como completo al llegar a `minPalabras`. El examen no
+hay que escribirlo: se genera solo a partir del vocabulario y de los ejercicios de
+gramática que pongas en el día.

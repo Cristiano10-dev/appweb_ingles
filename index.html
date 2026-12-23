@@ -229,13 +229,16 @@ html[data-theme="dark"] .btn:hover{filter:brightness(1.12)}
 .day-item .go{color:var(--text-soft);font-size:1.2rem;flex:none}
 
 /* Pasos de la lección */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-bottom:1rem}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:.3rem;margin-bottom:1rem}
 .step-btn{
   background:var(--bg-elev);border:1px solid var(--line);
   border-radius:var(--r-m);padding:.5rem .2rem;cursor:pointer;
-  font-size:.74rem;font-weight:700;color:var(--text-soft);
-  display:flex;flex-direction:column;align-items:center;gap:3px;min-height:58px;
+  font-size:.69rem;font-weight:700;color:var(--text-soft);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-height:58px;line-height:1.15;text-align:center;overflow-wrap:anywhere;
 }
+.step-btn.step-examen{border-style:dashed}
+.step-btn.step-examen.done,.step-btn.step-examen[aria-selected="true"]{border-style:solid}
 .step-btn .ico{font-size:1.1rem;line-height:1}
 .step-btn[aria-selected="true"]{background:var(--primary);color:var(--primary-ink);border-color:transparent}
 .step-btn.done{border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
@@ -268,6 +271,36 @@ html[data-theme="dark"] .btn:hover{filter:brightness(1.12)}
 .opt.is-ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
 .opt.is-bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:700}
 .opt[disabled]{cursor:default;opacity:1}
+.opt.is-sel{background:var(--primary-soft);border-color:var(--primary);color:var(--primary);font-weight:700}
+.nota{
+  display:inline-flex;align-items:baseline;justify-content:center;gap:.1rem;
+  font-size:3rem;font-weight:800;line-height:1;
+  padding:1rem 1.6rem;border-radius:var(--r-l);
+}
+.nota span{font-size:1.3rem;font-weight:700;opacity:.75}
+.nota-ok{background:var(--ok-soft);color:var(--ok)}
+.nota-bad{background:var(--warn-soft);color:var(--warn)}
+
+/* Control segmentado del repaso */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem;background:var(--bg-soft);
+  border:1px solid var(--line);border-radius:var(--r-pill);padding:.25rem;margin-bottom:1rem}
+.seg-btn{background:none;border:0;border-radius:var(--r-pill);padding:.55rem .3rem;
+  min-height:44px;cursor:pointer;font-weight:650;font-size:.9rem;color:var(--text-soft)}
+.seg-btn[aria-selected="true"]{background:var(--bg-elev);color:var(--text);box-shadow:var(--shadow-sm)}
+.seg-n{display:inline-block;min-width:1.4em;padding:0 .3em;border-radius:var(--r-pill);
+  background:var(--primary-soft);color:var(--primary);font-size:.78rem}
+.seg-btn[aria-selected="true"] .seg-n{background:var(--primary);color:var(--primary-ink)}
+
+/* Campos de formulario */
+.campo{margin-bottom:.8rem}
+.campo label{display:block;font-weight:650;font-size:.9rem;margin-bottom:.3rem}
+select{
+  width:100%;min-height:48px;padding:.6rem .7rem;font:inherit;font-size:1rem;
+  color:var(--text);background:var(--bg-elev);
+  border:1px solid var(--line-strong);border-radius:var(--r-m);
+}
+select:focus{border-color:var(--primary)}
+
 .feedback{margin-top:.6rem;padding:.65rem .8rem;border-radius:var(--r-s);font-size:.93rem}
 .feedback.ok{background:var(--ok-soft);color:var(--ok)}
 .feedback.bad{background:var(--bad-soft);color:var(--bad)}
@@ -373,6 +406,11 @@ dialog::backdrop{background:rgba(5,10,18,.55)}
   .stats{grid-template-columns:repeat(4,1fr)}
   .glossbox{bottom:1.2rem}
   h1{font-size:1.8rem}
+}
+@media (max-width:359px){
+  /* En pantallas muy estrechas las cinco pestañas necesitan letra algo menor */
+  .step-btn{font-size:.62rem}
+  .seg-btn{font-size:.82rem}
 }
 @media (max-width:899px){
   .brand span.full{display:none}
@@ -1755,11 +1793,17 @@ const $  = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.prototype.slice.call(r.querySelectorAll(s));
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const PASOS = [
-  {id:"vocab",    ico:"🃏", nombre:"Vocabulario"},
-  {id:"gramatica",ico:"🧩", nombre:"Gramática"},
+  {id:"vocab",    ico:"🃏", nombre:"Vocabulario", corto:"Vocab."},
+  {id:"gramatica",ico:"🧩", nombre:"Gramática", corto:"Gramát."},
   {id:"lectura",  ico:"📖", nombre:"Lectura"},
-  {id:"escritura",ico:"✍️", nombre:"Escritura"}
+  {id:"escritura",ico:"✍️", nombre:"Escritura"},
+  {id:"examen",   ico:"🎓", nombre:"Examen"}
 ];
+/* Los cuatro pasos de contenido: son los que marcan el día como completado.
+   El examen es un quinto paso aparte, con su propia nota. */
+const PASOS_DIA = PASOS.filter(p => p.id !== "examen");
+const EXAMEN_PREGUNTAS = 12;
+const EXAMEN_APROBADO = 0.7;
 const SECCIONES = [
   {id:"inicio",   ico:"🏠", nombre:"Inicio"},
   {id:"plan",     ico:"🗓️", nombre:"Plan"},
@@ -1822,6 +1866,8 @@ function estadoNuevo(){
     ejercicios: {},  // "3:g:0" -> {ok, primero, superado}
     textos: {},      // "3" -> {texto, palabras, fecha}
     checklist: {},   // "3:2" -> true
+    examenes: {},    // "3" -> {mejor, total, intentos, fecha, aprobado}
+    fallosExamen: {},// "3:g:1" -> true (fallado en un examen, pendiente de repaso)
     racha: { dias: 0, ultima: null }
   };
 }
@@ -1845,15 +1891,16 @@ function guardar(){
 
 /* ---------- consultas sobre el estado ---------- */
 const pasoHecho = (d, p) => S.pasos[d+":"+p] === true;
-const diaHecho  = d => PASOS.every(p => pasoHecho(d, p.id));
+const diaHecho  = d => PASOS_DIA.every(p => pasoHecho(d, p.id));
 const diasHechos = () => CURSO.filter(l => diaHecho(l.dia)).length;
 function primerDiaPendiente(){
   for (let i=1; i<=CURSO.length; i++) if (!diaHecho(i)) return i;
   return CURSO.length;
 }
 function primerPasoPendiente(d){
-  const p = PASOS.find(p => !pasoHecho(d, p.id));
-  return p ? p.id : PASOS[0].id;
+  const p = PASOS_DIA.find(p => !pasoHecho(d, p.id));
+  if (p) return p.id;
+  return examenAprobado(d) ? PASOS_DIA[0].id : "examen";
 }
 function semanas(){
   const out = [];
@@ -1879,6 +1926,20 @@ function completarPaso(d, p){
   guardar();
   return completo;
 }
+function examenDe(d){ return S.examenes ? S.examenes[d] : null; }
+function examenAprobado(d){ const e = examenDe(d); return !!(e && e.aprobado); }
+/* el día completado más reciente cuyo examen todavía no está aprobado */
+function diaExamenPendiente(){
+  for (let i = CURSO.length; i >= 1; i--) if (diaHecho(i) && !examenAprobado(i)) return i;
+  return 0;
+}
+function examenesAprobados(){ return CURSO.filter(l => examenAprobado(l.dia)).length; }
+function notaMedia(){
+  const notas = CURSO.map(l => examenDe(l.dia)).filter(Boolean);
+  if (!notas.length) return null;
+  const suma = notas.reduce((a, e) => a + (e.mejor / e.total), 0);
+  return Math.round(suma * 100 / notas.length);
+}
 function palabrasAprendidas(){
   return Object.keys(S.vocab).filter(k => S.vocab[k] === "sabe").length;
 }
@@ -1892,16 +1953,21 @@ function listaRepaso(){
   return out.sort((a,b) => a.d - b.d || a.i - b.i);
 }
 function erroresRepaso(){
-  const out = [];
-  Object.keys(S.ejercicios).forEach(k => {
-    const r = S.ejercicios[k];
-    if (!r || r.primero !== false || r.superado) return;
+  const out = [], vistos = {};
+  const anadir = function(k){
+    if (vistos[k]) return;
+    vistos[k] = true;
     const p = k.split(":"), d = +p[0], tipo = p[1], i = +p[2];
     const l = dia(d);
     if (!l) return;
     const ej = tipo === "g" ? l.gramatica.ejercicios[i] : l.lectura.preguntas[i];
     if (ej) out.push({clave:k, d:d, tipo:tipo, i:i, ej:ej});
+  };
+  Object.keys(S.ejercicios).forEach(k => {
+    const r = S.ejercicios[k];
+    if (r && r.primero === false && !r.superado) anadir(k);
   });
+  Object.keys(S.fallosExamen || {}).forEach(k => { if (S.fallosExamen[k]) anadir(k); });
   return out.sort((a,b) => a.d - b.d || a.tipo.localeCompare(b.tipo) || a.i - b.i);
 }
 function estadisticas(){
@@ -1985,7 +2051,8 @@ function pintarInicio(){
   const hechos = diasHechos();
   const todo = hechos === CURSO.length;
   const pendiente = primerPasoPendiente(d);
-  const hechosHoy = PASOS.filter(p => pasoHecho(d, p.id)).length;
+  const hechosHoy = PASOS_DIA.filter(p => pasoHecho(d, p.id)).length;
+  const dExamen = diaExamenPendiente();
   const st = estadisticas();
 
   $("#screen-inicio").innerHTML =
@@ -2023,7 +2090,7 @@ function pintarInicio(){
     '<div class="card">' +
       '<p class="eyebrow">Sesión de hoy</p>' +
       '<p class="small muted" style="margin-bottom:.7rem">' + hechosHoy + ' de 4 pasos listos · unos 30 minutos por paso</p>' +
-      PASOS.map(p =>
+      PASOS_DIA.map(p =>
         '<div style="display:flex;align-items:center;gap:.6rem;padding:.35rem 0">' +
           '<span aria-hidden="true" style="font-size:1.1rem">' + p.ico + "</span>" +
           '<span style="flex:1">' + p.nombre + "</span>" +
@@ -2032,8 +2099,22 @@ function pintarInicio(){
         "</div>").join("") +
     "</div>") +
 
+    (dExamen ?
+      '<div class="card">' +
+        '<p class="eyebrow">Examen pendiente</p>' +
+        '<p style="margin-bottom:.7rem"><b>Día ' + dExamen + ": " + esc(dia(dExamen).titulo) + "</b><br>" +
+        '<span class="small muted">Terminaste los 4 pasos. Pon a prueba lo aprendido con ' +
+        EXAMEN_PREGUNTAS + " preguntas de vocabulario y gramática" +
+        (examenDe(dExamen) ? ". Mejor nota hasta ahora: <b>" + examenDe(dExamen).mejor +
+          " de " + examenDe(dExamen).total + "</b>" : "") + ".</span></p>" +
+        '<button class="btn btn-ok btn-block" type="button" data-accion="ir-examen" data-examen-dia="' + dExamen + '">' +
+        (examenDe(dExamen) ? "🎓 Repetir el examen del día " : "🎓 Hacer el examen del día ") + dExamen + "</button>" +
+      "</div>" : "") +
+
+    (todo && !dExamen ? "" :
     '<button class="btn btn-primary btn-block" type="button" data-accion="continuar">' +
-      (todo ? "Repasar el día 7" : (hechosHoy ? "Continuar el día " + d : "Empezar el día " + d)) + "</button>" +
+      (todo ? "Repasar el día " + CURSO.length
+            : (hechosHoy ? "Continuar el día " + d : "Empezar el día " + d)) + "</button>") +
 
     (st.porRepasar || erroresRepaso().length ?
       '<p class="center small muted" style="margin-top:1rem">Tienes ' + plural(st.porRepasar, "palabra", "palabras") +
@@ -2055,11 +2136,15 @@ function pintarPlan(){
           sem[0].dia + " a " + sem[sem.length-1].dia + "</span></h2>" : "") +
       sem.map(l => {
       const hecho = diaHecho(l.dia);
-      const n = PASOS.filter(p => pasoHecho(l.dia, p.id)).length;
+      const n = PASOS_DIA.filter(p => pasoHecho(l.dia, p.id)).length;
       return '<button class="day-item ' + (hecho ? "done" : "") + '" type="button" data-dia="' + l.dia + '">' +
         '<span class="num" aria-hidden="true">' + (hecho ? "✓" : l.dia) + "</span>" +
         '<span class="t"><b>Día ' + l.dia + ": " + esc(l.titulo) + "</b>" +
-        '<span>' + esc(l.foco) + " · " + (hecho ? "Completado" : n + " de 4 pasos") + "</span></span>" +
+        '<span>' + esc(l.foco) + " · " + (hecho ? "Completado" : n + " de 4 pasos") +
+        (examenDe(l.dia)
+          ? " · " + (examenAprobado(l.dia) ? "🎓 examen " : "examen ") +
+            examenDe(l.dia).mejor + "/" + examenDe(l.dia).total
+          : "") + "</span></span>" +
         '<span class="go" aria-hidden="true">›</span>' +
         '<span class="sr-only">Tema de escritura: ' + esc(l.escritura.tema) + "</span></button>";
       }).join("");
@@ -2074,16 +2159,20 @@ let palabrasVistas = {};   // palabras del glosario ya tocadas (solo esta sesió
 function pintarLeccion(){
   const d = vista.dia, l = dia(d);
   if (!l) { ir("plan"); return; }
-  const cuerpo = ({vocab:pasoVocab, gramatica:pasoGramatica, lectura:pasoLectura, escritura:pasoEscritura})[vista.paso](l);
+  const render = {vocab:pasoVocab, gramatica:pasoGramatica, lectura:pasoLectura,
+                  escritura:pasoEscritura, examen:pasoExamen}[vista.paso] || pasoVocab;
+  const cuerpo = render(l);
 
   $("#screen-leccion").innerHTML =
     '<p class="eyebrow">Día ' + d + " de " + CURSO.length + "</p>" +
     '<h1 id="t-leccion">' + esc(l.titulo) + "</h1>" +
     '<div class="steps" role="tablist" aria-label="Pasos de la lección">' +
       PASOS.map(p =>
-        '<button class="step-btn ' + (pasoHecho(d, p.id) ? "done" : "") + '" type="button" role="tab" ' +
-        'aria-selected="' + (vista.paso === p.id ? "true" : "false") + '" data-paso="' + p.id + '">' +
-        '<span class="ico" aria-hidden="true">' + p.ico + "</span>" + p.nombre + "</button>").join("") +
+        '<button class="step-btn ' + (pasoHecho(d, p.id) ? "done" : "") +
+        (p.id === "examen" ? " step-examen" : "") + '" type="button" role="tab" ' +
+        'aria-selected="' + (vista.paso === p.id ? "true" : "false") + '" data-paso="' + p.id +
+        '" aria-label="Paso: ' + p.nombre + '">' +
+        '<span class="ico" aria-hidden="true">' + p.ico + "</span>" + (p.corto || p.nombre) + "</button>").join("") +
     "</div>" +
     '<div id="pasoBody">' + cuerpo + "</div>";
 
@@ -2286,6 +2375,234 @@ function mostrarGlosa(k){
   caja.hidden = false;
 }
 
+/* ============================================================
+   PASO 5: EXAMEN DEL DÍA
+   Las preguntas se generan a partir del contenido del día, así que
+   cualquier día nuevo que añadas a CURSO tendrá examen automáticamente.
+   ============================================================ */
+let examenActual = null;   // {dia, preguntas, respuestas, enviado}
+
+function barajar(lista){
+  const r = lista.slice();
+  for (let i = r.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = r[i]; r[i] = r[j]; r[j] = t;
+  }
+  return r;
+}
+/* "to wake up" -> "wake up";  "went (go)" -> "went" */
+function baseVocab(w){ return String(w).replace(/^to /, "").split(" (")[0].trim(); }
+function sirveParaHueco(v){
+  const b = baseVocab(v.w);
+  return b.indexOf("/") < 0 && new RegExp("\\b" + b.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i").test(v.e);
+}
+function conHueco(v){
+  const b = baseVocab(v.w);
+  return v.e.replace(new RegExp("\\b" + b.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i"), "____");
+}
+function creaPregunta(enunciado, correcta, distractores, meta){
+  const opciones = barajar([correcta].concat(distractores));
+  return { enunciado: enunciado, opciones: opciones, correcta: opciones.indexOf(correcta), meta: meta };
+}
+function generarExamen(d){
+  const l = dia(d);
+  const preguntas = [];
+  const libres = barajar(l.vocab.map((_, i) => i));
+  const usados = {};
+  const tomar = (n, filtro) => {
+    const out = [];
+    for (let k = 0; k < libres.length && out.length < n; k++) {
+      const i = libres[k];
+      if (usados[i]) continue;
+      if (filtro && !filtro(l.vocab[i])) continue;
+      usados[i] = true; out.push(i);
+    }
+    return out;
+  };
+  const otrasTrad = i => barajar(l.vocab.filter((_, k) => k !== i)).slice(0, 2).map(v => v.t);
+  const otrasPal  = i => barajar(l.vocab.filter((_, k) => k !== i)).slice(0, 2).map(v => v.w);
+  const otrasBase = i => barajar(l.vocab.filter((_, k) => k !== i && sirveParaHueco(l.vocab[k])))
+                          .slice(0, 2).map(v => baseVocab(v.w));
+
+  tomar(2, sirveParaHueco).forEach(i => {
+    const v = l.vocab[i];
+    preguntas.push(creaPregunta(
+      "Completa la frase: <i>" + esc(conHueco(v)) + "</i>",
+      baseVocab(v.w), otrasBase(i), {tipo:"vocab", dia:d, i:i}));
+  });
+  tomar(4).forEach(i => {
+    const v = l.vocab[i];
+    preguntas.push(creaPregunta("¿Qué significa <b>" + esc(v.w) + "</b>?",
+      v.t, otrasTrad(i), {tipo:"vocab", dia:d, i:i}));
+  });
+  tomar(3).forEach(i => {
+    const v = l.vocab[i];
+    preguntas.push(creaPregunta("¿Cómo se dice <b>" + esc(v.t) + "</b> en inglés?",
+      v.w, otrasPal(i), {tipo:"vocab", dia:d, i:i}));
+  });
+  barajar(l.gramatica.ejercicios.map((_, i) => i)).slice(0, 3).forEach(i => {
+    const e = l.gramatica.ejercicios[i];
+    preguntas.push(creaPregunta(
+      esc(e.q).replace(/___/g, '<span class="gap">____</span>'),
+      e.opciones[e.correcta],
+      e.opciones.filter((_, k) => k !== e.correcta).slice(0, 2),
+      {tipo:"gramatica", dia:d, i:i, exp:e.exp}));
+  });
+  /* si algún tipo no dio para tanto, se completa con traducciones */
+  while (preguntas.length < EXAMEN_PREGUNTAS) {
+    const extra = tomar(1);
+    if (!extra.length) break;
+    const v = l.vocab[extra[0]];
+    preguntas.push(creaPregunta("¿Qué significa <b>" + esc(v.w) + "</b>?",
+      v.t, otrasTrad(extra[0]), {tipo:"vocab", dia:d, i:extra[0]}));
+  }
+  return { dia: d, preguntas: barajar(preguntas).slice(0, EXAMEN_PREGUNTAS), respuestas: {}, enviado: false };
+}
+
+function pasoExamen(l){
+  if (!examenActual || examenActual.dia !== l.dia) examenActual = null;
+  const previo = examenDe(l.dia);
+  const faltan = PASOS_DIA.filter(p => !pasoHecho(l.dia, p.id));
+  let html = '<p class="eyebrow">Paso 5 · Examen del día ' + l.dia + "</p>";
+
+  if (!examenActual) {
+    html += '<div class="card">' +
+      "<h2>Examen de " + esc(l.titulo) + "</h2>" +
+      "<p>" + EXAMEN_PREGUNTAS + " preguntas de vocabulario y gramática del día. " +
+      "No hay pistas hasta el final: responde todas y entrega. Se aprueba con <b>" +
+      Math.ceil(EXAMEN_PREGUNTAS * EXAMEN_APROBADO) + " de " + EXAMEN_PREGUNTAS + "</b>.</p>" +
+      '<p class="small muted">Cada intento cambia las preguntas y el orden de las opciones. ' +
+      "Las palabras que falles pasan solas a tu lista de repaso.</p>" +
+      (faltan.length
+        ? '<div class="feedback bad" style="margin-bottom:.8rem"><b>Te faltan pasos del día</b>' +
+          "Puedes hacer el examen igual, pero primero conviene terminar: " +
+          faltan.map(p => esc(p.nombre.toLowerCase())).join(", ") + "." + "</div>"
+        : "") +
+      (previo
+        ? '<div class="feedback ' + (previo.aprobado ? "ok" : "bad") + '"><b>' +
+          (previo.aprobado ? "✓ Aprobado" : "Último intento no aprobado") +
+          "</b>Mejor nota: <b>" + previo.mejor + " de " + previo.total + "</b> (" +
+          Math.round(previo.mejor * 100 / previo.total) + "%) · " +
+          plural(previo.intentos, "intento", "intentos") + " · " + esc(previo.fecha) + "</div>"
+        : "") +
+      '<button class="btn btn-primary btn-block" style="margin-top:.8rem" type="button" data-accion="examen-empezar">' +
+      (previo ? "Repetir el examen" : "Empezar el examen") + "</button>" +
+      "</div>";
+    return html + navPasos(l, "examen");
+  }
+
+  const ex = examenActual;
+  const respondidas = Object.keys(ex.respuestas).length;
+
+  if (ex.enviado) {
+    const aciertos = ex.preguntas.filter((q, i) => ex.respuestas[i] === q.correcta).length;
+    const pct = Math.round(aciertos * 100 / ex.preguntas.length);
+    const aprobado = aciertos >= Math.ceil(ex.preguntas.length * EXAMEN_APROBADO);
+    html += '<div class="card center">' +
+      '<div class="nota ' + (aprobado ? "nota-ok" : "nota-bad") + '">' + aciertos + "<span>/" + ex.preguntas.length + "</span></div>" +
+      "<h2 style=\"margin:.6rem 0 .2rem\">" + (aprobado ? "¡Aprobado! 🎓" : "Casi: repasa y vuelve") + "</h2>" +
+      '<p class="muted">Has acertado el ' + pct + "% de las preguntas.</p>" +
+      (aprobado ? "" : '<p class="small muted">Necesitas ' + Math.ceil(ex.preguntas.length * EXAMEN_APROBADO) +
+        " aciertos para aprobar. Lo que fallaste ya está en tu <b>Repaso</b>.</p>") +
+      '<div class="btn-row" style="margin-top:.8rem">' +
+        '<button class="btn btn-ghost" type="button" data-accion="examen-empezar">Repetir el examen</button>' +
+        '<button class="btn btn-primary" type="button" data-nav="plan">Ir al plan</button>' +
+      "</div></div>" +
+      '<h2 style="margin-top:1.3rem">Revisión de tus respuestas</h2>';
+  } else {
+    html += '<div class="card-tight" style="margin-bottom:.9rem">' +
+      '<div class="bar"><i style="width:' + Math.round(respondidas * 100 / ex.preguntas.length) + '%"></i></div>' +
+      '<p class="small muted center" style="margin:.4rem 0 0">Respondidas ' + respondidas +
+      " de " + ex.preguntas.length + "</p></div>";
+  }
+
+  html += ex.preguntas.map((q, i) => {
+    const elegida = ex.respuestas[i];
+    const acierto = elegida === q.correcta;
+    return '<div class="q" data-eq="' + i + '">' +
+      '<p class="qt">' + (i+1) + ". " + q.enunciado + "</p>" +
+      '<div class="opts">' + q.opciones.map((o, k) => {
+        let cls = "opt";
+        if (ex.enviado) {
+          if (k === q.correcta) cls += " is-ok";
+          else if (elegida === k) cls += " is-bad";
+        } else if (elegida === k) cls += " is-sel";
+        return '<button type="button" class="' + cls + '" data-ex="' + i + "|" + k + '"' +
+          (ex.enviado ? " disabled" : "") + ">" +
+          '<span class="mark" aria-hidden="true">' + String.fromCharCode(65+k) + "</span><span>" +
+          esc(o) + "</span></button>";
+      }).join("") + "</div>" +
+      (ex.enviado
+        ? '<div class="feedback ' + (acierto ? "ok" : "bad") + '"><b>' +
+          (acierto ? "✓ Correcto" : (elegida === undefined ? "Sin responder. " : "") +
+            "Respuesta correcta: " + esc(q.opciones[q.correcta])) + "</b>" +
+          (q.meta.exp ? q.meta.exp : "") + "</div>"
+        : "") +
+      "</div>";
+  }).join("");
+
+  if (!ex.enviado) {
+    html += '<button class="btn btn-primary btn-block" style="margin-top:1rem" type="button" data-accion="examen-entregar"' +
+      (respondidas < ex.preguntas.length ? " disabled" : "") + ">" +
+      (respondidas < ex.preguntas.length
+        ? "Faltan " + plural(ex.preguntas.length - respondidas, "pregunta", "preguntas")
+        : "Entregar examen") + "</button>";
+  }
+  return html + navPasos(l, "examen");
+}
+
+function responderExamen(i, k){
+  if (!examenActual || examenActual.enviado) return;
+  examenActual.respuestas[i] = k;
+  const zona = $("#pasoBody");
+  const foco = document.activeElement ? document.activeElement.dataset.ex : null;
+  zona.innerHTML = pasoExamen(dia(vista.dia));
+  if (foco) { const b = $('[data-ex="' + foco + '"]'); if (b) b.focus({preventScroll:true}); }
+}
+
+function entregarExamen(){
+  const ex = examenActual;
+  if (!ex || ex.enviado) return;
+  ex.enviado = true;
+  const aciertos = ex.preguntas.filter((q, i) => ex.respuestas[i] === q.correcta).length;
+  const total = ex.preguntas.length;
+  const aprobado = aciertos >= Math.ceil(total * EXAMEN_APROBADO);
+  const previo = examenDe(ex.dia);
+  S.examenes[ex.dia] = {
+    mejor: previo ? Math.max(previo.mejor, aciertos) : aciertos,
+    total: total,
+    intentos: (previo ? previo.intentos : 0) + 1,
+    fecha: new Date().toLocaleDateString("es"),
+    aprobado: aprobado || (previo ? previo.aprobado : false)
+  };
+  if (S.examenes[ex.dia].aprobado) S.pasos[ex.dia + ":examen"] = true;
+
+  /* lo fallado vuelve al repaso */
+  ex.preguntas.forEach((q, i) => {
+    if (ex.respuestas[i] === q.correcta) return;
+    if (q.meta.tipo === "vocab") {
+      S.vocab[q.meta.dia + ":" + q.meta.i] = "repasar";
+    } else if (q.meta.tipo === "gramatica") {
+      const clave = q.meta.dia + ":g:" + q.meta.i;
+      if (S.ejercicios[clave]) {
+        /* ya lo hizo en la lección: vuelve a la lista de repaso sin tocar su estadística */
+        S.ejercicios[clave].superado = false;
+      } else {
+        /* todavía no lo ha hecho en la lección: se guarda aparte para no
+           dejarlo respondido de antemano ni falsear el porcentaje de aciertos */
+        S.fallosExamen = S.fallosExamen || {};
+        S.fallosExamen[clave] = true;
+      }
+    }
+  });
+  guardar();
+  $("#pasoBody").innerHTML = pasoExamen(dia(vista.dia));
+  $$(".step-btn").forEach(b => { if (b.dataset.paso === "examen" && aprobado) b.classList.add("done"); });
+  window.scrollTo({top: 0});
+  toast(aprobado ? "🎓 ¡Examen aprobado! " + aciertos + "/" + total
+                 : "Examen entregado: " + aciertos + "/" + total);
+}
+
 /* ---------- paso 4: escritura ---------- */
 function pasoEscritura(l){
   const w = l.escritura;
@@ -2359,45 +2676,173 @@ function festejarDia(d){
 /* ============================================================
    PANTALLA: REPASO
    ============================================================ */
+let repasoTab = "tarjetas";
+let mazo = null;   // {cartas, i, revelada, direccion, hechas, sabidas}
+
+function cartasDisponibles(origen){
+  const out = [];
+  CURSO.forEach(l => l.vocab.forEach((v, i) => {
+    const clave = l.dia + ":" + i, estado = S.vocab[clave];
+    if (origen === "repasar" && estado !== "repasar") return;
+    if (origen === "pendientes" && estado) return;
+    if (origen.indexOf("dia-") === 0 && l.dia !== +origen.slice(4)) return;
+    out.push({clave: clave, d: l.dia, i: i, v: v, estado: estado});
+  }));
+  return out;
+}
+
 function pintarRepaso(){
   const palabras = listaRepaso();
   const fallos = erroresRepaso();
-  let html = '<p class="eyebrow">Repaso</p><h1 id="t-repaso">Lo que te costó</h1>' +
-    '<p class="muted">Aquí se juntan las palabras que marcaste como «Repasar» y los ejercicios que fallaste, de todos los días.</p>';
-
-  html += '<h2 style="margin-top:1.2rem">🃏 Palabras por repasar (' + palabras.length + ")</h2>";
-  if (!palabras.length) {
-    html += '<div class="card empty"><span class="big" aria-hidden="true">✨</span>No tienes palabras pendientes. ' +
-      "Cuando marques una tarjeta como «Repasar», aparecerá aquí.</div>";
-  } else {
-    html += palabras.map(p =>
-      '<div class="card card-tight">' +
-        '<div style="display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap">' +
-          '<b style="font-size:1.15rem">' + esc(p.item.w) + "</b>" +
-          '<span style="color:var(--primary);font-weight:650">' + esc(p.item.t) + "</span>" +
-          '<span class="chip" style="margin-left:auto">Día ' + p.d + "</span>" +
-        "</div>" +
-        '<p class="ex" style="font-family:var(--ff-read);font-style:italic;margin:.4rem 0 .1rem">“' + esc(p.item.e) + "”</p>" +
-        '<p class="small muted" style="margin:0 0 .6rem">' + esc(p.item.et) + "</p>" +
-        '<button class="btn btn-ok btn-sm" type="button" data-accion="ya-la-se" data-clave="' + p.clave + '">👍 Ya la sé</button>' +
-      "</div>").join("");
-  }
-
-  html += '<h2 style="margin-top:1.4rem">🧩 Ejercicios fallados (' + fallos.length + ")</h2>";
-  if (!fallos.length) {
-    html += '<div class="card empty"><span class="big" aria-hidden="true">🎯</span>No hay ejercicios fallados. ' +
-      "Si fallas alguno, podrás repetirlo aquí.</div>";
-  } else {
-    html += '<p class="small muted">Vuelve a intentarlo. Si aciertas, el ejercicio sale de la lista (tu porcentaje de aciertos no cambia).</p>' +
-      '<div id="repasoEj">' + fallos.map(f => bloqueRepaso(f)).join("") + "</div>";
-  }
+  const tabs = [
+    {id:"tarjetas",  nombre:"Tarjetas",   n:null},
+    {id:"palabras",  nombre:"Palabras",   n:palabras.length},
+    {id:"ejercicios",nombre:"Ejercicios", n:fallos.length}
+  ];
+  let html = '<p class="eyebrow">Repaso</p><h1 id="t-repaso">Practica lo que quieras</h1>' +
+    '<p class="muted">Entrena con tarjetas de cualquier día, o vuelve a lo que marcaste para repasar y a los ejercicios que fallaste.</p>' +
+    '<div class="seg" role="tablist" aria-label="Tipo de repaso">' +
+      tabs.map(t => '<button type="button" class="seg-btn" role="tab" aria-selected="' +
+        (repasoTab === t.id ? "true" : "false") + '" data-rtab="' + t.id + '">' + t.nombre +
+        (t.n !== null ? ' <span class="seg-n">' + t.n + "</span>" : "") + "</button>").join("") +
+    "</div><div id=\"repasoBody\">" + cuerpoRepaso(palabras, fallos) + "</div>";
   $("#screen-repaso").innerHTML = html;
+}
+
+function cuerpoRepaso(palabras, fallos){
+  if (repasoTab === "tarjetas") return cuerpoTarjetas();
+  if (repasoTab === "palabras") return cuerpoPalabras(palabras);
+  return cuerpoEjercicios(fallos);
+}
+
+/* ---------- tarjetas sueltas ---------- */
+function cuerpoTarjetas(){
+  if (mazo) return reproductorMazo();
+  const total = cartasDisponibles("todas").length;
+  const porRepasar = cartasDisponibles("repasar").length;
+  const pendientes = cartasDisponibles("pendientes").length;
+  return '<div class="card">' +
+    '<h2 style="margin-bottom:.8rem">Sesión de tarjetas</h2>' +
+    '<div class="campo"><label for="mzOrigen">Qué palabras</label>' +
+      '<select id="mzOrigen">' +
+        '<option value="todas">Todas las palabras (' + total + ")</option>" +
+        '<option value="repasar"' + (porRepasar ? "" : " disabled") + ">Solo las marcadas para repasar (" + porRepasar + ")</option>" +
+        '<option value="pendientes"' + (pendientes ? "" : " disabled") + ">Las que aún no he marcado (" + pendientes + ")</option>" +
+        CURSO.map(l => '<option value="dia-' + l.dia + '">Día ' + l.dia + " · " + esc(l.titulo) + "</option>").join("") +
+      "</select></div>" +
+    '<div class="campo"><label for="mzDir">Dirección</label>' +
+      '<select id="mzDir">' +
+        '<option value="en-es">Inglés → español</option>' +
+        '<option value="es-en">Español → inglés</option>' +
+        '<option value="mix">Mezclada</option>' +
+      "</select></div>" +
+    '<div class="campo"><label for="mzN">Cuántas tarjetas</label>' +
+      '<select id="mzN"><option value="10">10</option><option value="20" selected>20</option>' +
+        '<option value="40">40</option><option value="0">Todas</option></select></div>' +
+    '<button class="btn btn-primary btn-block" style="margin-top:.4rem" type="button" data-accion="mazo-empezar">Empezar</button>' +
+    '<p class="small muted" style="margin:.8rem 0 0">Las tarjetas salen en orden aleatorio. Lo que marques aquí ' +
+      "cuenta igual que en la lección: suma a tus palabras aprendidas o a tu lista de repaso.</p>" +
+    "</div>";
+}
+function empezarMazo(){
+  const origen = $("#mzOrigen").value, dir = $("#mzDir").value, n = +$("#mzN").value;
+  let cartas = barajar(cartasDisponibles(origen));
+  if (n > 0) cartas = cartas.slice(0, n);
+  if (!cartas.length) { toast("No hay tarjetas en ese grupo"); return; }
+  mazo = { cartas: cartas, i: 0, revelada: false, direccion: dir, hechas: 0, sabidas: 0 };
+  refrescarRepasoBody();
+}
+function reproductorMazo(){
+  if (mazo.i >= mazo.cartas.length) {
+    const pct = Math.round(mazo.sabidas * 100 / mazo.cartas.length);
+    return '<div class="card center">' +
+      '<div class="nota ' + (pct >= 70 ? "nota-ok" : "nota-bad") + '">' + mazo.sabidas +
+        "<span>/" + mazo.cartas.length + "</span></div>" +
+      "<h2 style=\"margin:.6rem 0 .2rem\">Sesión terminada</h2>" +
+      '<p class="muted">Sabías el ' + pct + "% de las tarjetas. Las demás están en tu lista de repaso.</p>" +
+      '<div class="btn-row" style="margin-top:.8rem">' +
+        '<button class="btn btn-primary" type="button" data-accion="mazo-otra">Otra sesión</button>' +
+        '<button class="btn btn-ghost" type="button" data-accion="mazo-salir">Salir</button>' +
+      "</div></div>";
+  }
+  const c = mazo.cartas[mazo.i];
+  const alReves = mazo.direccion === "es-en" ||
+    (mazo.direccion === "mix" && (mazo.i % 2 === 1));
+  const frente = alReves ? c.v.t : c.v.w;
+  const dorso  = alReves ? c.v.w : c.v.t;
+  return '<div class="card-tight" style="margin-bottom:.7rem">' +
+      '<div class="bar"><i style="width:' + Math.round(mazo.i * 100 / mazo.cartas.length) + '%"></i></div>' +
+      '<p class="small muted center" style="margin:.4rem 0 0">Tarjeta ' + (mazo.i + 1) + " de " + mazo.cartas.length +
+      " · día " + c.d + " · " + (alReves ? "español → inglés" : "inglés → español") + "</p></div>" +
+    '<div class="flash">' +
+      '<span class="word">' + esc(frente) + "</span>" +
+      (mazo.revelada
+        ? '<span class="tr">' + esc(dorso) + "</span>" +
+          '<p class="ex" style="margin:.4rem 0 0">“' + esc(c.v.e) + "”</p>" +
+          '<p class="ex-tr" style="margin:0">' + esc(c.v.et) + "</p>"
+        : '<p class="muted small" style="margin:0">¿Recuerdas qué significa?</p>') +
+    "</div>" +
+    '<div aria-live="polite" class="sr-only">' + (mazo.revelada ? esc(frente) + ": " + esc(dorso) : "") + "</div>" +
+    (mazo.revelada
+      ? '<div class="btn-row" style="margin-top:.8rem">' +
+          '<button class="btn btn-ok" type="button" data-accion="mazo-sabe">👍 La sé</button>' +
+          '<button class="btn btn-warn" type="button" data-accion="mazo-repasar">🔁 Repasar</button>' +
+        "</div>"
+      : '<button class="btn btn-primary btn-block" style="margin-top:.8rem" type="button" data-accion="mazo-revelar">Mostrar traducción</button>') +
+    '<button class="btn btn-ghost btn-sm btn-block" style="margin-top:.6rem" type="button" data-accion="mazo-salir">Terminar la sesión</button>';
+}
+function marcarMazo(valor){
+  const c = mazo.cartas[mazo.i];
+  S.vocab[c.clave] = valor;
+  if (valor === "sabe") mazo.sabidas++;
+  mazo.hechas++;
+  mazo.i++;
+  mazo.revelada = false;
+  guardar();
+  refrescarRepasoBody();
+}
+function refrescarRepasoBody(){
+  const zona = $("#repasoBody");
+  if (!zona) { pintarRepaso(); return; }
+  zona.innerHTML = cuerpoRepaso(listaRepaso(), erroresRepaso());
+  const foco = $("#repasoBody .btn-primary") || $("#repasoBody .btn-ok");
+  if (foco && mazo) foco.focus({preventScroll:true});
+}
+
+/* ---------- palabras marcadas ---------- */
+function cuerpoPalabras(palabras){
+  if (!palabras.length) {
+    return '<div class="card empty"><span class="big" aria-hidden="true">✨</span>No tienes palabras pendientes. ' +
+      "Cuando marques una tarjeta como «Repasar», aparecerá aquí.</div>";
+  }
+  return palabras.map(p =>
+    '<div class="card card-tight">' +
+      '<div style="display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap">' +
+        '<b style="font-size:1.15rem">' + esc(p.item.w) + "</b>" +
+        '<span style="color:var(--primary);font-weight:650">' + esc(p.item.t) + "</span>" +
+        '<span class="chip" style="margin-left:auto">Día ' + p.d + "</span>" +
+      "</div>" +
+      '<p class="ex" style="font-family:var(--ff-read);font-style:italic;margin:.4rem 0 .1rem">“' + esc(p.item.e) + "”</p>" +
+      '<p class="small muted" style="margin:0 0 .6rem">' + esc(p.item.et) + "</p>" +
+      '<button class="btn btn-ok btn-sm" type="button" data-accion="ya-la-se" data-clave="' + p.clave + '">👍 Ya la sé</button>' +
+    "</div>").join("");
+}
+
+/* ---------- ejercicios fallados ---------- */
+function cuerpoEjercicios(fallos){
+  if (!fallos.length) {
+    return '<div class="card empty"><span class="big" aria-hidden="true">🎯</span>No hay ejercicios fallados. ' +
+      "Si fallas alguno en la lección o en un examen, podrás repetirlo aquí.</div>";
+  }
+  return '<p class="small muted">Vuelve a intentarlo. Si aciertas, el ejercicio sale de la lista ' +
+    "(tu porcentaje de aciertos no cambia).</p>" +
+    '<div id="repasoEj">' + fallos.map(f => bloqueRepaso(f)).join("") + "</div>";
 }
 function bloqueRepaso(f){
   const estado = S.repasoTmp && S.repasoTmp[f.clave];
-  const titulo = "Día " + f.d + " · " + (f.tipo === "g" ? "Gramática" : "Lectura") + " · ";
+  const titulo = "Día " + f.d + " · " + (f.tipo === "g" ? "Gramática" : "Lectura");
   return '<div class="q" data-rq="' + f.clave + '">' +
-    '<p class="qt"><span class="chip chip-accent" style="margin-right:.4rem">' + esc(titulo.trim()) + "</span><br>" +
+    '<p class="qt"><span class="chip chip-accent" style="margin-right:.4rem">' + esc(titulo) + "</span><br>" +
       esc(f.ej.q).replace(/___/g, '<span class="gap">____</span>') + "</p>" +
     '<div class="opts">' + f.ej.opciones.map((o,k) =>
       '<button type="button" class="opt' + (estado !== undefined ? (k === f.ej.correcta ? " is-ok" : (estado === k ? " is-bad" : "")) : "") +
@@ -2419,13 +2864,13 @@ function responderRepaso(clave, k){
   S.repasoTmp = S.repasoTmp || {};
   S.repasoTmp[clave] = k;
   if (k === f.ej.correcta) {
-    S.ejercicios[clave].superado = true;
-    S.ejercicios[clave].ok = true;
+    if (S.ejercicios[clave]) { S.ejercicios[clave].superado = true; S.ejercicios[clave].ok = true; }
+    if (S.fallosExamen) delete S.fallosExamen[clave];
     guardar();
     const nodo = $('[data-rq="' + clave + '"]');
     if (nodo) nodo.outerHTML = bloqueRepaso(f);
     toast("¡Correcto! Sale de la lista de repaso ✓");
-    setTimeout(() => { if (vista.seccion === "repaso") pintarRepaso(); }, 1400);
+    setTimeout(() => { if (vista.seccion === "repaso" && repasoTab === "ejercicios") pintarRepaso(); }, 1400);
   } else {
     const nodo = $('[data-rq="' + clave + '"]');
     if (nodo) nodo.outerHTML = bloqueRepaso(f);
@@ -2447,6 +2892,12 @@ function pintarProgreso(){
       '<div class="stat"><span class="n">' + st.precision + '%</span><span class="l">Aciertos (' + st.aciertos + "/" + st.respondidos + ")</span></div>" +
       '<div class="stat"><span class="n">' + st.dias + "/" + CURSO.length + '</span><span class="l">Días completados</span></div>' +
       '<div class="stat"><span class="n">' + st.textos + '</span><span class="l">Textos guardados</span></div>' +
+    "</div>" +
+    '<div class="stats" style="margin-top:.7rem">' +
+      '<div class="stat"><span class="n">' + examenesAprobados() + "/" + CURSO.length +
+        '</span><span class="l">🎓 Exámenes aprobados</span></div>' +
+      '<div class="stat"><span class="n">' + (notaMedia() === null ? "—" : notaMedia() + "%") +
+        '</span><span class="l">Nota media</span></div>' +
     "</div>" +
     '<p class="small muted" style="margin:.8rem 0 0">🔥 Racha actual: <b>' + plural(rachaViva(), "día", "días") +
       '</b> · 🔁 Por repasar: <b>' + plural(st.porRepasar, "palabra", "palabras") +
@@ -2501,7 +2952,7 @@ function pintarProgreso(){
    EVENTOS (delegación)
    ============================================================ */
 document.addEventListener("click", function(ev){
-  const t = ev.target.closest("[data-nav],[data-dia],[data-paso],[data-accion],[data-resp],[data-rep],[data-kw]");
+  const t = ev.target.closest("[data-nav],[data-dia],[data-paso],[data-accion],[data-resp],[data-rep],[data-kw],[data-ex],[data-rtab]");
   if (!t) return;
 
   if (t.dataset.nav)  { ir(t.dataset.nav, {}); return; }
@@ -2510,6 +2961,8 @@ document.addEventListener("click", function(ev){
   if (t.dataset.kw)   { mostrarGlosa(t.dataset.kw); return; }
   if (t.dataset.resp) { const p = t.dataset.resp.split("|"); responder(p[0], +p[1]); return; }
   if (t.dataset.rep)  { const p = t.dataset.rep.split("|"); responderRepaso(p[0], +p[1]); return; }
+  if (t.dataset.ex)   { const p = t.dataset.ex.split("|"); responderExamen(+p[0], +p[1]); return; }
+  if (t.dataset.rtab) { repasoTab = t.dataset.rtab; pintarRepaso(); return; }
 
   switch (t.dataset.accion) {
     case "continuar":
@@ -2531,12 +2984,34 @@ document.addEventListener("click", function(ev){
       pintarRepaso();
       break;
     case "cerrar-glosa": { const c = $("#glossbox"); if (c) c.hidden = true; break; }
+    case "ir-examen":
+      ir("leccion", {dia: +t.dataset.examenDia, paso: "examen"});
+      break;
+    case "examen-empezar":
+      examenActual = generarExamen(vista.dia);
+      $("#pasoBody").innerHTML = pasoExamen(dia(vista.dia));
+      window.scrollTo({top:0});
+      break;
+    case "examen-entregar": entregarExamen(); break;
+    case "mazo-empezar": empezarMazo(); break;
+    case "mazo-revelar": mazo.revelada = true; refrescarRepasoBody(); break;
+    case "mazo-sabe":    marcarMazo("sabe"); break;
+    case "mazo-repasar": marcarMazo("repasar"); break;
+    case "mazo-otra":    mazo = null; refrescarRepasoBody(); break;
+    case "mazo-salir":   mazo = null; pintarRepaso(); break;
     case "reiniciar": $("#confirmDlg").showModal(); break;
   }
 });
 
 /* teclado: flechas para moverse entre tarjetas de vocabulario */
 document.addEventListener("keydown", function(ev){
+  if (vista.seccion === "repaso" && repasoTab === "tarjetas" && mazo && mazo.i < mazo.cartas.length) {
+    if (ev.target.tagName === "SELECT" || ev.target.tagName === "TEXTAREA") return;
+    if ((ev.key === " " || ev.key === "Enter") && !mazo.revelada && ev.target === document.body) {
+      ev.preventDefault(); mazo.revelada = true; refrescarRepasoBody();
+    }
+    return;
+  }
   if (vista.seccion !== "leccion" || vista.paso !== "vocab") return;
   if (ev.target.tagName === "TEXTAREA" || ev.target.tagName === "INPUT") return;
   if (ev.key === "ArrowRight" && vista.tarjeta < dia(vista.dia).vocab.length - 1) {
@@ -2556,6 +3031,7 @@ $("#cdOk").addEventListener("click", function(){
   S = estadoNuevo();
   S.tema = tema;
   palabrasVistas = {};
+  examenActual = null; mazo = null; repasoTab = "tarjetas";
   guardar();
   $("#confirmDlg").close();
   vista = {seccion:"inicio", dia:1, paso:"vocab", tarjeta:0};
