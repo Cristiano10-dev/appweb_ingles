@@ -23,6 +23,11 @@ el orden de las opciones, se guarda la mejor nota y lo que falles pasa solo a tu
 lista de repaso. Los cuatro primeros pasos marcan el día como completado; el examen
 es aparte y añade la marca 🎓.
 
+Al final del plan hay un **examen final**: 30 preguntas mezcladas de todos los días
+(al menos dos de cada uno), con la misma regla del 70% para aprobar. Al entregarlo
+muestra el desglose día por día y te dice cuáles conviene repasar. Se entra desde el
+plan, desde el progreso o desde el inicio cuando terminas los 14 días.
+
 En **Repaso** hay tres pestañas: *Tarjetas* (sesiones libres de 10, 20, 40 o todas las
 palabras, de cualquier día o solo las pendientes, en inglés → español, al revés o
 mezcladas), *Palabras* (las que marcaste «Repasar») y *Ejercicios* (los que fallaste,
@@ -75,6 +80,6 @@ No hay que tocar nada más: las pantallas de inicio, plan, repaso y progreso
 leen la longitud de `CURSO` y se ajustan solas. El plan se agrupa en semanas de
 siete días automáticamente, así que un día 15 abriría una «Semana 3». Las claves del `glosario` deben
 ir en minúsculas y ser una sola palabra; la app las busca dentro del texto.
-El paso de escritura se marca como completo al llegar a `minPalabras`. El examen no
-hay que escribirlo: se genera solo a partir del vocabulario y de los ejercicios de
-gramática que pongas en el día.
+El paso de escritura se marca como completo al llegar a `minPalabras`. Los exámenes no hay que
+escribirlos: se generan a partir del vocabulario y de los ejercicios de gramática
+del día, y el examen final reparte sus 30 preguntas entre todos los días que haya.

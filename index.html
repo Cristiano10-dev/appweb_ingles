@@ -271,6 +271,7 @@ html[data-theme="dark"] .btn:hover{filter:brightness(1.12)}
 .opt.is-ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
 .opt.is-bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:700}
 .opt[disabled]{cursor:default;opacity:1}
+.pista{display:inline-block;margin-top:.25rem;font-size:.88rem;font-weight:500;color:var(--text-soft)}
 .opt.is-sel{background:var(--primary-soft);border-color:var(--primary);color:var(--primary);font-weight:700}
 .nota{
   display:inline-flex;align-items:baseline;justify-content:center;gap:.1rem;
@@ -290,6 +291,28 @@ html[data-theme="dark"] .btn:hover{filter:brightness(1.12)}
 .seg-n{display:inline-block;min-width:1.4em;padding:0 .3em;border-radius:var(--r-pill);
   background:var(--primary-soft);color:var(--primary);font-size:.78rem}
 .seg-btn[aria-selected="true"] .seg-n{background:var(--primary);color:var(--primary-ink)}
+
+/* Desglose por día del examen final */
+.desglose{display:grid;gap:.35rem}
+.dgl{display:flex;align-items:center;gap:.6rem;font-size:.9rem}
+.dgl-d{flex:none;width:4.2rem;font-weight:650}
+.dgl-b{flex:1;height:10px;background:var(--bg-soft);border:1px solid var(--line);
+  border-radius:var(--r-pill);overflow:hidden}
+.dgl-b>i{display:block;height:100%;border-radius:var(--r-pill);background:var(--ok)}
+.dgl-bad .dgl-b>i{background:var(--bad)}
+.dgl-n{flex:none;width:2.6rem;text-align:right;font-variant-numeric:tabular-nums;color:var(--text-soft)}
+
+/* Barra fija para entregar el examen final */
+.barra-fija{
+  position:fixed;z-index:45;left:50%;transform:translateX(-50%);
+  bottom:calc(84px + env(safe-area-inset-bottom));
+  width:min(calc(100% - 1.8rem), 720px);
+  display:flex;align-items:center;gap:.8rem;
+  background:var(--bg-elev);border:1px solid var(--line-strong);
+  border-radius:var(--r-pill);padding:.5rem .6rem .5rem 1rem;
+  box-shadow:var(--shadow);
+}
+.barra-fija .btn{margin-left:auto;flex:none}
 
 /* Campos de formulario */
 .campo{margin-bottom:.8rem}
@@ -404,7 +427,7 @@ dialog::backdrop{background:rgba(5,10,18,.55)}
   .topbar-in{padding:.65rem 1rem}
   main{padding:1.6rem 1rem 3rem}
   .stats{grid-template-columns:repeat(4,1fr)}
-  .glossbox{bottom:1.2rem}
+  .glossbox,.barra-fija{bottom:1.2rem}
   h1{font-size:1.8rem}
 }
 @media (max-width:359px){
@@ -438,6 +461,7 @@ dialog::backdrop{background:rgba(5,10,18,.55)}
   <section class="screen" id="screen-leccion" aria-labelledby="t-leccion" tabindex="-1" hidden></section>
   <section class="screen" id="screen-repaso" aria-labelledby="t-repaso" tabindex="-1" hidden></section>
   <section class="screen" id="screen-progreso" aria-labelledby="t-progreso" tabindex="-1" hidden></section>
+  <section class="screen" id="screen-final" aria-labelledby="t-final" tabindex="-1" hidden></section>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -1811,6 +1835,8 @@ const SECCIONES = [
   {id:"repaso",   ico:"🔁", nombre:"Repaso"},
   {id:"progreso", ico:"📈", nombre:"Progreso"}
 ];
+const PANTALLAS = SECCIONES.map(s => s.id).concat(["final"]);
+const EXAMEN_FINAL_PREGUNTAS = 30;
 const dia = n => CURSO[n-1];
 const contarPalabras = t => (String(t).trim().match(/[^\s]+/g) || []).length;
 const plural = (n, uno, varios) => n + " " + (n === 1 ? uno : varios);
@@ -1868,6 +1894,7 @@ function estadoNuevo(){
     checklist: {},   // "3:2" -> true
     examenes: {},    // "3" -> {mejor, total, intentos, fecha, aprobado}
     fallosExamen: {},// "3:g:1" -> true (fallado en un examen, pendiente de repaso)
+    examenFinal: null, // {mejor, total, intentos, fecha, aprobado, porDia}
     racha: { dias: 0, ultima: null }
   };
 }
@@ -1928,6 +1955,7 @@ function completarPaso(d, p){
 }
 function examenDe(d){ return S.examenes ? S.examenes[d] : null; }
 function examenAprobado(d){ const e = examenDe(d); return !!(e && e.aprobado); }
+const finalAprobado = () => !!(S.examenFinal && S.examenFinal.aprobado);
 /* el día completado más reciente cuyo examen todavía no está aprobado */
 function diaExamenPendiente(){
   for (let i = CURSO.length; i >= 1; i--) if (diaHecho(i) && !examenAprobado(i)) return i;
@@ -2030,7 +2058,7 @@ function ir(seccion, opciones){
     vista.tarjeta = 0;
   }
   vista.seccion = seccion;
-  SECCIONES.forEach(s => { $("#screen-" + s.id).hidden = (s.id !== seccion); });
+  PANTALLAS.forEach(id => { $("#screen-" + id).hidden = (id !== seccion); });
   pintarNav();
   pintar();
   window.scrollTo({top:0, behavior:"instant" in window ? "instant" : "auto"});
@@ -2038,7 +2066,8 @@ function ir(seccion, opciones){
   if (h) { h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
 }
 function pintar(){
-  ({inicio:pintarInicio, plan:pintarPlan, leccion:pintarLeccion, repaso:pintarRepaso, progreso:pintarProgreso})[vista.seccion]();
+  ({inicio:pintarInicio, plan:pintarPlan, leccion:pintarLeccion, repaso:pintarRepaso,
+    progreso:pintarProgreso, final:pintarFinal})[vista.seccion]();
 }
 
 /* ============================================================
@@ -2099,6 +2128,16 @@ function pintarInicio(){
         "</div>").join("") +
     "</div>") +
 
+    (todo && !finalAprobado() ?
+      '<div class="card" style="border-color:var(--primary)">' +
+        '<p class="eyebrow">Último paso</p>' +
+        '<p style="margin-bottom:.7rem"><b>🎓 Examen final</b><br>' +
+        '<span class="small muted">' + EXAMEN_FINAL_PREGUNTAS + " preguntas de los " + CURSO.length +
+        " días" + (S.examenFinal ? ". Mejor nota: <b>" + S.examenFinal.mejor + " de " +
+          S.examenFinal.total + "</b>" : "") + ".</span></p>" +
+        '<button class="btn btn-primary btn-block" type="button" data-accion="final-abrir">' +
+        (S.examenFinal ? "Repetir el examen final" : "Hacer el examen final") + "</button></div>" : "") +
+
     (dExamen ?
       '<div class="card">' +
         '<p class="eyebrow">Examen pendiente</p>' +
@@ -2132,7 +2171,7 @@ function pintarPlan(){
     '<p class="muted">Puedes abrir cualquier día cuando quieras. Los días que terminaste quedan marcados con un ✓.</p>' +
     semanas().map(function(sem, iSem){
       return (semanas().length > 1
-        ? '<h2 style="margin:1.4rem 0 .7rem">Semana ' + (iSem+1) + ' <span class="small muted">· días ' +
+        ? '<h2 class="semana-h" style="margin:1.4rem 0 .7rem">Semana ' + (iSem+1) + ' <span class="small muted">· días ' +
           sem[0].dia + " a " + sem[sem.length-1].dia + "</span></h2>" : "") +
       sem.map(l => {
       const hecho = diaHecho(l.dia);
@@ -2148,7 +2187,27 @@ function pintarPlan(){
         '<span class="go" aria-hidden="true">›</span>' +
         '<span class="sr-only">Tema de escritura: ' + esc(l.escritura.tema) + "</span></button>";
       }).join("");
-    }).join("");
+    }).join("") +
+    tarjetaExamenFinal();
+}
+function tarjetaExamenFinal(){
+  const f = S.examenFinal;
+  const listo = diasHechos() === CURSO.length;
+  return '<div class="card" style="margin-top:1.6rem;border-color:var(--primary)">' +
+    '<p class="eyebrow">Al terminar el plan</p>' +
+    "<h2>🎓 Examen final</h2>" +
+    "<p>" + EXAMEN_FINAL_PREGUNTAS + " preguntas de los " + CURSO.length +
+      " días, mezcladas: vocabulario, frases para completar y gramática.</p>" +
+    (f
+      ? '<p class="small"><span class="chip ' + (f.aprobado ? "chip-ok" : "") + '">' +
+        (f.aprobado ? "🎓 Aprobado" : "Sin aprobar") + "</span> Mejor nota: <b>" +
+        f.mejor + " de " + f.total + "</b> · " + plural(f.intentos, "intento", "intentos") + "</p>"
+      : '<p class="small muted">' + (listo
+          ? "Ya terminaste los " + CURSO.length + " días: es tu momento."
+          : "Puedes presentarte cuando quieras, aunque te falten días.") + "</p>") +
+    '<button class="btn ' + (listo || f ? "btn-primary" : "btn-ghost") +
+      ' btn-block" type="button" data-accion="final-abrir">' +
+      (f ? "Repetir el examen final" : "Hacer el examen final") + "</button></div>";
 }
 
 /* ============================================================
@@ -2400,6 +2459,10 @@ function conHueco(v){
   const b = baseVocab(v.w);
   return v.e.replace(new RegExp("\\b" + b.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i"), "____");
 }
+function enunciadoHueco(v){
+  return "Completa la frase: <i>" + esc(conHueco(v)) + "</i>" +
+    '<br><span class="pista">' + esc(v.et) + "</span>";
+}
 function creaPregunta(enunciado, correcta, distractores, meta){
   const opciones = barajar([correcta].concat(distractores));
   return { enunciado: enunciado, opciones: opciones, correcta: opciones.indexOf(correcta), meta: meta };
@@ -2426,9 +2489,8 @@ function generarExamen(d){
 
   tomar(2, sirveParaHueco).forEach(i => {
     const v = l.vocab[i];
-    preguntas.push(creaPregunta(
-      "Completa la frase: <i>" + esc(conHueco(v)) + "</i>",
-      baseVocab(v.w), otrasBase(i), {tipo:"vocab", dia:d, i:i}));
+    preguntas.push(creaPregunta(enunciadoHueco(v), baseVocab(v.w), otrasBase(i),
+      {tipo:"vocab", dia:d, i:i}));
   });
   tomar(4).forEach(i => {
     const v = l.vocab[i];
@@ -2601,6 +2663,234 @@ function entregarExamen(){
   window.scrollTo({top: 0});
   toast(aprobado ? "🎓 ¡Examen aprobado! " + aciertos + "/" + total
                  : "Examen entregado: " + aciertos + "/" + total);
+}
+
+/* ============================================================
+   EXAMEN FINAL: mezcla los días de todo el plan
+   ============================================================ */
+let examenFinalActual = null;
+
+/* Devuelve las preguntas candidatas de un día, una por tipo */
+function candidatasDia(d){
+  const l = dia(d);
+  const out = [];
+  const vIdx = barajar(l.vocab.map((_, i) => i));
+  const otrasTrad = i => barajar(l.vocab.filter((_, k) => k !== i)).slice(0, 2).map(v => v.t);
+  const otrasPal  = i => barajar(l.vocab.filter((_, k) => k !== i)).slice(0, 2).map(v => v.w);
+
+  if (vIdx[0] !== undefined) {
+    const i = vIdx[0], v = l.vocab[i];
+    out.push(creaPregunta("¿Qué significa <b>" + esc(v.w) + "</b>?", v.t, otrasTrad(i),
+      {tipo:"vocab", dia:d, i:i}));
+  }
+  if (vIdx[1] !== undefined) {
+    const i = vIdx[1], v = l.vocab[i];
+    out.push(creaPregunta("¿Cómo se dice <b>" + esc(v.t) + "</b> en inglés?", v.w, otrasPal(i),
+      {tipo:"vocab", dia:d, i:i}));
+  }
+  const conH = barajar(l.vocab.map((_, i) => i).filter(i => sirveParaHueco(l.vocab[i])));
+  if (conH.length) {
+    const i = conH[0], v = l.vocab[i];
+    const otras = barajar(l.vocab.filter((_, k) => k !== i && sirveParaHueco(l.vocab[k])))
+      .slice(0, 2).map(x => baseVocab(x.w));
+    out.push(creaPregunta(enunciadoHueco(v), baseVocab(v.w), otras,
+      {tipo:"vocab", dia:d, i:i}));
+  }
+  const gi = barajar(l.gramatica.ejercicios.map((_, i) => i))[0];
+  const e = l.gramatica.ejercicios[gi];
+  out.push(creaPregunta(esc(e.q).replace(/___/g, '<span class="gap">____</span>'),
+    e.opciones[e.correcta], e.opciones.filter((_, k) => k !== e.correcta).slice(0, 2),
+    {tipo:"gramatica", dia:d, i:gi, exp:e.exp}));
+  return barajar(out);
+}
+
+function generarExamenFinal(){
+  const porDia = CURSO.map(l => candidatasDia(l.dia));
+  const elegidas = [];
+  const sobran = [];
+  porDia.forEach(lista => {
+    elegidas.push.apply(elegidas, lista.slice(0, 2));   /* al menos 2 de cada día */
+    sobran.push.apply(sobran, lista.slice(2));
+  });
+  barajar(sobran).forEach(q => { if (elegidas.length < EXAMEN_FINAL_PREGUNTAS) elegidas.push(q); });
+  return { preguntas: barajar(elegidas).slice(0, EXAMEN_FINAL_PREGUNTAS), respuestas: {}, enviado: false };
+}
+
+function pintarFinal(){
+  const previo = S.examenFinal;
+  const hechos = diasHechos();
+  const ex = examenFinalActual;
+  let html = '<p class="eyebrow">Examen final</p>';
+
+  if (!ex) {
+    html += '<h1 id="t-final">Examen final del plan</h1>' +
+      '<div class="card">' +
+        "<p><b>" + EXAMEN_FINAL_PREGUNTAS + " preguntas</b> de los " + CURSO.length +
+        " días: vocabulario en los dos sentidos, frases para completar y gramática. " +
+        "Al menos dos preguntas de cada día.</p>" +
+        "<p>Se aprueba con <b>" + Math.ceil(EXAMEN_FINAL_PREGUNTAS * EXAMEN_APROBADO) + " de " +
+        EXAMEN_FINAL_PREGUNTAS + "</b>. No hay tiempo límite ni pistas hasta entregar. " +
+        "Al terminar verás el desglose por día, para saber qué repasar.</p>" +
+        (hechos < CURSO.length
+          ? '<div class="feedback bad"><b>Llevas ' + hechos + " de " + CURSO.length + " días</b>" +
+            "Puedes presentarte igual, pero saldrán preguntas de días que aún no has estudiado.</div>"
+          : "") +
+        (previo
+          ? '<div class="feedback ' + (previo.aprobado ? "ok" : "bad") + '"><b>' +
+            (previo.aprobado ? "🎓 Aprobado" : "Último resultado") + "</b>Mejor nota: <b>" +
+            previo.mejor + " de " + previo.total + "</b> (" +
+            Math.round(previo.mejor * 100 / previo.total) + "%) · " +
+            plural(previo.intentos, "intento", "intentos") + " · " + esc(previo.fecha) + "</div>"
+          : "") +
+        '<button class="btn btn-primary btn-block" style="margin-top:.8rem" type="button" data-accion="final-empezar">' +
+          (previo ? "Repetir el examen final" : "Empezar el examen final") + "</button>" +
+        '<button class="btn btn-ghost btn-block" style="margin-top:.6rem" type="button" data-nav="plan">Volver al plan</button>' +
+      "</div>";
+    $("#screen-final").innerHTML = html;
+    return;
+  }
+
+  const total = ex.preguntas.length;
+  const respondidas = Object.keys(ex.respuestas).length;
+
+  if (ex.enviado) {
+    const aciertos = ex.preguntas.filter((q, i) => ex.respuestas[i] === q.correcta).length;
+    const pct = Math.round(aciertos * 100 / total);
+    const aprobado = aciertos >= Math.ceil(total * EXAMEN_APROBADO);
+    const porDia = {};
+    ex.preguntas.forEach((q, i) => {
+      const d = q.meta.dia;
+      porDia[d] = porDia[d] || {ok:0, n:0};
+      porDia[d].n++;
+      if (ex.respuestas[i] === q.correcta) porDia[d].ok++;
+    });
+    const flojos = Object.keys(porDia).map(Number)
+      .filter(d => porDia[d].ok / porDia[d].n < 0.5).sort((a,b) => a-b);
+
+    html += '<h1 id="t-final">Resultado del examen final</h1>' +
+      '<div class="card center">' +
+        '<div class="nota ' + (aprobado ? "nota-ok" : "nota-bad") + '">' + aciertos +
+          "<span>/" + total + "</span></div>" +
+        '<h2 style="margin:.6rem 0 .2rem">' + (aprobado ? "🎓 ¡Examen final aprobado!" : "Aún no: repasa y vuelve") + "</h2>" +
+        '<p class="muted">Has acertado el ' + pct + "% de las " + total + " preguntas.</p>" +
+        (aprobado
+          ? '<p class="small muted">Terminaste ' + plural(diasHechos(), "día", "días") + " del plan y conoces " +
+            plural(palabrasAprendidas(), "palabra", "palabras") + ". " + esc(new Date().toLocaleDateString("es")) + ".</p>"
+          : '<p class="small muted">Necesitas ' + Math.ceil(total * EXAMEN_APROBADO) +
+            " aciertos. Lo que fallaste ya está en tu <b>Repaso</b>.</p>") +
+      "</div>" +
+
+      '<h2 style="margin-top:1.3rem">Cómo te fue por día</h2>' +
+      (flojos.length
+        ? '<p class="muted small">Conviene repasar: ' +
+          flojos.map(d => '<button class="btn btn-sm btn-ghost" type="button" data-dia="' + d + '">Día ' + d + "</button>").join(" ") + "</p>"
+        : '<p class="muted small">No hay ningún día flojo. Buen trabajo.</p>') +
+      '<div class="desglose">' + CURSO.map(l => {
+        const r = porDia[l.dia];
+        if (!r) return "";
+        const p = Math.round(r.ok * 100 / r.n);
+        return '<div class="dgl ' + (p >= 50 ? "dgl-ok" : "dgl-bad") + '">' +
+          '<span class="dgl-d">Día ' + l.dia + "</span>" +
+          '<span class="dgl-b"><i style="width:' + p + '%"></i></span>' +
+          '<span class="dgl-n">' + r.ok + "/" + r.n + "</span></div>";
+      }).join("") + "</div>" +
+
+      '<div class="btn-row" style="margin-top:1rem">' +
+        '<button class="btn btn-ghost" type="button" data-accion="final-empezar">Repetir</button>' +
+        '<button class="btn btn-primary" type="button" data-nav="repaso">Ir a Repaso</button>' +
+      "</div>" +
+      '<h2 style="margin-top:1.4rem">Revisión de tus respuestas</h2>';
+  } else {
+    html += '<h1 id="t-final">Examen final</h1>';
+  }
+
+  html += ex.preguntas.map((q, i) => {
+    const elegida = ex.respuestas[i];
+    const acierto = elegida === q.correcta;
+    return '<div class="q" data-fxq="' + i + '">' +
+      '<p class="qt"><span class="chip" style="margin-right:.4rem">Día ' + q.meta.dia + "</span> " +
+        (i+1) + ". " + q.enunciado + "</p>" +
+      '<div class="opts">' + q.opciones.map((o, k) => {
+        let cls = "opt";
+        if (ex.enviado) {
+          if (k === q.correcta) cls += " is-ok";
+          else if (elegida === k) cls += " is-bad";
+        } else if (elegida === k) cls += " is-sel";
+        return '<button type="button" class="' + cls + '" data-fx="' + i + "|" + k + '"' +
+          (ex.enviado ? " disabled" : "") + ">" +
+          '<span class="mark" aria-hidden="true">' + String.fromCharCode(65+k) + "</span><span>" +
+          esc(o) + "</span></button>";
+      }).join("") + "</div>" +
+      (ex.enviado
+        ? '<div class="feedback ' + (acierto ? "ok" : "bad") + '"><b>' +
+          (acierto ? "✓ Correcto" : (elegida === undefined ? "Sin responder. " : "") +
+            "Respuesta correcta: " + esc(q.opciones[q.correcta])) + "</b>" +
+          (q.meta.exp ? q.meta.exp : "") + "</div>"
+        : "") +
+      "</div>";
+  }).join("");
+
+  if (!ex.enviado) {
+    html += '<div class="barra-fija" id="fxBarra">' +
+      '<span class="small" id="fxCont">Respondidas ' + respondidas + " de " + total + "</span>" +
+      '<button class="btn btn-primary btn-sm" type="button" data-accion="final-entregar" id="fxEnviar"' +
+      (respondidas < total ? " disabled" : "") + ">Entregar</button></div>" +
+      '<div style="height:70px" aria-hidden="true"></div>';
+  } else {
+    html += '<button class="btn btn-ghost btn-block" style="margin-top:1rem" type="button" data-nav="plan">Volver al plan</button>';
+  }
+  $("#screen-final").innerHTML = html;
+}
+
+function responderFinal(i, k){
+  const ex = examenFinalActual;
+  if (!ex || ex.enviado) return;
+  ex.respuestas[i] = k;
+  marcarSeleccion("fx", i, k);
+  const total = ex.preguntas.length, n = Object.keys(ex.respuestas).length;
+  const cont = $("#fxCont"), env = $("#fxEnviar");
+  if (cont) cont.textContent = "Respondidas " + n + " de " + total;
+  if (env) env.disabled = n < total;
+}
+function marcarSeleccion(attr, i, k){
+  const cont = document.querySelector("[data-" + attr + 'q="' + i + '"]');
+  if (!cont) return;
+  Array.prototype.forEach.call(cont.querySelectorAll(".opt"), function(b){
+    const par = b.getAttribute("data-" + attr).split("|");
+    if (+par[1] === k) b.classList.add("is-sel"); else b.classList.remove("is-sel");
+  });
+}
+function entregarFinal(){
+  const ex = examenFinalActual;
+  if (!ex || ex.enviado) return;
+  ex.enviado = true;
+  const total = ex.preguntas.length;
+  const aciertos = ex.preguntas.filter((q, i) => ex.respuestas[i] === q.correcta).length;
+  const aprobado = aciertos >= Math.ceil(total * EXAMEN_APROBADO);
+  const previo = S.examenFinal;
+  const mejora = !previo || aciertos > previo.mejor;
+  S.examenFinal = {
+    mejor: previo ? Math.max(previo.mejor, aciertos) : aciertos,
+    total: total,
+    intentos: (previo ? previo.intentos : 0) + 1,
+    fecha: new Date().toLocaleDateString("es"),
+    aprobado: aprobado || (previo ? previo.aprobado : false)
+  };
+  ex.preguntas.forEach((q, i) => {
+    if (ex.respuestas[i] === q.correcta) return;
+    if (q.meta.tipo === "vocab") {
+      S.vocab[q.meta.dia + ":" + q.meta.i] = "repasar";
+    } else {
+      const clave = q.meta.dia + ":g:" + q.meta.i;
+      if (S.ejercicios[clave]) S.ejercicios[clave].superado = false;
+      else { S.fallosExamen = S.fallosExamen || {}; S.fallosExamen[clave] = true; }
+    }
+  });
+  guardar();
+  pintarFinal();
+  window.scrollTo({top: 0});
+  toast(aprobado ? "🎓 ¡Examen final aprobado! " + aciertos + "/" + total
+                 : "Examen final: " + aciertos + "/" + total + (mejora ? " (tu mejor nota)" : ""));
 }
 
 /* ---------- paso 4: escritura ---------- */
@@ -2899,6 +3189,18 @@ function pintarProgreso(){
       '<div class="stat"><span class="n">' + (notaMedia() === null ? "—" : notaMedia() + "%") +
         '</span><span class="l">Nota media</span></div>' +
     "</div>" +
+    '<div style="margin-top:.7rem">' +
+      (S.examenFinal
+        ? '<div class="stat" style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">' +
+          '<span class="n" style="font-size:1.3rem">' + (S.examenFinal.aprobado ? "🎓 " : "") +
+          S.examenFinal.mejor + "/" + S.examenFinal.total + "</span>" +
+          '<span class="l" style="flex:1">Examen final · ' +
+          (S.examenFinal.aprobado ? "aprobado" : "sin aprobar") + " · " +
+          plural(S.examenFinal.intentos, "intento", "intentos") + "</span>" +
+          '<button class="btn btn-sm btn-ghost" type="button" data-accion="final-abrir">Abrir</button></div>'
+        : '<button class="btn btn-ghost btn-block btn-sm" type="button" data-accion="final-abrir">🎓 Hacer el examen final de los ' +
+          CURSO.length + " días</button>") +
+    "</div>" +
     '<p class="small muted" style="margin:.8rem 0 0">🔥 Racha actual: <b>' + plural(rachaViva(), "día", "días") +
       '</b> · 🔁 Por repasar: <b>' + plural(st.porRepasar, "palabra", "palabras") +
       "</b> y <b>" + plural(erroresRepaso().length, "ejercicio", "ejercicios") + "</b></p></div>";
@@ -2952,7 +3254,7 @@ function pintarProgreso(){
    EVENTOS (delegación)
    ============================================================ */
 document.addEventListener("click", function(ev){
-  const t = ev.target.closest("[data-nav],[data-dia],[data-paso],[data-accion],[data-resp],[data-rep],[data-kw],[data-ex],[data-rtab]");
+  const t = ev.target.closest("[data-nav],[data-dia],[data-paso],[data-accion],[data-resp],[data-rep],[data-kw],[data-ex],[data-fx],[data-rtab]");
   if (!t) return;
 
   if (t.dataset.nav)  { ir(t.dataset.nav, {}); return; }
@@ -2962,6 +3264,7 @@ document.addEventListener("click", function(ev){
   if (t.dataset.resp) { const p = t.dataset.resp.split("|"); responder(p[0], +p[1]); return; }
   if (t.dataset.rep)  { const p = t.dataset.rep.split("|"); responderRepaso(p[0], +p[1]); return; }
   if (t.dataset.ex)   { const p = t.dataset.ex.split("|"); responderExamen(+p[0], +p[1]); return; }
+  if (t.dataset.fx)   { const p = t.dataset.fx.split("|"); responderFinal(+p[0], +p[1]); return; }
   if (t.dataset.rtab) { repasoTab = t.dataset.rtab; pintarRepaso(); return; }
 
   switch (t.dataset.accion) {
@@ -2984,6 +3287,12 @@ document.addEventListener("click", function(ev){
       pintarRepaso();
       break;
     case "cerrar-glosa": { const c = $("#glossbox"); if (c) c.hidden = true; break; }
+    case "final-abrir":  examenFinalActual = null; ir("final", {}); break;
+    case "final-empezar":
+      examenFinalActual = generarExamenFinal();
+      pintarFinal(); window.scrollTo({top:0});
+      break;
+    case "final-entregar": entregarFinal(); break;
     case "ir-examen":
       ir("leccion", {dia: +t.dataset.examenDia, paso: "examen"});
       break;
@@ -3031,7 +3340,7 @@ $("#cdOk").addEventListener("click", function(){
   S = estadoNuevo();
   S.tema = tema;
   palabrasVistas = {};
-  examenActual = null; mazo = null; repasoTab = "tarjetas";
+  examenActual = null; examenFinalActual = null; mazo = null; repasoTab = "tarjetas";
   guardar();
   $("#confirmDlg").close();
   vista = {seccion:"inicio", dia:1, paso:"vocab", tarjeta:0};
