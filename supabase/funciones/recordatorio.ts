@@ -7,7 +7,6 @@ const URL_APP = "https://ingles-paso-a-paso.santicris232.workers.dev";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICIO = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const CLAVE_CRON = Deno.env.get("CLAVE_CRON") ?? "";
 const RESEND = Deno.env.get("RESEND_API_KEY") ?? "";
 const BREVO = Deno.env.get("BREVO_API_KEY") ?? "";
 const REMITENTE = Deno.env.get("REMITENTE") ?? "Inglés paso a paso <onboarding@resend.dev>";
@@ -17,6 +16,30 @@ type Persona = {
   dias_sin_entrar: number; dias_completos: number;
   palabras: number; por_repasar: number; racha: number; nunca_empezo: boolean;
 };
+
+async function sql(ruta: string, opciones: RequestInit = {}) {
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/${ruta}`, {
+    ...opciones,
+    headers: {
+      apikey: SERVICIO, Authorization: `Bearer ${SERVICIO}`,
+      "Content-Type": "application/json", ...(opciones.headers || {})
+    }
+  });
+  if (!r.ok) throw new Error(`${ruta}: ${r.status} ${(await r.text()).slice(0, 200)}`);
+  return r.status === 204 ? null : await r.json();
+}
+
+// La clave vive en la base, no en una variable de entorno: así el cron y la
+// función comparten la misma sin que nadie tenga que copiarla a mano.
+let claveGuardada: string | null = null;
+async function claveCron(): Promise<string> {
+  if (claveGuardada !== null) return claveGuardada;
+  try {
+    const f = await sql("config?clave=eq.clave_cron&select=valor");
+    claveGuardada = (f && f[0] && f[0].valor) || "";
+  } catch (_e) { claveGuardada = ""; }
+  return claveGuardada;
+}
 
 function plural(n: number, uno: string, varios: string) {
   return n + " " + (n === 1 ? uno : varios);
@@ -36,10 +59,9 @@ function mensaje(p: Persona) {
     primera = `Llevas ${plural(p.dias_completos, "día completo", "días completos")} y ${plural(p.palabras, "palabra aprendida", "palabras aprendidas")}.`;
   }
 
-  const partes = [
-    `Hace ${plural(p.dias_sin_entrar, "día", "días")} que no entras.`,
-    primera
-  ];
+  const partes: string[] = [];
+  if (p.dias_sin_entrar >= 2) partes.push(`Hace ${p.dias_sin_entrar} días que no entras.`);
+  partes.push(primera);
   if (p.por_repasar > 0) {
     partes.push(`Tienes ${plural(p.por_repasar, "palabra marcada", "palabras marcadas")} para repasar esperándote.`);
   }
@@ -102,17 +124,6 @@ async function enviar(destino: string, asunto: string, texto: string, html: stri
   return "";   // sin proveedor: no se envía nada
 }
 
-async function sql(ruta: string, opciones: RequestInit = {}) {
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/${ruta}`, {
-    ...opciones,
-    headers: {
-      apikey: SERVICIO, Authorization: `Bearer ${SERVICIO}`,
-      "Content-Type": "application/json", ...(opciones.headers || {})
-    }
-  });
-  if (!r.ok) throw new Error(`${ruta}: ${r.status} ${(await r.text()).slice(0, 200)}`);
-  return r.status === 204 ? null : await r.json();
-}
 
 function pagina(titulo: string, cuerpo: string) {
   return new Response(
@@ -134,22 +145,46 @@ Deno.serve(async (req) => {
   // Baja: un clic desde el correo, sin iniciar sesión
   const baja = url.searchParams.get("baja");
   if (baja) {
+    let filas: unknown[] | null = null;
     try {
-      await sql(`perfil?token=eq.${encodeURIComponent(baja)}`, {
-        method: "PATCH", headers: { Prefer: "return=minimal" },
+      filas = await sql(`perfil?token=eq.${encodeURIComponent(baja)}`, {
+        method: "PATCH", headers: { Prefer: "return=representation" },
         body: JSON.stringify({ avisos: false })
       });
+    } catch (_e) { filas = null; }
+    if (filas && filas.length) {
       return pagina("Listo, no te escribimos más",
         "Hemos apagado los recordatorios de esta cuenta. Puedes volver a activarlos desde Progreso cuando quieras.");
-    } catch (_e) {
-      return pagina("Ese enlace ya no vale",
-        "Puede que lo hayas usado antes. Puedes apagar los recordatorios desde Progreso dentro de la app.");
     }
+    return pagina("Ese enlace no vale",
+      "No hemos encontrado ninguna cuenta con ese enlace. Puedes apagar los recordatorios desde Progreso dentro de la app.");
   }
 
-  // Envío: solo con la clave del cron
-  if (CLAVE_CRON && req.headers.get("x-clave") !== CLAVE_CRON) {
+  // Envío: solo con la clave que comparten el cron y esta función
+  const esperada = await claveCron();
+  if (!esperada || req.headers.get("x-clave") !== esperada) {
     return new Response("No autorizado", { status: 401 });
+  }
+
+  /* Envío de prueba a una sola dirección, para comprobar la configuración
+     sin esperar a que alguien lleve tres días sin entrar. */
+  const prueba = url.searchParams.get("prueba");
+  if (prueba) {
+    const falsa: Persona = {
+      user_id: "", email: prueba, token: "prueba",
+      dias_sin_entrar: 5, dias_completos: 3, palabras: 47, por_repasar: 6,
+      racha: 0, nunca_empezo: false
+    };
+    const m = mensaje(falsa);
+    if (!RESEND && !BREVO) {
+      return Response.json({ modo: "en seco", asunto: m.asunto, texto: m.texto });
+    }
+    try {
+      const via = await enviar(prueba, m.asunto, m.texto, m.html);
+      return Response.json({ modo: "enviado", para: prueba, via, asunto: m.asunto });
+    } catch (e) {
+      return Response.json({ modo: "falló", para: prueba, error: String(e).slice(0, 400) }, { status: 502 });
+    }
   }
 
   const seco = url.searchParams.get("previo") === "1" || (!RESEND && !BREVO);
