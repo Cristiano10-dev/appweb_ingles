@@ -92,6 +92,24 @@ tinta casi negra y un solo acento; los títulos y las cifras van en serif y la
 interfaz en la tipografía del sistema. Todo el texto pasa 4.5:1 de contraste en
 los dos modos.
 
+## Medición
+
+La app anota en la tabla `public.eventos` qué se usa: cuándo se abre, qué día y
+qué paso se termina, las notas de los exámenes, el nivel que dio la prueba y
+**cuántas palabras** tiene cada texto. Nunca guarda el texto en sí, ni nada que
+la persona escriba.
+
+Reglas: cada quien solo puede anotar lo suyo y nadie puede leer la tabla. Si la
+petición falla, el dato se pierde y la app sigue igual; medir nunca estorba.
+Los eventos se mandan en lotes cada pocos segundos y también al cerrar la página.
+
+Quien esté en la tabla `public.admins` ve un **panel** dentro de Progreso con lo
+que hace falta para decidir: cuántas cuentas hay y cuántas están activas, qué
+porcentaje vuelve al día siguiente, en qué paso se cae la gente, qué día del plan
+es el muro (cuántos lo abren frente a cuántos lo terminan) y la nota media de
+cada examen, que delata el contenido malo. Los datos los calcula la función
+`public.panel()`, que solo responde a los admins.
+
 ## Cuenta y copia en la nube (Supabase)
 
 En **Progreso** puedes crear una cuenta con correo y contraseña para que el
