@@ -33,6 +33,19 @@ palabras, de cualquier día o solo las pendientes, en inglés → español, al r
 mezcladas), *Palabras* (las que marcaste «Repasar») y *Ejercicios* (los que fallaste,
 en la lección o en un examen).
 
+## Publicada en
+
+**https://ingles-paso-a-paso.santicris232.workers.dev**
+
+Está en Cloudflare Workers con un espacio KV (`INGLES_PAGINA`). El Worker
+guarda el HTML en KV con una clave que es el commit del repositorio, y la
+primera visita tras cada despliegue lo lee una sola vez de GitHub (el
+repositorio es público). Después se sirve siempre desde Cloudflare.
+
+Para publicar una versión nueva: haz push y vuelve a desplegar el Worker
+cambiando la constante `SHA` por el commit nuevo. `/estado` dice qué versión
+está publicada y si ya está guardada.
+
 ## Cuenta y copia en la nube (Supabase)
 
 En **Progreso** puedes crear una cuenta con correo y contraseña para que el
