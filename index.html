@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Aprende a leer y escribir en inglés en 7 días. Curso básico para hispanohablantes.">
+<meta name="color-scheme" content="light dark">
+<title>Inglés en 7 días — Leer y escribir</title>
+<style>
+/* ============================================================
+   1. TOKENS DE DISEÑO
+   ============================================================ */
+:root{
+  --bg:#f4f6f9;
+  --bg-elev:#ffffff;
+  --bg-soft:#eef1f6;
+  --text:#101822;
+  --text-soft:#4d5869;
+  --line:#d8dee8;
+  --line-strong:#b9c2d0;
+  --primary:#1a4fd6;
+  --primary-ink:#ffffff;
+  --primary-soft:#e4ebfd;
+  --ok:#0f7a4a;
+  --ok-soft:#dff3e8;
+  --bad:#b3261e;
+  --bad-soft:#fdeaea;
+  --warn:#8a5a00;
+  --warn-soft:#fdf1da;
+  --accent:#6b3fc0;
+  --accent-soft:#efe8fc;
+  --shadow:0 1px 2px rgba(16,24,34,.07), 0 6px 18px rgba(16,24,34,.07);
+  --shadow-sm:0 1px 2px rgba(16,24,34,.08);
+  --r-s:10px; --r-m:14px; --r-l:20px; --r-pill:999px;
+  --ff:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --ff-read:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --maxw:760px;
+}
+html[data-theme="dark"]{
+  --bg:#0e141b;
+  --bg-elev:#18212c;
+  --bg-soft:#212c3a;
+  --text:#e9eef5;
+  --text-soft:#a7b4c6;
+  --line:#2c3847;
+  --line-strong:#43536a;
+  --primary:#8fb0ff;
+  --primary-ink:#0b1220;
+  --primary-soft:#1e2b45;
+  --ok:#5fd39a;
+  --ok-soft:#142c22;
+  --bad:#ff9b94;
+  --bad-soft:#3a1d1c;
+  --warn:#ffcb6b;
+  --warn-soft:#352a12;
+  --accent:#c4a7ff;
+  --accent-soft:#2a2140;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.45);
+}
+
+/* ============================================================
+   2. BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--ff);
+  font-size:17px;
+  line-height:1.55;
+  color:var(--text);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom));
+}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .5rem}
+h1{font-size:1.5rem;letter-spacing:-.01em}
+h2{font-size:1.25rem}
+h3{font-size:1.06rem}
+p{margin:0 0 .85rem}
+ul,ol{margin:0 0 .85rem;padding-left:1.2rem}
+li{margin-bottom:.3rem}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:4px}
+h1[tabindex="-1"]:focus{outline:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:8px;top:-60px;z-index:100;background:var(--primary);color:var(--primary-ink);padding:.6rem 1rem;border-radius:var(--r-s);transition:top .15s}
+.skip-link:focus{top:8px}
+
+/* ============================================================
+   3. ESTRUCTURA
+   ============================================================ */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  /* Sin backdrop-filter ni transform: crearían un bloque contenedor
+     y la barra de navegación fija (position:fixed) se saldría de sitio. */
+  background:var(--bg-elev);
+  border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top);
+}
+.topbar-in{
+  max-width:var(--maxw);margin:0 auto;
+  display:flex;align-items:center;gap:.6rem;
+  padding:.6rem .9rem;
+}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:1rem;margin-right:auto}
+.brand-mark{
+  width:30px;height:30px;border-radius:9px;flex:none;
+  background:var(--primary);color:var(--primary-ink);
+  display:grid;place-items:center;font-size:.8rem;font-weight:800;
+}
+.icon-btn{
+  background:var(--bg-soft);border:1px solid var(--line);
+  width:42px;height:42px;border-radius:var(--r-pill);
+  display:grid;place-items:center;cursor:pointer;font-size:1.05rem;
+}
+.icon-btn:hover{border-color:var(--line-strong)}
+main{max-width:var(--maxw);margin:0 auto;padding:1rem .9rem 2rem}
+.screen[hidden]{display:none}
+
+/* Navegación: barra inferior en móvil, fila en el encabezado en escritorio */
+.nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  display:grid;grid-template-columns:repeat(5,1fr);
+  background:var(--bg-elev);
+  border-top:1px solid var(--line);
+  padding:.3rem .25rem calc(.3rem + env(safe-area-inset-bottom));
+}
+.nav-btn{
+  background:none;border:0;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:.45rem .1rem;border-radius:var(--r-s);
+  font-size:.72rem;font-weight:600;color:var(--text-soft);
+  min-height:52px;
+}
+.nav-btn .ico{font-size:1.15rem;line-height:1}
+.nav-btn[aria-current="page"]{color:var(--primary);background:var(--primary-soft)}
+.nav-btn:hover{color:var(--text)}
+
+/* ============================================================
+   4. COMPONENTES
+   ============================================================ */
+.card{
+  background:var(--bg-elev);border:1px solid var(--line);
+  border-radius:var(--r-l);padding:1.1rem;margin-bottom:1rem;
+  box-shadow:var(--shadow-sm);
+}
+.card-tight{padding:.9rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  background:var(--bg-soft);color:var(--text);
+  border:1px solid var(--line-strong);
+  border-radius:var(--r-pill);
+  padding:.7rem 1.15rem;min-height:48px;
+  font-weight:650;cursor:pointer;text-align:center;
+  transition:transform .08s ease, filter .12s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn:hover{filter:brightness(.97)}
+html[data-theme="dark"] .btn:hover{filter:brightness(1.12)}
+.btn-primary{background:var(--primary);color:var(--primary-ink);border-color:transparent}
+.btn-ok{background:var(--ok-soft);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.btn-warn{background:var(--warn-soft);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.btn-ghost{background:transparent;border-color:var(--line)}
+.btn-danger{background:var(--bad-soft);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
+.btn-block{display:flex;width:100%}
+.btn-sm{min-height:40px;padding:.4rem .85rem;font-size:.9rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn-row{display:flex;gap:.6rem;flex-wrap:wrap}
+.btn-row>.btn{flex:1 1 150px}
+
+.chip{
+  display:inline-flex;align-items:center;gap:.35rem;
+  background:var(--bg-soft);border:1px solid var(--line);
+  border-radius:var(--r-pill);padding:.25rem .7rem;
+  font-size:.82rem;font-weight:650;color:var(--text-soft);
+}
+.chip-ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.chip-primary{background:var(--primary-soft);color:var(--primary);border-color:transparent}
+.chip-accent{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+
+.muted{color:var(--text-soft)}
+.small{font-size:.88rem}
+.center{text-align:center}
+.stack>*+*{margin-top:.8rem}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-soft);margin-bottom:.25rem}
+
+/* Barra de progreso */
+.bar{height:10px;background:var(--bg-soft);border-radius:var(--r-pill);overflow:hidden;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;background:var(--primary);border-radius:var(--r-pill);transition:width .35s ease}
+
+/* Puntos de la semana */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;margin-top:.8rem}
+.week-day{
+  border:1px solid var(--line);background:var(--bg-soft);
+  border-radius:var(--r-m);padding:.5rem .2rem;text-align:center;
+  font-size:.72rem;font-weight:700;color:var(--text-soft);cursor:pointer;
+}
+.week-day b{display:block;font-size:1rem;color:var(--text)}
+.week-day.done{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+.week-day.done b{color:var(--ok)}
+.week-day.today{border-color:var(--primary);border-width:2px}
+
+/* Estadísticas */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+.stat{background:var(--bg-soft);border-radius:var(--r-m);padding:.75rem;border:1px solid var(--line)}
+.stat .n{font-size:1.6rem;font-weight:800;line-height:1.1;display:block}
+.stat .l{font-size:.8rem;color:var(--text-soft);font-weight:600}
+
+/* Lista del plan */
+.day-item{
+  display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;
+  background:var(--bg-elev);border:1px solid var(--line);
+  border-radius:var(--r-m);padding:.85rem;margin-bottom:.6rem;cursor:pointer;
+}
+.day-item:hover{border-color:var(--line-strong)}
+.day-item .num{
+  width:40px;height:40px;flex:none;border-radius:var(--r-pill);
+  background:var(--bg-soft);display:grid;place-items:center;font-weight:800;
+}
+.day-item.done .num{background:var(--ok-soft);color:var(--ok)}
+.day-item .t{flex:1;min-width:0}
+.day-item .t b{display:block}
+.day-item .t span{font-size:.86rem;color:var(--text-soft)}
+.day-item .go{color:var(--text-soft);font-size:1.2rem;flex:none}
+
+/* Pasos de la lección */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-bottom:1rem}
+.step-btn{
+  background:var(--bg-elev);border:1px solid var(--line);
+  border-radius:var(--r-m);padding:.5rem .2rem;cursor:pointer;
+  font-size:.74rem;font-weight:700;color:var(--text-soft);
+  display:flex;flex-direction:column;align-items:center;gap:3px;min-height:58px;
+}
+.step-btn .ico{font-size:1.1rem;line-height:1}
+.step-btn[aria-selected="true"]{background:var(--primary);color:var(--primary-ink);border-color:transparent}
+.step-btn.done{border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.step-btn.done .ico::after{content:" ✓";font-size:.75rem;color:var(--ok)}
+.step-btn[aria-selected="true"].done .ico::after{color:var(--primary-ink)}
+
+/* Tarjeta de vocabulario */
+.flash{
+  background:var(--bg-elev);border:1px solid var(--line);border-radius:var(--r-l);
+  padding:1.5rem 1.1rem;text-align:center;box-shadow:var(--shadow);
+  min-height:230px;display:flex;flex-direction:column;justify-content:center;gap:.6rem;
+}
+.flash .word{font-size:2rem;font-weight:800;letter-spacing:-.02em;word-break:break-word}
+.flash .tr{font-size:1.2rem;color:var(--primary);font-weight:700}
+.flash .ex{font-family:var(--ff-read);font-size:1.05rem;color:var(--text-soft);font-style:italic}
+.flash .ex-tr{font-size:.9rem;color:var(--text-soft)}
+
+/* Ejercicios */
+.q{border:1px solid var(--line);border-radius:var(--r-m);padding:.9rem;margin-bottom:.8rem;background:var(--bg-elev)}
+.q .qt{font-weight:650;margin-bottom:.6rem}
+.q .qt .gap{background:var(--bg-soft);border-bottom:2px solid var(--line-strong);padding:0 .5rem;border-radius:4px}
+.opts{display:grid;gap:.45rem}
+.opt{
+  text-align:left;background:var(--bg-soft);border:1px solid var(--line);
+  border-radius:var(--r-s);padding:.65rem .8rem;cursor:pointer;min-height:46px;
+  display:flex;align-items:center;gap:.5rem;
+}
+.opt:hover{border-color:var(--line-strong)}
+.opt .mark{flex:none;font-weight:800;width:1.2em}
+.opt.is-ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.is-bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:700}
+.opt[disabled]{cursor:default;opacity:1}
+.feedback{margin-top:.6rem;padding:.65rem .8rem;border-radius:var(--r-s);font-size:.93rem}
+.feedback.ok{background:var(--ok-soft);color:var(--ok)}
+.feedback.bad{background:var(--bad-soft);color:var(--bad)}
+.feedback > b:first-child{display:block;margin-bottom:.2rem}
+
+/* Lectura */
+.reading{font-family:var(--ff-read);font-size:1.1rem;line-height:1.75}
+.reading p{margin-bottom:1rem}
+.kw{
+  background:none;color:var(--accent);border:0;border-bottom:2px dotted var(--accent);
+  border-radius:3px;padding:0 1px;cursor:pointer;font:inherit;font-weight:600;
+}
+.kw:hover,.kw:focus-visible{background:var(--accent-soft)}
+.kw.seen{border-bottom-style:solid;opacity:.8}
+.glossbox{
+  position:fixed;z-index:45;
+  left:50%;transform:translateX(-50%);
+  bottom:calc(84px + env(safe-area-inset-bottom));
+  width:min(calc(100% - 1.8rem), 720px);
+  background:var(--bg-elev);color:var(--text);
+  border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);
+  border-left:5px solid var(--accent);
+  border-radius:var(--r-m);padding:.7rem .9rem;font-size:1rem;
+  box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:.6rem;
+}
+.glossbox b{color:var(--accent);font-size:1.05rem}
+.glossbox .gb-x{margin-left:auto;flex:none;background:var(--bg-soft);border:1px solid var(--line);
+  border-radius:var(--r-pill);width:40px;height:40px;cursor:pointer;line-height:1}
+.reading{padding-bottom:.5rem}
+.glossbox[hidden]{display:none}
+
+/* Escritura */
+textarea{
+  width:100%;min-height:220px;resize:vertical;
+  font-family:var(--ff-read);font-size:1.05rem;line-height:1.65;
+  padding:.85rem;border-radius:var(--r-m);
+  border:1px solid var(--line-strong);background:var(--bg-elev);color:var(--text);
+}
+textarea:focus{border-color:var(--primary)}
+.counter{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.45rem;font-size:.88rem}
+.check-list{list-style:none;padding:0;margin:0}
+.check-list li{margin-bottom:.1rem}
+.check-list label{
+  display:flex;gap:.6rem;align-items:flex-start;padding:.55rem .6rem;
+  border-radius:var(--r-s);cursor:pointer;
+}
+.check-list label:hover{background:var(--bg-soft)}
+.check-list input{width:22px;height:22px;flex:none;margin-top:.1rem;accent-color:var(--primary)}
+.model{
+  background:var(--bg-soft);border-left:4px solid var(--primary);
+  border-radius:0 var(--r-m) var(--r-m) 0;padding:.9rem 1rem;
+  font-family:var(--ff-read);font-size:1.05rem;line-height:1.7;white-space:pre-line;
+}
+.saved-text{
+  background:var(--bg-soft);border-radius:var(--r-m);padding:.8rem;
+  font-family:var(--ff-read);white-space:pre-wrap;font-size:1rem;
+}
+
+/* Comparación día 1 / día 7 */
+.compare{display:grid;gap:.8rem}
+@media(min-width:700px){.compare{grid-template-columns:1fr 1fr}}
+
+/* Aviso */
+.notice{
+  background:var(--warn-soft);color:var(--warn);
+  border-radius:var(--r-m);padding:.7rem .9rem;font-size:.9rem;margin-bottom:1rem;
+  border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);
+}
+.toast{
+  position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(92px + env(safe-area-inset-bottom));z-index:80;
+  background:var(--text);color:var(--bg);
+  padding:.65rem 1.1rem;border-radius:var(--r-pill);
+  font-size:.92rem;font-weight:650;box-shadow:var(--shadow);
+  max-width:90vw;text-align:center;
+}
+.toast[hidden]{display:none}
+
+dialog{
+  border:0;border-radius:var(--r-l);padding:1.2rem;
+  background:var(--bg-elev);color:var(--text);
+  max-width:400px;width:calc(100% - 2rem);box-shadow:var(--shadow);
+}
+dialog::backdrop{background:rgba(5,10,18,.55)}
+
+.empty{text-align:center;padding:2rem 1rem;color:var(--text-soft)}
+.empty .big{font-size:2.4rem;display:block;margin-bottom:.4rem}
+
+/* ============================================================
+   5. ESCRITORIO
+   ============================================================ */
+@media (min-width:900px){
+  body{padding-bottom:2rem}
+  .nav{
+    position:static;grid-template-columns:repeat(5,auto);
+    background:none;border:0;padding:0;gap:.15rem;
+  }
+  .nav-btn{flex-direction:row;gap:.4rem;font-size:.9rem;min-height:42px;padding:.45rem .8rem}
+  .nav-btn .ico{font-size:1rem}
+  .topbar-in{padding:.65rem 1rem}
+  main{padding:1.6rem 1rem 3rem}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .glossbox{bottom:1.2rem}
+  h1{font-size:1.8rem}
+}
+@media (max-width:899px){
+  .brand span.full{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">EN</span><span>Inglés <span class="full">en 7 días</span></span></div>
+    <nav class="nav" aria-label="Secciones principales" id="nav"></nav>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Cambiar a modo oscuro"><span aria-hidden="true">🌙</span></button>
+  </div>
+</header>
+
+<main id="main">
+  <div id="storageNotice" class="notice" hidden></div>
+  <section class="screen" id="screen-inicio" aria-labelledby="t-inicio" tabindex="-1"></section>
+  <section class="screen" id="screen-plan" aria-labelledby="t-plan" tabindex="-1" hidden></section>
+  <section class="screen" id="screen-leccion" aria-labelledby="t-leccion" tabindex="-1" hidden></section>
+  <section class="screen" id="screen-repaso" aria-labelledby="t-repaso" tabindex="-1" hidden></section>
+  <section class="screen" id="screen-progreso" aria-labelledby="t-progreso" tabindex="-1" hidden></section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<dialog id="confirmDlg" aria-labelledby="cd-title">
+  <h2 id="cd-title" style="margin-top:0">¿Reiniciar todo el progreso?</h2>
+  <p class="muted small">Se borrarán las palabras aprendidas, los ejercicios, los días completados y los textos que escribiste. Esta acción no se puede deshacer.</p>
+  <div class="btn-row">
+    <button type="button" class="btn btn-ghost" id="cdCancel" autofocus>Cancelar</button>
+    <button type="button" class="btn btn-danger" id="cdOk">Sí, borrar todo</button>
+  </div>
+</dialog>
+
+<!-- ============================================================
+     CONTENIDO DE LAS LECCIONES  (separado de la lógica)
+     Para añadir un día nuevo, copia un objeto de CURSO y cámbiale
+     el número. La aplicación lee la longitud del arreglo.
+     ============================================================ -->
+<script id="contenido">
+const CURSO = [
+
+/* ===================== DÍA 1 ===================== */
+{
+  dia: 1,
+  titulo: "El verbo to be y there is / there are",
+  foco: "Decir quién eres y describir tu casa",
+  vocab: [
+    {w:"hello", t:"hola", e:"Hello, my name is Ana.", et:"Hola, me llamo Ana."},
+    {w:"name", t:"nombre", e:"Her name is Sofía.", et:"Su nombre es Sofía."},
+    {w:"friend", t:"amigo / amiga", e:"He is my best friend.", et:"Él es mi mejor amigo."},
+    {w:"family", t:"familia", e:"My family is small.", et:"Mi familia es pequeña."},
+    {w:"teacher", t:"maestro / profesora", e:"The teacher is in the classroom.", et:"La profesora está en el salón."},
+    {w:"student", t:"estudiante", e:"I am a student of English.", et:"Soy estudiante de inglés."},
+    {w:"city", t:"ciudad", e:"This city is very quiet.", et:"Esta ciudad es muy tranquila."},
+    {w:"country", t:"país", e:"Colombia is a beautiful country.", et:"Colombia es un país hermoso."},
+    {w:"house", t:"casa", e:"There is a tree in front of my house.", et:"Hay un árbol frente a mi casa."},
+    {w:"room", t:"habitación / cuarto", e:"There are three rooms in my house.", et:"Hay tres habitaciones en mi casa."},
+    {w:"table", t:"mesa", e:"The table is brown.", et:"La mesa es café."},
+    {w:"chair", t:"silla", e:"There are four chairs here.", et:"Hay cuatro sillas aquí."},
+    {w:"door", t:"puerta", e:"The door is open.", et:"La puerta está abierta."},
+    {w:"window", t:"ventana", e:"There is a big window in the kitchen.", et:"Hay una ventana grande en la cocina."},
+    {w:"happy", t:"feliz / contento", e:"I am happy today.", et:"Estoy feliz hoy."},
+    {w:"tired", t:"cansado", e:"She is tired after work.", et:"Ella está cansada después del trabajo."},
+    {w:"new", t:"nuevo", e:"My shoes are new.", et:"Mis zapatos son nuevos."},
+    {w:"old", t:"viejo / antiguo", e:"This house is old but comfortable.", et:"Esta casa es vieja pero cómoda."},
+    {w:"near", t:"cerca (de)", e:"The market is near my house.", et:"El mercado está cerca de mi casa."},
+    {w:"busy", t:"ocupado", e:"They are busy on Mondays.", et:"Ellos están ocupados los lunes."}
+  ],
+  gramatica: {
+    titulo: "to be (ser / estar) y there is / there are (hay)",
+    explicacion: [
+      "En inglés, <b>to be</b> significa <b>ser</b> y también <b>estar</b>. Cambia de forma según la persona: <b>I am</b> (yo soy/estoy), <b>he / she / it is</b> (él, ella, eso es/está), <b>you / we / they are</b> (tú, nosotros, ellos son/están).",
+      "Para negar, se añade <b>not</b> después del verbo: <i>I am not tired</i> (no estoy cansado). Para preguntar, el verbo va primero: <i>Are you a student?</i> (¿eres estudiante?).",
+      "Para decir <b>hay</b> se usa <b>there is</b> con una cosa en singular y <b>there are</b> con varias cosas: <i>there is a table</i> (hay una mesa), <i>there are two tables</i> (hay dos mesas). Ojo: nunca se dice <i>it has</i> para decir «hay»."
+    ],
+    ejemplos: [
+      {en:"I am from Peru and my sister is from Chile.", es:"Yo soy de Perú y mi hermana es de Chile."},
+      {en:"We are not tired, we are happy.", es:"No estamos cansados, estamos felices."},
+      {en:"There is a door and there are two windows.", es:"Hay una puerta y hay dos ventanas."}
+    ],
+    ejercicios: [
+      {q:"My sister ___ a teacher.", opciones:["am","is","are"], correcta:1,
+       exp:"Con he, she, it (aquí «my sister» = she) siempre se usa <b>is</b>."},
+      {q:"___ there any chairs in the room?", opciones:["Is","Are","Be"], correcta:1,
+       exp:"«Chairs» está en plural, así que la pregunta se hace con <b>Are there…?</b>"},
+      {q:"They ___ tired today.", opciones:["is","am","are"], correcta:2,
+       exp:"Con you, we y they se usa <b>are</b>."},
+      {q:"There ___ a big window in the kitchen.", opciones:["is","are","have"], correcta:0,
+       exp:"«A big window» es una sola cosa, así que se dice <b>there is</b>. «Have» nunca significa «hay»."},
+      {q:"I ___ not from Mexico.", opciones:["am","is","are"], correcta:0,
+       exp:"Con <b>I</b> siempre va <b>am</b>: I am not = I'm not."}
+    ]
+  },
+  lectura: {
+    titulo: "Lucía and her house",
+    texto: [
+      "My name is Lucía. I am from Bogotá, but now I live in a small city near the mountains. I am twenty-six years old and I am a nurse. My family is not big: my mother, my father and my brother. My brother is a student. He is nineteen.",
+      "Our house is old but comfortable. There are three rooms and one bathroom. In the living room there is a brown table, four chairs and a big window. The window is my favorite place, because there is a tree in the garden and there are many birds in the morning.",
+      "I am happy here. My neighbors are friendly and the streets are quiet. There is a market near my house, so the fruit is always fresh. I am tired after work, but my home is calm. It is a good place for me."
+    ],
+    glosario: {
+      "mountains":"montañas","nurse":"enfermera","brother":"hermano","comfortable":"cómoda",
+      "bathroom":"baño","brown":"café / marrón","favorite":"favorito","tree":"árbol",
+      "garden":"jardín / patio","birds":"pájaros","neighbors":"vecinos","friendly":"amables",
+      "streets":"calles","quiet":"tranquilas","market":"mercado","fresh":"fresca",
+      "calm":"tranquilo","place":"lugar"
+    },
+    preguntas: [
+      {q:"Where does Lucía live now?", opciones:["In Bogotá","In a small city near the mountains","In a big city near the sea"], correcta:1,
+       exp:"El texto dice: «now I live in a small city near the mountains». Nació en Bogotá, pero ya no vive allí."},
+      {q:"What is her job?", opciones:["She is a teacher","She is a student","She is a nurse"], correcta:2,
+       exp:"«I am a nurse» = soy enfermera. Su hermano es el estudiante."},
+      {q:"How many rooms are there in her house?", opciones:["Three","Four","One"], correcta:0,
+       exp:"«There are three rooms and one bathroom»: tres habitaciones y un baño."},
+      {q:"Why is the window her favorite place?", opciones:["Because it is new","Because there is a tree and there are birds","Because the market is near"], correcta:1,
+       exp:"«because there is a tree in the garden and there are many birds in the morning»."}
+    ]
+  },
+  escritura: {
+    tema: "Preséntate",
+    instrucciones: "Escribe entre 60 y 100 palabras sobre ti: tu nombre, tu edad, de dónde eres, tu trabajo o estudio, tu familia y cómo es tu casa. Usa <b>am / is / are</b> y al menos una vez <b>there is</b> y <b>there are</b>.",
+    minPalabras: 50,
+    lista: [
+      "Escribí mi nombre, mi ciudad y mi trabajo o estudio.",
+      "Usé am con I, is con he/she/it y are con we/they.",
+      "Usé there is para una cosa y there are para varias.",
+      "Cada oración empieza con mayúscula y termina con punto.",
+      "Usé al menos cinco palabras nuevas del vocabulario de hoy.",
+      "Leí mi texto en voz alta una vez y corregí lo que sonó raro."
+    ],
+    modelo: "Hello. My name is Carlos. I am thirty-two years old and I am from Medellín. Now I live in a small city near the river. I am a driver and my work is busy, but I am happy.\n\nMy family is not big. There are four people in my house: my wife, my two daughters and me. My daughters are students. They are nine and twelve years old.\n\nOur house is old. There are two rooms, a kitchen and a small garden. In the kitchen there is a wooden table and four chairs. There is a big window near the door, so the house is not dark.\n\nI am tired today, but I am ready to learn English."
+  }
+},
+
+/* ===================== DÍA 2 ===================== */
+{
+  dia: 2,
+  titulo: "El presente simple",
+  foco: "Hablar de lo que haces todos los días",
+  vocab: [
+    {w:"to wake up", t:"despertarse", e:"I wake up at six o'clock.", et:"Me despierto a las seis."},
+    {w:"to get up", t:"levantarse", e:"He gets up very early.", et:"Él se levanta muy temprano."},
+    {w:"breakfast", t:"desayuno", e:"I eat breakfast at home.", et:"Desayuno en casa."},
+    {w:"lunch", t:"almuerzo", e:"We have lunch at one.", et:"Almorzamos a la una."},
+    {w:"dinner", t:"cena", e:"She cooks dinner for her family.", et:"Ella cocina la cena para su familia."},
+    {w:"to work", t:"trabajar", e:"They work in a bakery.", et:"Ellos trabajan en una panadería."},
+    {w:"to study", t:"estudiar", e:"I study English every night.", et:"Estudio inglés todas las noches."},
+    {w:"to start", t:"empezar", e:"My day starts at five.", et:"Mi día empieza a las cinco."},
+    {w:"to finish", t:"terminar", e:"He finishes work at two.", et:"Él termina de trabajar a las dos."},
+    {w:"morning", t:"mañana (parte del día)", e:"In the morning I drink coffee.", et:"En la mañana tomo café."},
+    {w:"afternoon", t:"tarde", e:"I sleep in the afternoon.", et:"Duermo en la tarde."},
+    {w:"evening", t:"tarde-noche", e:"We watch TV in the evening.", et:"Vemos televisión en la noche."},
+    {w:"night", t:"noche", e:"At night the street is quiet.", et:"En la noche la calle está tranquila."},
+    {w:"always", t:"siempre", e:"She always takes the bus.", et:"Ella siempre toma el bus."},
+    {w:"usually", t:"normalmente", e:"I usually eat rice.", et:"Normalmente como arroz."},
+    {w:"sometimes", t:"a veces", e:"Sometimes he walks to work.", et:"A veces él camina al trabajo."},
+    {w:"never", t:"nunca", e:"He never drinks coffee at night.", et:"Él nunca toma café en la noche."},
+    {w:"early", t:"temprano", e:"The customers come early.", et:"Los clientes llegan temprano."},
+    {w:"late", t:"tarde / con retraso", e:"I am late for my class.", et:"Llego tarde a mi clase."},
+    {w:"every day", t:"todos los días", e:"I practice English every day.", et:"Practico inglés todos los días."}
+  ],
+  gramatica: {
+    titulo: "Present simple: la -s de he, she, it",
+    explicacion: [
+      "El presente simple sirve para hablar de rutinas y de cosas que son siempre verdad: <i>I work</i>, <i>you work</i>, <i>we work</i>, <i>they work</i>.",
+      "La única diferencia importante: con <b>he, she, it</b> el verbo lleva <b>-s</b> al final. <i>He works</i>, <i>she studies</i>, <i>it starts</i>. Los verbos terminados en -o, -ch, -sh, -ss llevan <b>-es</b>: <i>he goes</i>, <i>she watches</i>. Si termina en consonante + y, cambia a <b>-ies</b>: <i>study → studies</i>.",
+      "Para negar y preguntar se usa el auxiliar <b>do</b> (o <b>does</b> con he/she/it), y entonces el verbo vuelve a su forma simple: <i>I do not work</i> (don't work), <i>she does not work</i> (doesn't work), <i>Do you work?</i>, <i>Does she work?</i>",
+      "Los adverbios de frecuencia (always, usually, sometimes, never) van <b>antes</b> del verbo principal: <i>I always eat rice</i>."
+    ],
+    ejemplos: [
+      {en:"I work in an office, but my brother works in a bakery.", es:"Yo trabajo en una oficina, pero mi hermano trabaja en una panadería."},
+      {en:"She does not eat breakfast at home.", es:"Ella no desayuna en casa."},
+      {en:"Do you study English every day?", es:"¿Estudias inglés todos los días?"}
+    ],
+    ejercicios: [
+      {q:"She ___ English every evening.", opciones:["study","studies","studys"], correcta:1,
+       exp:"Consonante + y → se cambia la y por <b>ies</b>: study → <b>studies</b>."},
+      {q:"He ___ eat breakfast at home.", opciones:["don't","doesn't","isn't"], correcta:1,
+       exp:"Con he, she, it la negación es <b>doesn't</b> + verbo simple. «Isn't» solo se usa con el verbo to be."},
+      {q:"___ you work on Saturdays?", opciones:["Do","Does","Are"], correcta:0,
+       exp:"Con you se pregunta con <b>Do</b>. «Are you working?» sería otra forma distinta."},
+      {q:"Omar ___ to bed at nine.", opciones:["go","goes","going"], correcta:1,
+       exp:"Omar = he, y «go» termina en -o, así que lleva <b>-es</b>: goes."},
+      {q:"I ___ coffee at night. (nunca)", opciones:["never drink","drink never","don't never drink"], correcta:0,
+       exp:"El adverbio de frecuencia va antes del verbo: I <b>never drink</b>. En inglés no se usa doble negación."}
+    ]
+  },
+  lectura: {
+    titulo: "Omar's day",
+    texto: [
+      "Omar works in a bakery in the city center. His day starts very early. He gets up at four o'clock and drinks a cup of coffee in the kitchen. He does not eat breakfast at home, because he eats bread at work.",
+      "He arrives at the bakery at five. First, he turns on the oven. Then he prepares the dough. The first customers come at seven, and they always want fresh bread. Omar finishes work at one in the afternoon.",
+      "In the afternoon he sleeps for two hours. He never sleeps more, because he studies English at six. His class is online, so he studies at home. After the class, he cooks dinner with his sister. They usually eat rice, chicken and salad.",
+      "Omar goes to bed at nine. He says: \"My life is simple, but I am never bored. Every day I learn something new at the bakery and in my class.\""
+    ],
+    glosario: {
+      "bakery":"panadería","arrives":"llega","oven":"horno","dough":"masa",
+      "customers":"clientes","bread":"pan","chicken":"pollo","salad":"ensalada",
+      "sleeps":"duerme","online":"en línea","bored":"aburrido","simple":"sencilla",
+      "kitchen":"cocina","cup":"taza","learn":"aprendo"
+    },
+    preguntas: [
+      {q:"What time does Omar get up?", opciones:["At five","At four","At seven"], correcta:1,
+       exp:"«He gets up at four o'clock». Llega a la panadería a las cinco, pero se levanta a las cuatro."},
+      {q:"Why doesn't he eat breakfast at home?", opciones:["Because he is not hungry","Because he eats bread at work","Because he has no kitchen"], correcta:1,
+       exp:"«because he eats bread at work» = porque come pan en el trabajo."},
+      {q:"What does Omar do at six in the afternoon?", opciones:["He studies English","He sleeps","He cooks dinner"], correcta:0,
+       exp:"«he studies English at six». Duerme antes y cocina después de la clase."},
+      {q:"How often is Omar bored?", opciones:["Always","Sometimes","Never"], correcta:2,
+       exp:"«I am never bored» = nunca estoy aburrido."}
+    ]
+  },
+  escritura: {
+    tema: "Mi rutina",
+    instrucciones: "Escribe entre 70 y 110 palabras sobre un día normal tuyo: a qué hora te levantas, qué comes, dónde trabajas o estudias y qué haces en la noche. Usa <b>always, usually, sometimes, never</b> por lo menos dos veces.",
+    minPalabras: 60,
+    lista: [
+      "Escribí las horas de mi día (I get up at…, I start at…).",
+      "Usé al menos dos adverbios de frecuencia antes del verbo.",
+      "Revisé que los verbos con he/she lleven -s.",
+      "Usé do / does solo en preguntas y negaciones.",
+      "Conté mi día en orden: mañana, tarde y noche.",
+      "Revisé la ortografía de las palabras nuevas de hoy."
+    ],
+    modelo: "I get up at five thirty every day. First, I drink a cup of coffee in the kitchen. I do not eat breakfast at home, because I am always late.\n\nI start work at seven. I work in an office in the city center. I usually eat lunch at one with my friend Marta. We talk about our families and our plans.\n\nI finish work at five. In the evening I study English for one hour. Then I cook dinner with my son. We often eat chicken and rice.\n\nI watch the news at nine, and I go to bed at ten. I never sleep more than seven hours, but I am not tired. My routine is simple and I like it."
+  }
+},
+
+/* ===================== DÍA 3 ===================== */
+{
+  dia: 3,
+  titulo: "El pasado simple",
+  foco: "Contar lo que pasó ayer",
+  vocab: [
+    {w:"yesterday", t:"ayer", e:"Yesterday I visited my grandmother.", et:"Ayer visité a mi abuela."},
+    {w:"last week", t:"la semana pasada", e:"Last week we cleaned the garden.", et:"La semana pasada limpiamos el jardín."},
+    {w:"ago", t:"hace (tiempo)", e:"He built this table fifty years ago.", et:"Él construyó esta mesa hace cincuenta años."},
+    {w:"was / were", t:"era, estaba / eran, estaban", e:"I was tired, but we were happy.", et:"Yo estaba cansado, pero estábamos felices."},
+    {w:"went (go)", t:"fui / fue (ir)", e:"She went to the village on Saturday.", et:"Ella fue al pueblo el sábado."},
+    {w:"ate (eat)", t:"comí / comió", e:"We ate soup together.", et:"Comimos sopa juntos."},
+    {w:"saw (see)", t:"vi / vio", e:"I saw my cousin at the market.", et:"Vi a mi primo en el mercado."},
+    {w:"made (make)", t:"hice / hizo", e:"My grandmother made rice with vegetables.", et:"Mi abuela hizo arroz con verduras."},
+    {w:"took (take)", t:"tomé / tomó", e:"I took the bus at seven.", et:"Tomé el bus a las siete."},
+    {w:"came (come)", t:"vine / vino", e:"He came back home at night.", et:"Él volvió a casa en la noche."},
+    {w:"told (tell)", t:"conté / contó", e:"She told me a story.", et:"Ella me contó una historia."},
+    {w:"bought (buy)", t:"compré / compró", e:"I bought two tickets.", et:"Compré dos boletos."},
+    {w:"to visit", t:"visitar", e:"I visited the village last month.", et:"Visité el pueblo el mes pasado."},
+    {w:"to walk", t:"caminar", e:"We walked to the kitchen.", et:"Caminamos a la cocina."},
+    {w:"to talk", t:"hablar / conversar", e:"We talked for three hours.", et:"Conversamos por tres horas."},
+    {w:"to clean", t:"limpiar", e:"They cleaned the garden.", et:"Ellos limpiaron el jardín."},
+    {w:"to plant", t:"sembrar / plantar", e:"She planted new flowers.", et:"Ella sembró flores nuevas."},
+    {w:"trip", t:"viaje", e:"The trip was long.", et:"El viaje fue largo."},
+    {w:"grandmother", t:"abuela", e:"My grandmother lives in a village.", et:"Mi abuela vive en un pueblo."},
+    {w:"photo", t:"foto", e:"I took only one photo.", et:"Tomé solo una foto."}
+  ],
+  gramatica: {
+    titulo: "Past simple: verbos regulares e irregulares",
+    explicacion: [
+      "Para hablar del pasado terminado se usa el <b>past simple</b>. Los verbos <b>regulares</b> solo añaden <b>-ed</b>, y es igual para todas las personas: <i>I walked, she walked, they walked</i>. Si el verbo termina en -e, solo se añade -d: <i>live → lived</i>.",
+      "Los verbos <b>irregulares</b> cambian por completo y hay que aprenderlos de memoria: <i>go → went</i>, <i>eat → ate</i>, <i>see → saw</i>, <i>make → made</i>, <i>take → took</i>, <i>come → came</i>, <i>tell → told</i>, <i>buy → bought</i>.",
+      "Para negar y preguntar se usa <b>did</b> y el verbo vuelve a su forma simple, sin -ed y sin cambio: <i>I did not go</i> (didn't go), <i>Did you go?</i> Nunca se dice <i>I didn't went</i>.",
+      "El verbo to be es especial: <b>was</b> (I, he, she, it) y <b>were</b> (you, we, they). Su negación no necesita did: <i>I was not tired</i>, <i>they were not here</i>."
+    ],
+    ejemplos: [
+      {en:"Last Saturday I visited my grandmother and we talked for three hours.", es:"El sábado pasado visité a mi abuela y conversamos por tres horas."},
+      {en:"I did not sleep on the bus, because the trip was short.", es:"No dormí en el bus, porque el viaje fue corto."},
+      {en:"Did you buy the tickets yesterday?", es:"¿Compraste los boletos ayer?"}
+    ],
+    ejercicios: [
+      {q:"Yesterday I ___ the bus at seven.", opciones:["take","took","taked"], correcta:1,
+       exp:"«Take» es irregular: su pasado es <b>took</b>. «Taked» no existe."},
+      {q:"She ___ soup and rice for us.", opciones:["make","made","maked"], correcta:1,
+       exp:"«Make» es irregular: <b>made</b>."},
+      {q:"We ___ for three hours in the kitchen.", opciones:["talk","talked","talks"], correcta:1,
+       exp:"«Talk» es regular, así que su pasado es <b>talked</b>."},
+      {q:"I ___ not sleep on the trip.", opciones:["did","do","was"], correcta:0,
+       exp:"Para negar en pasado con un verbo normal se usa <b>did not</b> + verbo simple: I didn't sleep."},
+      {q:"___ you visit your grandmother last Saturday?", opciones:["Did","Do","Were"], correcta:0,
+       exp:"Pregunta en pasado = <b>Did</b> + sujeto + verbo simple. «Were you…?» se usaría con el verbo to be."}
+    ]
+  },
+  lectura: {
+    titulo: "A day in the village",
+    texto: [
+      "Last Saturday I visited my grandmother in the village. I took the bus at seven in the morning. The trip was long, but I did not sleep. I looked at the fields and the small houses through the window.",
+      "My grandmother was in the garden when I arrived. She hugged me and we walked to the kitchen. She made soup and rice with vegetables. We ate together and we talked for three hours. She told me stories about my grandfather. He was a carpenter and he built the table in her kitchen fifty years ago.",
+      "In the afternoon we cleaned the garden. I cut the grass and she planted new flowers. Then we drank tea on the steps of the house.",
+      "I came back home at eight at night. I was tired, but I was happy. I did not take many photos, only one: my grandmother and her new flowers."
+    ],
+    glosario: {
+      "village":"pueblo","fields":"campos","through":"a través de","hugged":"abrazó",
+      "soup":"sopa","vegetables":"verduras","stories":"historias","grandfather":"abuelo",
+      "carpenter":"carpintero","built":"construyó","cut":"corté","grass":"pasto / césped",
+      "flowers":"flores","drank":"tomamos (beber)","steps":"escalones","arrived":"llegué"
+    },
+    preguntas: [
+      {q:"When did the writer visit the grandmother?", opciones:["Last Saturday","Yesterday","Last month"], correcta:0,
+       exp:"La primera oración dice «Last Saturday I visited my grandmother»."},
+      {q:"What did the grandmother cook?", opciones:["Chicken and bread","Soup and rice with vegetables","Only tea"], correcta:1,
+       exp:"«She made soup and rice with vegetables». El té lo tomaron en la tarde."},
+      {q:"Who built the table in the kitchen?", opciones:["The grandmother","The writer","The grandfather"], correcta:2,
+       exp:"«He was a carpenter and he built the table»: «he» se refiere al abuelo."},
+      {q:"How many photos did the writer take?", opciones:["Many","Only one","None"], correcta:1,
+       exp:"«I did not take many photos, only one» = no tomé muchas fotos, solo una."}
+    ]
+  },
+  escritura: {
+    tema: "Qué hice ayer",
+    instrucciones: "Escribe entre 70 y 120 palabras sobre tu día de ayer, en orden: la mañana, la tarde y la noche. Usa por lo menos tres verbos regulares con <b>-ed</b> y tres verbos irregulares.",
+    minPalabras: 60,
+    lista: [
+      "Empecé con una frase de tiempo: Yesterday… / Last night…",
+      "Usé tres o más verbos regulares terminados en -ed.",
+      "Usé tres o más verbos irregulares (went, ate, took, saw…).",
+      "En las negaciones escribí did not + verbo simple, sin -ed.",
+      "Usé was con I/he/she y were con we/they.",
+      "Terminé diciendo cómo me sentí."
+    ],
+    modelo: "Yesterday was a normal day, but it was good. I got up at six and I drank tea in the kitchen. I did not eat breakfast, because I was in a hurry.\n\nI took the bus at seven and I arrived at work at seven thirty. In the morning I wrote three reports and I answered many emails. At one I ate lunch with my brother. We talked about his new job.\n\nIn the afternoon I cleaned my desk and I helped a new colleague. I finished work at five.\n\nAfter work I walked to the market and I bought fruit and bread. I cooked dinner at home and I watched a film with my wife. I went to bed at ten. I was tired, but I was happy."
+  }
+},
+
+/* ===================== DÍA 4 ===================== */
+{
+  dia: 4,
+  titulo: "will, going to, can, should, must",
+  foco: "Hablar del futuro y de lo que puedes o debes hacer",
+  vocab: [
+    {w:"tomorrow", t:"mañana (el día)", e:"Tomorrow I will call the hotel.", et:"Mañana llamaré al hotel."},
+    {w:"next year", t:"el próximo año", e:"Next year I am going to move.", et:"El próximo año me voy a mudar."},
+    {w:"plan", t:"plan", e:"I have a simple plan.", et:"Tengo un plan sencillo."},
+    {w:"to move", t:"mudarse", e:"She is going to move to another city.", et:"Ella se va a mudar a otra ciudad."},
+    {w:"job", t:"trabajo / empleo", e:"I will look for a job in a hotel.", et:"Buscaré un trabajo en un hotel."},
+    {w:"to save", t:"ahorrar", e:"I must save money every month.", et:"Debo ahorrar dinero cada mes."},
+    {w:"money", t:"dinero", e:"A room is expensive, so I need money.", et:"Un cuarto es caro, así que necesito dinero."},
+    {w:"expensive", t:"caro", e:"The hotel is very expensive.", et:"El hotel es muy caro."},
+    {w:"ticket", t:"boleto / billete", e:"I am going to buy a bus ticket.", et:"Voy a comprar un boleto de bus."},
+    {w:"to travel", t:"viajar", e:"We will travel in March.", et:"Viajaremos en marzo."},
+    {w:"to need", t:"necesitar", e:"You need a passport for this trip.", et:"Necesitas un pasaporte para este viaje."},
+    {w:"to try", t:"intentar", e:"I must try.", et:"Debo intentarlo."},
+    {w:"maybe", t:"tal vez", e:"Maybe I will study tonight.", et:"Tal vez estudie esta noche."},
+    {w:"probably", t:"probablemente", e:"It will probably be in March.", et:"Probablemente será en marzo."},
+    {w:"ready", t:"listo / preparado", e:"I am not ready yet.", et:"Todavía no estoy listo."},
+    {w:"nervous", t:"nervioso", e:"I am a little nervous.", et:"Estoy un poco nervioso."},
+    {w:"change", t:"cambio", e:"It will be a good change.", et:"Será un buen cambio."},
+    {w:"advice", t:"consejo", e:"Her advice is good.", et:"Su consejo es bueno."},
+    {w:"to look for", t:"buscar", e:"He is going to look for a room.", et:"Él va a buscar un cuarto."},
+    {w:"at least", t:"al menos", e:"I should save at least two hundred dollars.", et:"Debería ahorrar al menos doscientos dólares."}
+  ],
+  gramatica: {
+    titulo: "Futuro (will / going to) y los modales can, should, must",
+    explicacion: [
+      "<b>be going to</b> se usa para planes ya decididos: <i>I am going to move next year</i> (ya lo decidí). Se forma con am/is/are + <b>going to</b> + verbo.",
+      "<b>will</b> se usa para decisiones del momento, promesas y predicciones: <i>I think it will be a good change</i>. Se forma con <b>will</b> + verbo simple, igual para todas las personas. La negación es <i>will not</i> (won't).",
+      "Los modales <b>can</b> (poder / saber hacer), <b>should</b> (debería, consejo) y <b>must</b> (deber, obligación fuerte) nunca llevan -s ni to: <i>she can speak</i>, <i>you should save</i>, <i>I must try</i>. El verbo que los sigue va siempre en forma simple.",
+      "Para preguntar, el modal va primero: <i>Can you help me?</i>, <i>Should I wait?</i>"
+    ],
+    ejemplos: [
+      {en:"I am going to finish my course in June, and then I will look for a job.", es:"Voy a terminar mi curso en junio, y después buscaré un trabajo."},
+      {en:"She can speak two languages, so she should try.", es:"Ella sabe hablar dos idiomas, así que debería intentarlo."},
+      {en:"You must save money if you want to travel.", es:"Debes ahorrar dinero si quieres viajar."}
+    ],
+    ejercicios: [
+      {q:"I ___ going to move next year.", opciones:["am","will","must"], correcta:0,
+       exp:"«Going to» necesita el verbo to be: I <b>am</b> going to, she is going to, they are going to."},
+      {q:"She ___ speak two languages.", opciones:["cans","can","can to"], correcta:1,
+       exp:"Los modales no cambian ni llevan to: <b>can speak</b>."},
+      {q:"You ___ save money if you want a room.", opciones:["should","should to","shoulds"], correcta:0,
+       exp:"<b>Should</b> + verbo simple, sin to y sin -s."},
+      {q:"I think it ___ be a good change.", opciones:["will","is going","must"], correcta:0,
+       exp:"Con «I think» se expresa una predicción, y para eso se usa <b>will</b> + verbo simple."},
+      {q:"In this country you ___ have a passport to travel.", opciones:["must","can't","should not"], correcta:0,
+       exp:"Es una obligación de la ley, así que se usa <b>must</b> = tienes que."}
+    ]
+  },
+  lectura: {
+    titulo: "My plan for next year",
+    texto: [
+      "Next year I am going to move to another city. I am not sure about the date, but it will probably be in March. I have a plan. First, I am going to finish my English course. Then I will look for a job in a hotel, because I can speak two languages now.",
+      "I must save money. A room in that city is expensive, so I should save at least three hundred dollars every month. I can eat less in restaurants; I am going to cook at home.",
+      "My sister says I should take a short trip first, to see the city and the neighborhoods. She is right. I am going to buy a bus ticket for January and I will stay with her friend for two nights.",
+      "I am a little nervous, but I think it will be a good change. I must try."
+    ],
+    glosario: {
+      "sure":"seguro","date":"fecha","course":"curso","languages":"idiomas",
+      "restaurants":"restaurantes","neighborhoods":"barrios","right":"razón / correcta",
+      "stay":"quedarme","nights":"noches","less":"menos","hundred":"cien",
+      "dollars":"dólares","nervous":"nervioso"
+    },
+    preguntas: [
+      {q:"When will the writer probably move?", opciones:["In January","In March","Next week"], correcta:1,
+       exp:"«it will probably be in March». En enero solo hará un viaje corto."},
+      {q:"How much should the writer save every month?", opciones:["At least three hundred dollars","Two hundred dollars","All the money"], correcta:0,
+       exp:"«I should save at least three hundred dollars every month»."},
+      {q:"Why can the writer look for a job in a hotel?", opciones:["Because the hotel is near","Because he can speak two languages","Because his sister works there"], correcta:1,
+       exp:"«because I can speak two languages now»."},
+      {q:"What is the sister's advice?", opciones:["To save more money","To cook at home","To take a short trip first"], correcta:2,
+       exp:"«My sister says I should take a short trip first»."}
+    ]
+  },
+  escritura: {
+    tema: "Mis planes",
+    instrucciones: "Escribe entre 80 y 120 palabras sobre tus planes para los próximos meses: qué vas a hacer, qué crees que pasará, qué puedes hacer ya y qué debes hacer. Usa <b>going to</b>, <b>will</b>, <b>can</b>, <b>should</b> y <b>must</b> al menos una vez cada uno.",
+    minPalabras: 70,
+    lista: [
+      "Usé going to para un plan que ya decidí.",
+      "Usé will para una predicción o una promesa.",
+      "Usé can, should y must, cada uno sin to y sin -s.",
+      "Ordené mis ideas con First… Then… After that…",
+      "Mencioné una dificultad y cómo la voy a resolver.",
+      "Revisé que después de cada modal el verbo esté en forma simple."
+    ],
+    modelo: "Next year I am going to change my life a little. First, I am going to finish my English course in June. I study every day, so I think I will pass the final exam.\n\nAfter that, I will look for a new job. I can use a computer and I can speak a little English now, so maybe I will work in a hotel or in an office.\n\nI must save money, because I want to move to a bigger city. I should save one hundred dollars every month. It is not easy, but it is possible.\n\nIn December I am going to travel with my sister. We are going to visit the coast for five days. I am nervous, but I am ready. I must try."
+  }
+},
+
+/* ===================== DÍA 5 ===================== */
+{
+  dia: 5,
+  titulo: "Preguntas, in / on / at y comparativos",
+  foco: "Pedir información y comparar cosas",
+  vocab: [
+    {w:"who", t:"quién", e:"Who is your teacher?", et:"¿Quién es tu profesor?"},
+    {w:"what", t:"qué", e:"What time do you open?", et:"¿A qué hora abren?"},
+    {w:"where", t:"dónde", e:"Where can I park?", et:"¿Dónde puedo estacionar?"},
+    {w:"when", t:"cuándo", e:"When does the class start?", et:"¿Cuándo empieza la clase?"},
+    {w:"why", t:"por qué", e:"Why is the second plan cheaper?", et:"¿Por qué el segundo plan es más barato?"},
+    {w:"how much", t:"cuánto (precio)", e:"How much is the membership?", et:"¿Cuánto cuesta la membresía?"},
+    {w:"how many", t:"cuántos", e:"How many classes are there?", et:"¿Cuántas clases hay?"},
+    {w:"cheap", t:"barato", e:"The second plan is cheaper.", et:"El segundo plan es más barato."},
+    {w:"big", t:"grande", e:"These machines are bigger than mine.", et:"Estas máquinas son más grandes que las mías."},
+    {w:"better", t:"mejor", e:"The weekend is better for me.", et:"El fin de semana es mejor para mí."},
+    {w:"worse", t:"peor", e:"The traffic is worse on Friday.", et:"El tráfico es peor los viernes."},
+    {w:"street", t:"calle", e:"I live on Palmas Street.", et:"Vivo en la calle Palmas."},
+    {w:"address", t:"dirección", e:"What is your address?", et:"¿Cuál es tu dirección?"},
+    {w:"email", t:"correo electrónico", e:"I sent an email to the gym.", et:"Envié un correo al gimnasio."},
+    {w:"price", t:"precio", e:"The price is on the website.", et:"El precio está en el sitio web."},
+    {w:"beginner", t:"principiante", e:"Do you have classes for beginners?", et:"¿Tienen clases para principiantes?"},
+    {w:"to open", t:"abrir", e:"They open at six in the morning.", et:"Abren a las seis de la mañana."},
+    {w:"to join", t:"inscribirse / unirse", e:"I want to join in January.", et:"Quiero inscribirme en enero."},
+    {w:"weekend", t:"fin de semana", e:"I am free on the weekend.", et:"Estoy libre el fin de semana."},
+    {w:"help", t:"ayuda", e:"Thank you for your help.", et:"Gracias por su ayuda."}
+  ],
+  gramatica: {
+    titulo: "Preguntas con wh-, preposiciones in / on / at y comparativos",
+    explicacion: [
+      "Las <b>preguntas con wh-</b> siguen este orden: palabra wh- + auxiliar + sujeto + verbo. <i>Where <b>do you</b> live?</i>, <i>What time <b>does the gym</b> open?</i>, <i>Why <b>is</b> the plan cheaper?</i> Con el verbo to be no hace falta auxiliar.",
+      "Preposiciones de <b>tiempo</b>: <b>in</b> para meses, años y partes del día (<i>in January, in the morning</i>); <b>on</b> para días y fechas (<i>on Monday, on the weekend</i>); <b>at</b> para horas exactas y «at night» (<i>at seven, at night</i>).",
+      "Preposiciones de <b>lugar</b>: <b>in</b> para espacios cerrados o ciudades (<i>in the kitchen, in Lima</i>); <b>on</b> para superficies y calles (<i>on the table, on Palmas Street</i>); <b>at</b> para puntos y lugares concretos (<i>at home, at the gym</i>).",
+      "<b>Comparativos</b>: a los adjetivos cortos se les añade <b>-er + than</b> (<i>cheaper than, bigger than</i>; si termina en consonante corta se dobla la letra: big → bigger). A los adjetivos largos se les pone <b>more … than</b> (<i>more expensive than</i>). Dos son irregulares: good → <b>better</b>, bad → <b>worse</b>."
+    ],
+    ejemplos: [
+      {en:"How much is the monthly price, and what time do you open on Saturdays?", es:"¿Cuánto cuesta el precio mensual, y a qué hora abren los sábados?"},
+      {en:"I live on Palmas Street, and my class is at seven in the evening.", es:"Vivo en la calle Palmas, y mi clase es a las siete de la noche."},
+      {en:"This gym is bigger and more expensive than my old gym.", es:"Este gimnasio es más grande y más caro que mi gimnasio anterior."}
+    ],
+    ejercicios: [
+      {q:"___ is the monthly membership?", opciones:["How much","How many","What time"], correcta:0,
+       exp:"Para preguntar un precio se usa <b>How much</b>. «How many» es para cantidades que se cuentan."},
+      {q:"I live ___ Palmas Street.", opciones:["in","on","at"], correcta:1,
+       exp:"Con el nombre de una calle se usa <b>on</b>: on Palmas Street."},
+      {q:"The class starts ___ seven ___ the evening.", opciones:["in / at","at / in","on / in"], correcta:1,
+       exp:"Hora exacta → <b>at</b> seven; parte del día → <b>in</b> the evening."},
+      {q:"This gym is ___ than my old gym.", opciones:["bigger","more big","biggest"], correcta:0,
+       exp:"«Big» es corto: se dobla la g y se añade -er → <b>bigger than</b>. «Biggest» sería el superlativo."},
+      {q:"The weekend is ___ for me than Monday.", opciones:["good","better","the best"], correcta:1,
+       exp:"«Good» es irregular: su comparativo es <b>better than</b>."}
+    ]
+  },
+  lectura: {
+    titulo: "An email to the gym",
+    texto: [
+      "From: ana.ruiz@mail.com   /   To: service@citygym.com   /   Subject: Questions about the membership",
+      "Hello,",
+      "My name is Ana Ruiz. I live on Palmas Street, very near your gym, and I want to join in January. I have some questions.",
+      "How much is the monthly membership? On your website there are two prices, and the second one is cheaper, but I do not understand the difference. Is the cheaper plan only for the morning?",
+      "What time do you open on Saturdays? I work from Monday to Friday, so the weekend is better for me. I can also come at seven in the evening.",
+      "Do you have classes for beginners? I am not very strong, and the machines in the photos look bigger than the machines in my old gym.",
+      "Finally, where can I park? Is there a parking area in the building?",
+      "Thank you for your help. I hope to visit you on Monday at four.",
+      "Best regards,\nAna Ruiz"
+    ],
+    glosario: {
+      "subject":"asunto","membership":"membresía","monthly":"mensual","website":"sitio web",
+      "difference":"diferencia","strong":"fuerte","machines":"máquinas","park":"estacionar",
+      "parking":"estacionamiento","building":"edificio","regards":"saludos","hope":"espero",
+      "understand":"entiendo","prices":"precios"
+    },
+    preguntas: [
+      {q:"Where does Ana live?", opciones:["In the gym building","On Palmas Street, near the gym","In another city"], correcta:1,
+       exp:"«I live on Palmas Street, very near your gym». Pregunta si hay estacionamiento, pero no vive en el edificio."},
+      {q:"Why is the weekend better for Ana?", opciones:["Because she works from Monday to Friday","Because the gym is cheaper","Because her friends go on Saturday"], correcta:0,
+       exp:"«I work from Monday to Friday, so the weekend is better for me»."},
+      {q:"What does Ana ask about the classes?", opciones:["If they are free","If there are classes for beginners","If the teacher speaks Spanish"], correcta:1,
+       exp:"«Do you have classes for beginners?»"},
+      {q:"When does Ana hope to visit the gym?", opciones:["On Saturday at seven","On Monday at four","In January at night"], correcta:1,
+       exp:"«I hope to visit you on Monday at four»: on + día, at + hora."}
+    ]
+  },
+  escritura: {
+    tema: "Un correo electrónico",
+    instrucciones: "Escribe un correo de 80 a 130 palabras a una escuela, un gimnasio o una tienda. Preséntate, haz <b>tres preguntas</b> con palabras wh- y compara algo con <b>-er than</b> o <b>more … than</b>. No olvides el saludo y la despedida.",
+    minPalabras: 70,
+    lista: [
+      "Escribí un asunto (Subject) corto y claro.",
+      "Empecé con un saludo (Hello, / Dear…) y me presenté.",
+      "Hice tres preguntas con How much, What time, Where, When o Why.",
+      "Usé in / on / at correctamente con horas, días y lugares.",
+      "Incluí una comparación con -er than o more … than.",
+      "Terminé con Thank you y una despedida (Best regards)."
+    ],
+    modelo: "Subject: Questions about your English classes\n\nHello,\n\nMy name is Rosa Pérez and I live on Bolívar Street, near your school. I want to start classes in February, and I have three questions.\n\nHow much is the monthly price for one class every day? On your website there are two plans, and the first plan is cheaper, but I do not understand the difference.\n\nWhat time do you open on Saturdays? I work from Monday to Friday, so the weekend is better for me. I can also come at eight in the evening.\n\nDo you have classes for beginners? My English is basic, and the other students are probably better than me.\n\nThank you for your help. I hope to visit you on Monday at five.\n\nBest regards,\nRosa Pérez"
+  }
+},
+
+/* ===================== DÍA 6 ===================== */
+{
+  dia: 6,
+  titulo: "Conectores",
+  foco: "Unir tus ideas y dar tu opinión",
+  vocab: [
+    {w:"and", t:"y", e:"I read and I write every day.", et:"Leo y escribo todos los días."},
+    {w:"but", t:"pero", e:"The app is useful, but it is not enough.", et:"La aplicación es útil, pero no es suficiente."},
+    {w:"because", t:"porque", e:"I use my phone because it is fast.", et:"Uso mi teléfono porque es rápido."},
+    {w:"so", t:"así que / entonces", e:"It is cheap, so many people use it.", et:"Es barato, así que mucha gente lo usa."},
+    {w:"also", t:"también", e:"The apps are also free.", et:"Las aplicaciones también son gratis."},
+    {w:"however", t:"sin embargo", e:"However, a phone does not answer questions.", et:"Sin embargo, un teléfono no responde preguntas."},
+    {w:"although", t:"aunque", e:"Although the app is patient, it is not a teacher.", et:"Aunque la aplicación es paciente, no es un profesor."},
+    {w:"therefore", t:"por lo tanto", e:"Therefore, I use two tools.", et:"Por lo tanto, uso dos herramientas."},
+    {w:"first", t:"primero", e:"First, a phone is always with you.", et:"Primero, el teléfono siempre está contigo."},
+    {w:"then", t:"luego / después", e:"Then I talk with a real person.", et:"Luego hablo con una persona real."},
+    {w:"finally", t:"finalmente", e:"Finally, I review my notes.", et:"Finalmente, repaso mis apuntes."},
+    {w:"for example", t:"por ejemplo", e:"For example, I learned two hundred words.", et:"Por ejemplo, aprendí doscientas palabras."},
+    {w:"in my opinion", t:"en mi opinión", e:"In my opinion, practice is necessary.", et:"En mi opinión, la práctica es necesaria."},
+    {w:"in conclusion", t:"en conclusión", e:"In conclusion, the phone is a first step.", et:"En conclusión, el teléfono es un primer paso."},
+    {w:"to agree", t:"estar de acuerdo", e:"I agree with the writer.", et:"Estoy de acuerdo con el autor."},
+    {w:"to disagree", t:"no estar de acuerdo", e:"My brother disagrees with me.", et:"Mi hermano no está de acuerdo conmigo."},
+    {w:"reason", t:"razón / motivo", e:"My first reason is the price.", et:"Mi primera razón es el precio."},
+    {w:"idea", t:"idea", e:"It is a good idea.", et:"Es una buena idea."},
+    {w:"important", t:"importante", e:"It is important to practice.", et:"Es importante practicar."},
+    {w:"enough", t:"suficiente", e:"One hour is not enough.", et:"Una hora no es suficiente."}
+  ],
+  gramatica: {
+    titulo: "Conectores: unir oraciones y ordenar un texto",
+    explicacion: [
+      "Los conectores <b>and</b> (y), <b>but</b> (pero), <b>or</b> (o), <b>because</b> (porque) y <b>so</b> (así que) unen dos oraciones dentro de la misma frase, con una coma antes de <i>but</i> y <i>so</i>: <i>The app is cheap, but it is not a teacher.</i>",
+      "Cuidado con la diferencia: <b>because</b> introduce la causa y <b>so</b> introduce el resultado. <i>I study at night <b>because</b> I work in the day.</i> / <i>I work in the day, <b>so</b> I study at night.</i> Las dos frases dicen lo mismo, pero el orden cambia.",
+      "<b>However</b> (sin embargo) y <b>Therefore</b> (por lo tanto) empiezan una oración nueva y llevan coma después: <i>However, a phone does not answer your questions.</i> <b>Although</b> (aunque) sí va dentro de la frase: <i>Although the app is patient, it is not a teacher.</i>",
+      "Para ordenar las ideas de un texto de opinión: <b>In my opinion…</b> → <b>First…</b> → <b>Also / For example…</b> → <b>However…</b> → <b>In conclusion…</b>"
+    ],
+    ejemplos: [
+      {en:"The app is free, so I use it every day. However, it does not answer my questions.", es:"La aplicación es gratis, así que la uso todos los días. Sin embargo, no responde mis preguntas."},
+      {en:"I study with my phone because it is fast and simple.", es:"Estudio con mi teléfono porque es rápido y sencillo."},
+      {en:"Although my English is basic, I can read a short text.", es:"Aunque mi inglés es básico, puedo leer un texto corto."}
+    ],
+    ejercicios: [
+      {q:"I use my phone ___ it is fast.", opciones:["because","so","but"], correcta:0,
+       exp:"Aquí se da la causa, y la causa se introduce con <b>because</b>."},
+      {q:"The app is cheap, ___ it does not answer my questions.", opciones:["but","because","also"], correcta:0,
+       exp:"Las dos ideas son opuestas, así que se unen con <b>but</b>."},
+      {q:"___, a phone is always with you. Second, the apps are cheap.", opciones:["First","Finally","However"], correcta:0,
+       exp:"Es la primera razón de la lista, así que empieza con <b>First</b>."},
+      {q:"___ the app is patient, it is not a teacher.", opciones:["Although","Because","So"], correcta:0,
+       exp:"<b>Although</b> = aunque: presenta algo positivo y luego la limitación."},
+      {q:"The price is low. ___, many people use it.", opciones:["Therefore","However","Although"], correcta:0,
+       exp:"Es una consecuencia, y para empezar una oración con una consecuencia se usa <b>Therefore</b> (por lo tanto)."}
+    ]
+  },
+  lectura: {
+    titulo: "Can you learn a language with a phone?",
+    texto: [
+      "In my opinion, learning a language with a phone is useful, but it is not enough.",
+      "First, a phone is always with you. You can practice on the bus or in a line at the bank, so you do not lose time. Also, the apps are cheap, and some of them are free. For example, I learned two hundred words in three months with my phone.",
+      "However, a phone does not answer your questions. When I do not understand a rule, the app only repeats the exercise. Although the app is patient, it is not a teacher.",
+      "Therefore, I use two tools. I study words and grammar with my phone every day, because it is fast and simple. Then, once a week, I talk with a real person. It is more difficult, but I learn more.",
+      "In conclusion, the phone is a good first step, but the second step is people."
+    ],
+    glosario: {
+      "useful":"útil","line":"fila","bank":"banco","lose":"perder","apps":"aplicaciones",
+      "answer":"responde","rule":"regla","repeats":"repite","exercise":"ejercicio",
+      "patient":"paciente","tools":"herramientas","once":"una vez","step":"paso",
+      "conclusion":"conclusión"
+    },
+    preguntas: [
+      {q:"What is the writer's main opinion?", opciones:["A phone is useless for languages","A phone is useful, but not enough","A phone is better than a teacher"], correcta:1,
+       exp:"La primera frase lo dice: «learning a language with a phone is useful, but it is not enough»."},
+      {q:"Why is a phone convenient, according to the text?", opciones:["Because it is always with you and you do not lose time","Because it speaks like a teacher","Because it is more difficult"], correcta:0,
+       exp:"«a phone is always with you… so you do not lose time»."},
+      {q:"What is the problem with the app?", opciones:["It is very expensive","It is not patient","It does not answer your questions"], correcta:2,
+       exp:"«However, a phone does not answer your questions». El texto dice que la aplicación sí es paciente."},
+      {q:"How often does the writer talk with a real person?", opciones:["Every day","Once a week","Never"], correcta:1,
+       exp:"«Then, once a week, I talk with a real person»."}
+    ]
+  },
+  escritura: {
+    tema: "Mi opinión",
+    instrucciones: "Escribe entre 90 y 140 palabras con tu opinión sobre una de estas preguntas: ¿es mejor estudiar en la mañana o en la noche?, ¿es mejor vivir en una ciudad grande o en un pueblo?, ¿es útil el teléfono para aprender? Da <b>dos razones</b>, un ejemplo y una objeción con <b>However</b>.",
+    minPalabras: 80,
+    lista: [
+      "Empecé con In my opinion… y dije claramente mi postura.",
+      "Di dos razones, ordenadas con First… y Also…",
+      "Incluí un ejemplo concreto con For example…",
+      "Escribí una objeción con However, … o Although…",
+      "Terminé con In conclusion… repitiendo mi idea principal.",
+      "Usé coma antes de but y so, y después de However."
+    ],
+    modelo: "In my opinion, it is better to study English in the morning.\n\nFirst, the mind is fresh after sleep, so it is easier to remember new words. For example, I learn ten words in twenty minutes in the morning, but at night I need one hour for the same work.\n\nAlso, the house is quiet at six o'clock. Nobody calls me and the television is off. Therefore, I can read a text two or three times without a problem.\n\nHowever, the morning is difficult for many people, because they get up early for work. Although my plan is good for me, it is not good for everybody.\n\nIn conclusion, the best hour is the hour that you can repeat every day. Twenty minutes every morning is better than two hours on Sunday."
+  }
+},
+
+/* ===================== DÍA 7 ===================== */
+{
+  dia: 7,
+  titulo: "Repaso general",
+  foco: "Juntar todo lo de la semana",
+  vocab: [
+    {w:"week", t:"semana", e:"This was my week with English.", et:"Esta fue mi semana con el inglés."},
+    {w:"to learn", t:"aprender", e:"I learned many new words.", et:"Aprendí muchas palabras nuevas."},
+    {w:"to practice", t:"practicar", e:"I practice every morning.", et:"Practico todas las mañanas."},
+    {w:"to remember", t:"recordar", e:"I remember the rule now.", et:"Ahora recuerdo la regla."},
+    {w:"to forget", t:"olvidar", e:"Sometimes I forget the irregular verbs.", et:"A veces olvido los verbos irregulares."},
+    {w:"mistake", t:"error", e:"A mistake is not a problem.", et:"Un error no es un problema."},
+    {w:"easy", t:"fácil", e:"The rule is easy.", et:"La regla es fácil."},
+    {w:"difficult", t:"difícil", e:"Speaking is more difficult than reading.", et:"Hablar es más difícil que leer."},
+    {w:"again", t:"otra vez", e:"I read the text again.", et:"Leí el texto otra vez."},
+    {w:"together", t:"juntos", e:"We studied together on Sunday.", et:"Estudiamos juntos el domingo."},
+    {w:"something", t:"algo", e:"I learn something new every day.", et:"Aprendo algo nuevo cada día."},
+    {w:"nothing", t:"nada", e:"On Sunday I did nothing.", et:"El domingo no hice nada."},
+    {w:"everyone", t:"todos", e:"Everyone makes mistakes.", et:"Todos cometen errores."},
+    {w:"really", t:"de verdad / realmente", e:"I am really tired today.", et:"Hoy estoy realmente cansado."},
+    {w:"very", t:"muy", e:"I was very nervous on Monday.", et:"El lunes estaba muy nervioso."},
+    {w:"too", t:"demasiado", e:"This text is too long for me.", et:"Este texto es demasiado largo para mí."},
+    {w:"proud", t:"orgulloso", e:"I am proud of this week.", et:"Estoy orgulloso de esta semana."},
+    {w:"sentence", t:"oración / frase", e:"I wrote my first sentence alone.", et:"Escribí mi primera oración solo."},
+    {w:"dictionary", t:"diccionario", e:"I did not use my dictionary.", et:"No usé mi diccionario."},
+    {w:"to continue", t:"continuar", e:"Next week I will continue.", et:"La próxima semana continuaré."}
+  ],
+  gramatica: {
+    titulo: "Repaso: los tres tiempos y las estructuras de la semana",
+    explicacion: [
+      "<b>Presente</b>: rutinas y cosas siempre verdaderas. <i>I work / he works</i>. Negación y pregunta con do / does. Recuerda la -s de he, she, it.",
+      "<b>Pasado</b>: lo que ya terminó. Regulares con -ed (<i>worked</i>), irregulares de memoria (<i>went, ate, took, wrote, sent</i>). Negación y pregunta con did + verbo simple. El verbo to be usa was / were.",
+      "<b>Futuro</b>: <i>going to</i> para planes ya decididos, <i>will</i> para predicciones y decisiones del momento. Los modales can, should, must van siempre seguidos del verbo en forma simple.",
+      "<b>Para describir</b>: there is / there are para decir «hay»; comparativos con -er than o more … than; in / on / at para tiempo y lugar; conectores (and, but, because, so, however, although) para unir las ideas."
+    ],
+    ejemplos: [
+      {en:"I study every day, I studied a lot last week, and next week I will study more.", es:"Estudio todos los días, estudié mucho la semana pasada, y la próxima semana estudiaré más."},
+      {en:"There were many new words on Monday, but now I can read a short text.", es:"Había muchas palabras nuevas el lunes, pero ahora puedo leer un texto corto."},
+      {en:"Writing is more difficult than reading, so I must practice every day.", es:"Escribir es más difícil que leer, así que debo practicar todos los días."}
+    ],
+    ejercicios: [
+      {q:"There ___ many new sounds in my head on Monday.", opciones:["was","were","is"], correcta:1,
+       exp:"«Sounds» es plural y la frase está en pasado, así que se usa <b>there were</b>."},
+      {q:"On Friday I ___ an email to the gym.", opciones:["send","sent","sended"], correcta:1,
+       exp:"«Send» es irregular: su pasado es <b>sent</b>."},
+      {q:"Next week I ___ continue with my course.", opciones:["will","am","was"], correcta:0,
+       exp:"Es una intención a futuro: <b>will</b> + verbo simple."},
+      {q:"He ___ get up at four every day.", opciones:["have to","has to","haves to"], correcta:1,
+       exp:"Con he, she, it el verbo «have to» se convierte en <b>has to</b>."},
+      {q:"Speaking is ___ difficult than reading.", opciones:["more","most","much"], correcta:0,
+       exp:"«Difficult» es un adjetivo largo, así que su comparativo es <b>more difficult than</b>."}
+    ]
+  },
+  lectura: {
+    titulo: "My week with English",
+    texto: [
+      "My name is Daniel and this was my week with English.",
+      "On Monday I was nervous. I only knew a few words: \"hello\", \"house\", \"family\". There were many new sounds in my head.",
+      "On Tuesday and Wednesday I studied verbs. I learned that I \"work\" every day, but yesterday I \"worked\". It was strange, but the rule is simple.",
+      "On Thursday I wrote about my plans. I am going to visit my cousin in May, and I must save money for the ticket. I wrote eighty words, and I did not use my dictionary for the first sentence.",
+      "On Friday I sent an email to a gym. I asked about the prices and the hours. The email was short, but it was correct.",
+      "Yesterday I read a text about phones and language, and I agreed with the writer.",
+      "Today I am writing this. It is only seven days, but I can read and I can write. Next week I will continue, because I am proud of this."
+    ],
+    glosario: {
+      "knew":"sabía","few":"pocas","sounds":"sonidos","verbs":"verbos","strange":"extraño",
+      "wrote":"escribí","cousin":"primo","eighty":"ochenta","asked":"pregunté","hours":"horarios",
+      "correct":"correcto","agreed":"estuve de acuerdo","writer":"autor","proud":"orgulloso"
+    },
+    preguntas: [
+      {q:"How did Daniel feel on Monday?", opciones:["Proud","Nervous","Tired"], correcta:1,
+       exp:"«On Monday I was nervous». Se siente orgulloso al final de la semana, no el lunes."},
+      {q:"What did he study on Tuesday and Wednesday?", opciones:["Verbs","Prepositions","Connectors"], correcta:0,
+       exp:"«On Tuesday and Wednesday I studied verbs»."},
+      {q:"What did Daniel do on Friday?", opciones:["He wrote about his plans","He read a text about phones","He sent an email to a gym"], correcta:2,
+       exp:"«On Friday I sent an email to a gym». Escribió sobre sus planes el jueves."},
+      {q:"What will he do next week?", opciones:["He will continue studying","He will travel to see his cousin","He will stop his course"], correcta:0,
+       exp:"«Next week I will continue, because I am proud of this»."}
+    ]
+  },
+  escritura: {
+    tema: "Mi semana",
+    instrucciones: "Escribe entre 100 y 150 palabras sobre tu semana de estudio: qué era difícil el día 1, qué aprendiste cada día, qué puedes hacer ahora y qué harás la próxima semana. Usa <b>pasado</b>, <b>presente</b> y <b>futuro</b> en el mismo texto.",
+    minPalabras: 90,
+    lista: [
+      "Conté el pasado con verbos en -ed e irregulares (was, learned, wrote…).",
+      "Dije qué puedo hacer ahora, en presente (Now I can…).",
+      "Dije qué haré la próxima semana con will o going to.",
+      "Ordené los días con On Monday… On Tuesday… Yesterday… Today…",
+      "Uní las ideas con but, because, so o however.",
+      "Releí el texto y corregí al menos un error que encontré."
+    ],
+    modelo: "This was my first week with English, and I am proud of it.\n\nOn Monday I learned the verb \"to be\". It was easy, but I made many mistakes with \"there is\" and \"there are\".\n\nOn Tuesday and Wednesday I studied the present simple and the past simple. The letter \"s\" in \"he works\" is small, but I forgot it three times. Yesterday I remembered it.\n\nOn Thursday I wrote about my plans. I am going to visit my cousin in April, and I must save money for the ticket.\n\nOn Friday I sent a short email to a school. I asked about the prices and the hours. It was difficult, but I did it alone.\n\nToday I can read a text of one hundred and fifty words and I can write ten sentences. Next week I will continue, because this is only the beginning."
+  }
+}
+
+];
+</script>
+
+<!-- ============================================================
+     LÓGICA DE LA APLICACIÓN
+     ============================================================ -->
+<script id="app">
+(function(){
+"use strict";
+
+/* ---------- utilidades ---------- */
+const $  = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.prototype.slice.call(r.querySelectorAll(s));
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const PASOS = [
+  {id:"vocab",    ico:"🃏", nombre:"Vocabulario"},
+  {id:"gramatica",ico:"🧩", nombre:"Gramática"},
+  {id:"lectura",  ico:"📖", nombre:"Lectura"},
+  {id:"escritura",ico:"✍️", nombre:"Escritura"}
+];
+const SECCIONES = [
+  {id:"inicio",   ico:"🏠", nombre:"Inicio"},
+  {id:"plan",     ico:"🗓️", nombre:"Plan"},
+  {id:"leccion",  ico:"📘", nombre:"Lección"},
+  {id:"repaso",   ico:"🔁", nombre:"Repaso"},
+  {id:"progreso", ico:"📈", nombre:"Progreso"}
+];
+const dia = n => CURSO[n-1];
+const contarPalabras = t => (String(t).trim().match(/[^\s]+/g) || []).length;
+function iso(d){ const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4); return z.toISOString().slice(0,10); }
+const hoyISO = () => iso(new Date());
+function masDias(n){ const d=new Date(); d.setDate(d.getDate()+n); return iso(d); }
+
+/* ---------- almacenamiento (con respaldo en memoria) ---------- */
+const CLAVE = "ingles7dias.v1";
+const Store = (function(){
+  let disponible = false;
+  try {
+    const t = "__prueba__";
+    window.localStorage.setItem(t, "1");
+    window.localStorage.removeItem(t);
+    disponible = true;
+  } catch (e) { disponible = false; }
+  return {
+    get disponible(){ return disponible; },
+    leer(){
+      if(!disponible) return null;
+      try { return JSON.parse(window.localStorage.getItem(CLAVE)); }
+      catch(e){ return null; }
+    },
+    escribir(obj){
+      if(!disponible) return false;
+      try { window.localStorage.setItem(CLAVE, JSON.stringify(obj)); return true; }
+      catch(e){ disponible = false; avisoAlmacenamiento(true); return false; }
+    },
+    borrar(){
+      if(!disponible) return;
+      try { window.localStorage.removeItem(CLAVE); } catch(e){}
+    }
+  };
+})();
+
+function avisoAlmacenamiento(lleno){
+  const n = $("#storageNotice");
+  n.hidden = false;
+  n.innerHTML = lleno
+    ? "⚠️ <b>No se pudo guardar.</b> El almacenamiento del navegador está lleno o bloqueado. Puedes seguir estudiando, pero el progreso de esta sesión se perderá al recargar. Copia tus textos antes de cerrar."
+    : "⚠️ <b>Este navegador no permite guardar el progreso</b> (modo privado o cookies bloqueadas). La app funciona igual, pero al recargar la página empezarás de nuevo.";
+}
+
+/* ---------- estado ---------- */
+function estadoNuevo(){
+  return {
+    v: 1,
+    tema: null,
+    diaActual: 1,
+    pasos: {},       // "3:vocab" -> true
+    vocab: {},       // "3:12" -> "sabe" | "repasar"
+    ejercicios: {},  // "3:g:0" -> {ok, primero, superado}
+    textos: {},      // "3" -> {texto, palabras, fecha}
+    checklist: {},   // "3:2" -> true
+    racha: { dias: 0, ultima: null }
+  };
+}
+let S = (function(){
+  const guardado = Store.leer();
+  const base = estadoNuevo();
+  if (!guardado || typeof guardado !== "object") return base;
+  Object.keys(base).forEach(k => {
+    if (guardado[k] !== undefined && guardado[k] !== null) base[k] = guardado[k];
+  });
+  if (!base.racha || typeof base.racha !== "object") base.racha = {dias:0, ultima:null};
+  return base;
+})();
+if (!Store.disponible) avisoAlmacenamiento(false);
+
+let guardadoPendiente = null;
+function guardar(){
+  clearTimeout(guardadoPendiente);
+  guardadoPendiente = setTimeout(() => Store.escribir(S), 120);
+}
+
+/* ---------- consultas sobre el estado ---------- */
+const pasoHecho = (d, p) => S.pasos[d+":"+p] === true;
+const diaHecho  = d => PASOS.every(p => pasoHecho(d, p.id));
+const diasHechos = () => CURSO.filter(l => diaHecho(l.dia)).length;
+function primerDiaPendiente(){
+  for (let i=1; i<=CURSO.length; i++) if (!diaHecho(i)) return i;
+  return CURSO.length;
+}
+function primerPasoPendiente(d){
+  const p = PASOS.find(p => !pasoHecho(d, p.id));
+  return p ? p.id : PASOS[0].id;
+}
+function rachaViva(){
+  const u = S.racha.ultima;
+  if (!u) return 0;
+  return (u === hoyISO() || u === masDias(-1)) ? (S.racha.dias || 0) : 0;
+}
+function registrarRacha(){
+  const hoy = hoyISO();
+  if (S.racha.ultima === hoy) return;
+  S.racha.dias = (S.racha.ultima === masDias(-1)) ? (S.racha.dias || 0) + 1 : 1;
+  S.racha.ultima = hoy;
+}
+function completarPaso(d, p){
+  if (pasoHecho(d, p)) return false;
+  S.pasos[d+":"+p] = true;
+  const completo = diaHecho(d);
+  if (completo) registrarRacha();
+  guardar();
+  return completo;
+}
+function palabrasAprendidas(){
+  return Object.keys(S.vocab).filter(k => S.vocab[k] === "sabe").length;
+}
+function listaRepaso(){
+  const out = [];
+  Object.keys(S.vocab).forEach(k => {
+    if (S.vocab[k] !== "repasar") return;
+    const p = k.split(":"), d = +p[0], i = +p[1];
+    if (dia(d) && dia(d).vocab[i]) out.push({clave:k, d:d, i:i, item:dia(d).vocab[i]});
+  });
+  return out.sort((a,b) => a.d - b.d || a.i - b.i);
+}
+function erroresRepaso(){
+  const out = [];
+  Object.keys(S.ejercicios).forEach(k => {
+    const r = S.ejercicios[k];
+    if (!r || r.primero !== false || r.superado) return;
+    const p = k.split(":"), d = +p[0], tipo = p[1], i = +p[2];
+    const l = dia(d);
+    if (!l) return;
+    const ej = tipo === "g" ? l.gramatica.ejercicios[i] : l.lectura.preguntas[i];
+    if (ej) out.push({clave:k, d:d, tipo:tipo, i:i, ej:ej});
+  });
+  return out.sort((a,b) => a.d - b.d || a.tipo.localeCompare(b.tipo) || a.i - b.i);
+}
+function estadisticas(){
+  const vals = Object.keys(S.ejercicios).map(k => S.ejercicios[k]);
+  const resp = vals.length;
+  const buenos = vals.filter(v => v.primero === true).length;
+  return {
+    respondidos: resp,
+    aciertos: buenos,
+    precision: resp ? Math.round(buenos * 100 / resp) : 0,
+    palabras: palabrasAprendidas(),
+    porRepasar: listaRepaso().length,
+    dias: diasHechos(),
+    textos: Object.keys(S.textos).length
+  };
+}
+
+/* ---------- tema claro / oscuro ---------- */
+function aplicarTema(){
+  const sistema = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const t = S.tema || sistema;
+  document.documentElement.setAttribute("data-theme", t);
+  const b = $("#themeBtn");
+  b.innerHTML = '<span aria-hidden="true">' + (t === "dark" ? "☀️" : "🌙") + "</span>";
+  b.setAttribute("aria-label", t === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
+}
+$("#themeBtn").addEventListener("click", () => {
+  const actual = document.documentElement.getAttribute("data-theme");
+  S.tema = actual === "dark" ? "light" : "dark";
+  aplicarTema(); guardar();
+  toast(S.tema === "dark" ? "Modo oscuro activado" : "Modo claro activado");
+});
+aplicarTema();
+
+/* ---------- avisos ---------- */
+let toastT = null;
+function toast(msg){
+  const t = $("#toast");
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toastT);
+  toastT = setTimeout(() => { t.hidden = true; }, 2600);
+}
+
+/* ---------- navegación ---------- */
+let vista = { seccion:"inicio", dia:1, paso:"vocab", tarjeta:0 };
+
+function pintarNav(){
+  $("#nav").innerHTML = SECCIONES.map(s =>
+    '<button class="nav-btn" type="button" data-nav="' + s.id + '"' +
+    (vista.seccion === s.id ? ' aria-current="page"' : "") + '>' +
+    '<span class="ico" aria-hidden="true">' + s.ico + '</span>' + s.nombre + "</button>"
+  ).join("");
+}
+function ir(seccion, opciones){
+  opciones = opciones || {};
+  if (seccion === "leccion") {
+    vista.dia = opciones.dia || vista.dia || 1;
+    vista.paso = opciones.paso || primerPasoPendiente(vista.dia);
+    vista.tarjeta = 0;
+  }
+  vista.seccion = seccion;
+  SECCIONES.forEach(s => { $("#screen-" + s.id).hidden = (s.id !== seccion); });
+  pintarNav();
+  pintar();
+  window.scrollTo({top:0, behavior:"instant" in window ? "instant" : "auto"});
+  const h = $("#screen-" + seccion + " h1");
+  if (h) { h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+}
+function pintar(){
+  ({inicio:pintarInicio, plan:pintarPlan, leccion:pintarLeccion, repaso:pintarRepaso, progreso:pintarProgreso})[vista.seccion]();
+}
+
+/* ============================================================
+   PANTALLA: INICIO
+   ============================================================ */
+function pintarInicio(){
+  const d = primerDiaPendiente();
+  S.diaActual = d;
+  const l = dia(d);
+  const hechos = diasHechos();
+  const todo = hechos === CURSO.length;
+  const pendiente = primerPasoPendiente(d);
+  const hechosHoy = PASOS.filter(p => pasoHecho(d, p.id)).length;
+  const st = estadisticas();
+
+  $("#screen-inicio").innerHTML =
+    '<p class="eyebrow">Tu plan de 7 días</p>' +
+    '<h1 id="t-inicio">' + (todo ? "¡Terminaste los 7 días! 🎉" : "Día " + d + ": " + esc(l.titulo)) + "</h1>" +
+    '<p class="muted">' + (todo
+      ? "Puedes repasar cualquier día o comparar tu primer texto con el último."
+      : esc(l.foco) + ". Hoy tienes 4 pasos: vocabulario, gramática, lectura y escritura.") + "</p>" +
+
+    '<div class="card">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.5rem">' +
+        '<b>Progreso de la semana</b>' +
+        '<span class="chip chip-primary">' + hechos + " de " + CURSO.length + " días</span>" +
+      "</div>" +
+      '<div class="bar"><i style="width:' + Math.round(hechos * 100 / CURSO.length) + '%"></i></div>' +
+      '<div class="week">' + CURSO.map(c =>
+        '<button type="button" class="week-day ' + (diaHecho(c.dia) ? "done" : "") + (c.dia === d && !todo ? " today" : "") +
+        '" data-dia="' + c.dia + '" aria-label="Día ' + c.dia + ": " + esc(c.titulo) +
+        (diaHecho(c.dia) ? " (completado)" : "") + '"><b>' + c.dia + "</b>" +
+        (diaHecho(c.dia) ? "✓" : "·") + "</button>").join("") + "</div>" +
+    "</div>" +
+
+    '<div class="card">' +
+      '<div class="stats" style="grid-template-columns:repeat(2,1fr)">' +
+        '<div class="stat"><span class="n">' + rachaViva() + '</span><span class="l">🔥 Días seguidos</span></div>' +
+        '<div class="stat"><span class="n">' + st.palabras + '</span><span class="l">🃏 Palabras que sé</span></div>' +
+      "</div>" +
+    "</div>" +
+
+    (todo ? "" :
+    '<div class="card">' +
+      '<p class="eyebrow">Sesión de hoy</p>' +
+      '<p class="small muted" style="margin-bottom:.7rem">' + hechosHoy + ' de 4 pasos listos · unos 30 minutos por paso</p>' +
+      PASOS.map(p =>
+        '<div style="display:flex;align-items:center;gap:.6rem;padding:.35rem 0">' +
+          '<span aria-hidden="true" style="font-size:1.1rem">' + p.ico + "</span>" +
+          '<span style="flex:1">' + p.nombre + "</span>" +
+          '<span class="chip ' + (pasoHecho(d, p.id) ? "chip-ok" : "") + '">' +
+            (pasoHecho(d, p.id) ? "✓ Listo" : (p.id === pendiente ? "Siguiente" : "Pendiente")) + "</span>" +
+        "</div>").join("") +
+    "</div>") +
+
+    '<button class="btn btn-primary btn-block" type="button" data-accion="continuar">' +
+      (todo ? "Repasar el día 7" : (hechosHoy ? "Continuar el día " + d : "Empezar el día " + d)) + "</button>" +
+
+    (st.porRepasar || erroresRepaso().length ?
+      '<p class="center small muted" style="margin-top:1rem">Tienes ' + st.porRepasar + ' palabras y ' +
+      erroresRepaso().length + ' ejercicios en <button class="btn btn-sm btn-ghost" type="button" data-nav="repaso">Repaso</button></p>' : "");
+}
+
+/* ============================================================
+   PANTALLA: PLAN
+   ============================================================ */
+function pintarPlan(){
+  $("#screen-plan").innerHTML =
+    '<p class="eyebrow">Plan de estudio</p>' +
+    '<h1 id="t-plan">Los 7 días</h1>' +
+    '<p class="muted">Puedes abrir cualquier día cuando quieras. Los días que terminaste quedan marcados con un ✓.</p>' +
+    CURSO.map(l => {
+      const hecho = diaHecho(l.dia);
+      const n = PASOS.filter(p => pasoHecho(l.dia, p.id)).length;
+      return '<button class="day-item ' + (hecho ? "done" : "") + '" type="button" data-dia="' + l.dia + '">' +
+        '<span class="num" aria-hidden="true">' + (hecho ? "✓" : l.dia) + "</span>" +
+        '<span class="t"><b>Día ' + l.dia + ": " + esc(l.titulo) + "</b>" +
+        '<span>' + esc(l.foco) + " · " + (hecho ? "Completado" : n + " de 4 pasos") + "</span></span>" +
+        '<span class="go" aria-hidden="true">›</span></button>';
+    }).join("") +
+    '<p class="small muted center" style="margin-top:1rem">Escribir: ' +
+      CURSO.map(l => esc(l.escritura.tema.toLowerCase())).join(" · ") + "</p>";
+}
+
+/* ============================================================
+   PANTALLA: LECCIÓN (4 pasos)
+   ============================================================ */
+let palabrasVistas = {};   // palabras del glosario ya tocadas (solo esta sesión)
+
+function pintarLeccion(){
+  const d = vista.dia, l = dia(d);
+  if (!l) { ir("plan"); return; }
+  const cuerpo = ({vocab:pasoVocab, gramatica:pasoGramatica, lectura:pasoLectura, escritura:pasoEscritura})[vista.paso](l);
+
+  $("#screen-leccion").innerHTML =
+    '<p class="eyebrow">Día ' + d + " de " + CURSO.length + "</p>" +
+    '<h1 id="t-leccion">' + esc(l.titulo) + "</h1>" +
+    '<div class="steps" role="tablist" aria-label="Pasos de la lección">' +
+      PASOS.map(p =>
+        '<button class="step-btn ' + (pasoHecho(d, p.id) ? "done" : "") + '" type="button" role="tab" ' +
+        'aria-selected="' + (vista.paso === p.id ? "true" : "false") + '" data-paso="' + p.id + '">' +
+        '<span class="ico" aria-hidden="true">' + p.ico + "</span>" + p.nombre + "</button>").join("") +
+    "</div>" +
+    '<div id="pasoBody">' + cuerpo + "</div>";
+
+  if (vista.paso === "escritura") montarEscritura(l);
+}
+
+function navPasos(l, idPaso){
+  const i = PASOS.findIndex(p => p.id === idPaso);
+  const prev = PASOS[i-1], sig = PASOS[i+1];
+  return '<div class="btn-row" style="margin-top:1.2rem">' +
+    (prev ? '<button class="btn btn-ghost" type="button" data-paso="' + prev.id + '">‹ ' + prev.nombre + "</button>" : "") +
+    (sig ? '<button class="btn btn-primary" type="button" data-paso="' + sig.id + '">' + sig.nombre + " ›</button>"
+         : '<button class="btn btn-primary" type="button" data-nav="plan">Volver al plan</button>') +
+    "</div>";
+}
+
+/* ---------- paso 1: vocabulario ---------- */
+function pasoVocab(l){
+  return '<p class="eyebrow">Paso 1 · Vocabulario</p>' +
+    '<p class="muted small">Mira la palabra, intenta recordarla y luego muestra la traducción. Marca <b>La sé</b> si la recordaste y <b>Repasar</b> si no.</p>' +
+    '<div id="flashZone">' + tarjetaVocab(l) + "</div>" + navPasos(l, "vocab");
+}
+function tarjetaVocab(l){
+  const total = l.vocab.length;
+  const i = Math.min(vista.tarjeta, total - 1);
+  const v = l.vocab[i];
+  const marcada = S.vocab[l.dia + ":" + i];
+  const respondidas = l.vocab.filter((_, k) => S.vocab[l.dia + ":" + k]).length;
+  const revelada = !!vista.revelada;
+
+  return '<div class="card-tight" style="margin-bottom:.7rem">' +
+      '<div class="bar"><i style="width:' + Math.round(respondidas * 100 / total) + '%"></i></div>' +
+      '<p class="small muted center" style="margin:.4rem 0 0">Tarjeta ' + (i+1) + " de " + total +
+      " · " + respondidas + " marcadas</p>" +
+    "</div>" +
+    '<div class="flash">' +
+      '<span class="word">' + esc(v.w) + "</span>" +
+      (revelada
+        ? '<span class="tr">' + esc(v.t) + "</span>" +
+          '<p class="ex" style="margin:.4rem 0 0">“' + esc(v.e) + "”</p>" +
+          '<p class="ex-tr" style="margin:0">' + esc(v.et) + "</p>"
+        : '<p class="muted small" style="margin:0">¿Recuerdas qué significa?</p>') +
+    "</div>" +
+    '<div aria-live="polite" class="sr-only">' + (revelada ? esc(v.w) + ": " + esc(v.t) : "") + "</div>" +
+    (revelada
+      ? '<div class="btn-row" style="margin-top:.8rem">' +
+          '<button class="btn btn-ok" type="button" data-accion="vocab-sabe">👍 La sé</button>' +
+          '<button class="btn btn-warn" type="button" data-accion="vocab-repasar">🔁 Repasar</button>' +
+        "</div>"
+      : '<button class="btn btn-primary btn-block" style="margin-top:.8rem" type="button" data-accion="vocab-revelar">Mostrar traducción</button>') +
+    '<div class="btn-row" style="margin-top:.6rem">' +
+      '<button class="btn btn-ghost btn-sm" type="button" data-accion="vocab-prev"' + (i === 0 ? " disabled" : "") + ">‹ Anterior</button>" +
+      '<button class="btn btn-ghost btn-sm" type="button" data-accion="vocab-next"' + (i >= total-1 ? " disabled" : "") + ">Siguiente ›</button>" +
+    "</div>" +
+    (marcada ? '<p class="small center muted" style="margin-top:.5rem">Esta tarjeta está marcada como <b>' +
+      (marcada === "sabe" ? "la sé" : "para repasar") + "</b>.</p>" : "") +
+    (respondidas === total
+      ? '<div class="feedback ok" style="margin-top:.8rem"><b>¡Vocabulario terminado!</b> Marcaste las ' + total + " palabras del día.</div>"
+      : "");
+}
+function refrescarVocab(){
+  const l = dia(vista.dia);
+  $("#flashZone").innerHTML = tarjetaVocab(l);
+  $$("#flashZone .step-btn, #flashZone .btn").length;
+  const sel = $("#flashZone .btn-primary") || $("#flashZone .btn-ok");
+  if (sel) sel.focus({preventScroll:true});
+}
+function marcarVocab(valor){
+  const l = dia(vista.dia), total = l.vocab.length;
+  const i = Math.min(vista.tarjeta, total - 1);
+  S.vocab[l.dia + ":" + i] = valor;
+  guardar();
+  const todas = l.vocab.every((_, k) => S.vocab[l.dia + ":" + k]);
+  if (todas) {
+    const diaCompleto = completarPaso(l.dia, "vocab");
+    vista.revelada = false;
+    pintarLeccion();
+    if (diaCompleto) festejarDia(l.dia); else toast("Paso de vocabulario completado ✓");
+    return;
+  }
+  if (i < total - 1) vista.tarjeta = i + 1;
+  else { const falta = l.vocab.findIndex((_, k) => !S.vocab[l.dia + ":" + k]); if (falta >= 0) vista.tarjeta = falta; }
+  vista.revelada = false;
+  refrescarVocab();
+}
+
+/* ---------- paso 2: gramática ---------- */
+function pasoGramatica(l){
+  const g = l.gramatica;
+  return '<p class="eyebrow">Paso 2 · Gramática</p>' +
+    '<div class="card"><h2>' + esc(g.titulo) + "</h2>" +
+      g.explicacion.map(p => "<p>" + p + "</p>").join("") +
+    "</div>" +
+    '<div class="card"><p class="eyebrow">Tres ejemplos</p>' +
+      g.ejemplos.map(e =>
+        '<p style="margin-bottom:.7rem"><span style="font-family:var(--ff-read);font-size:1.07rem">' + esc(e.en) +
+        '</span><br><span class="small muted">' + esc(e.es) + "</span></p>").join("") +
+    "</div>" +
+    '<h2 style="margin-top:1.3rem">5 ejercicios</h2>' +
+    '<p class="muted small">Elige una opción. La respuesta y la explicación aparecen de inmediato.</p>' +
+    '<div id="ejZone">' + g.ejercicios.map((e,i) => bloquePregunta(l.dia, "g", i, e)).join("") + "</div>" +
+    '<div id="ejResumen">' + resumenEjercicios(l, "g") + "</div>" +
+    navPasos(l, "gramatica");
+}
+function bloquePregunta(d, tipo, i, e, prefijo){
+  const clave = d + ":" + tipo + ":" + i;
+  const r = S.ejercicios[clave];
+  const titulo = (prefijo || (i+1) + ". ") + esc(e.q).replace(/___/g, '<span class="gap" aria-label="espacio en blanco">____</span>');
+  return '<div class="q" data-q="' + clave + '">' +
+    '<p class="qt">' + titulo + "</p>" +
+    '<div class="opts">' + e.opciones.map((o, k) => {
+      let cls = "opt", extra = "";
+      if (r) {
+        extra = " disabled";
+        if (k === e.correcta) cls += " is-ok";
+        else if (r.elegida === k) cls += " is-bad";
+      }
+      return '<button class="' + cls + '" type="button" data-resp="' + clave + "|" + k + '"' + extra + '>' +
+        '<span class="mark" aria-hidden="true">' + String.fromCharCode(65+k) + "</span>" +
+        "<span>" + esc(o) + "</span></button>";
+    }).join("") + "</div>" +
+    (r ? '<div class="feedback ' + (r.elegida === e.correcta ? "ok" : "bad") + '">' +
+          "<b>" + (r.elegida === e.correcta ? "✓ Correcto" : "✗ Respuesta correcta: " + esc(e.opciones[e.correcta])) + "</b>" +
+          e.exp + "</div>" : "") +
+    "</div>";
+}
+function resumenEjercicios(l, tipo){
+  const lista = tipo === "g" ? l.gramatica.ejercicios : l.lectura.preguntas;
+  const resp = lista.filter((_, i) => S.ejercicios[l.dia + ":" + tipo + ":" + i]);
+  const ok = lista.filter((_, i) => {
+    const r = S.ejercicios[l.dia + ":" + tipo + ":" + i];
+    return r && r.elegida === lista[i].correcta;
+  });
+  if (resp.length < lista.length)
+    return '<p class="small muted center">Respondidos ' + resp.length + " de " + lista.length + "</p>";
+  return '<div class="feedback ' + (ok.length === lista.length ? "ok" : "bad") + '"><b>' +
+    (ok.length === lista.length ? "¡Perfecto! " : "") + "Resultado: " + ok.length + " de " + lista.length + " correctos.</b>" +
+    (ok.length === lista.length
+      ? "Puedes pasar al siguiente paso."
+      : "Los que fallaste están guardados en la pantalla de <b>Repaso</b> para volver a intentarlos.") + "</div>";
+}
+function responder(clave, k){
+  const p = clave.split(":"), d = +p[0], tipo = p[1], i = +p[2];
+  const l = dia(d);
+  const e = tipo === "g" ? l.gramatica.ejercicios[i] : l.lectura.preguntas[i];
+  if (S.ejercicios[clave]) return;
+  const acierto = k === e.correcta;
+  S.ejercicios[clave] = { elegida: k, ok: acierto, primero: acierto, superado: false };
+  guardar();
+
+  const cont = $('[data-q="' + clave + '"]');
+  if (cont) cont.outerHTML = bloquePregunta(d, tipo, i, e);
+  const lista = tipo === "g" ? l.gramatica.ejercicios : l.lectura.preguntas;
+  const todas = lista.every((_, j) => S.ejercicios[d + ":" + tipo + ":" + j]);
+  const zonaRes = tipo === "g" ? $("#ejResumen") : $("#pregResumen");
+  if (zonaRes) zonaRes.innerHTML = resumenEjercicios(l, tipo);
+  if (todas) {
+    const paso = tipo === "g" ? "gramatica" : "lectura";
+    const completo = completarPaso(d, paso);
+    $$(".step-btn").forEach(b => { if (b.dataset.paso === paso) b.classList.add("done"); });
+    if (completo) festejarDia(d); else toast("Paso de " + (tipo === "g" ? "gramática" : "lectura") + " completado ✓");
+  }
+}
+
+/* ---------- paso 3: lectura ---------- */
+function pasoLectura(l){
+  const r = l.lectura;
+  return '<p class="eyebrow">Paso 3 · Lectura</p>' +
+    '<div class="card"><h2>' + esc(r.titulo) + "</h2>" +
+      '<p class="muted small">Las palabras <span class="kw" style="cursor:default">subrayadas</span> tienen traducción: tócalas (o pulsa Enter sobre ellas) y aparecerá abajo.</p>' +
+      '<div class="reading">' + r.texto.map(p => "<p>" + resaltar(p, r.glosario) + "</p>").join("") + "</div>" +
+      '<div class="glossbox" id="glossbox" role="status" aria-live="polite" hidden></div>' +
+    "</div>" +
+    '<h2 style="margin-top:1.3rem">4 preguntas de comprensión</h2>' +
+    '<div id="pregZone">' + r.preguntas.map((e,i) => bloquePregunta(l.dia, "q", i, e)).join("") + "</div>" +
+    '<div id="pregResumen">' + resumenEjercicios(l, "q") + "</div>" +
+    navPasos(l, "lectura");
+}
+function resaltar(parrafo, glosario){
+  return parrafo.split(/([A-Za-z']+)/).map(seg => {
+    if (/^[A-Za-z']+$/.test(seg)) {
+      const k = seg.toLowerCase();
+      if (glosario[k]) {
+        return '<button type="button" class="kw' + (palabrasVistas[k] ? " seen" : "") +
+          '" data-kw="' + esc(k) + '" aria-label="' + esc(seg) + ', ver traducción">' + esc(seg) + "</button>";
+      }
+      return esc(seg);
+    }
+    return esc(seg).replace(/\n/g, "<br>");
+  }).join("");
+}
+function mostrarGlosa(k){
+  const g = dia(vista.dia).lectura.glosario;
+  if (!g[k]) return;
+  palabrasVistas[k] = true;
+  $$('.kw[data-kw="' + k + '"]').forEach(b => b.classList.add("seen"));
+  const caja = $("#glossbox");
+  caja.innerHTML = "<span><b>" + esc(k) + "</b> = " + esc(g[k]) + "</span>" +
+    '<button type="button" class="gb-x" data-accion="cerrar-glosa" aria-label="Cerrar la traducción">\u2715</button>';
+  caja.hidden = false;
+}
+
+/* ---------- paso 4: escritura ---------- */
+function pasoEscritura(l){
+  const w = l.escritura;
+  const guardadoTxt = S.textos[l.dia];
+  const yaHecho = pasoHecho(l.dia, "escritura");
+  return '<p class="eyebrow">Paso 4 · Escritura</p>' +
+    '<div class="card"><h2>' + esc(w.tema) + "</h2><p>" + w.instrucciones + "</p>" +
+      '<p class="small muted">Mínimo para completar el paso: <b>' + w.minPalabras + " palabras</b>.</p></div>" +
+    '<div class="card">' +
+      '<label for="texto" style="font-weight:650;display:block;margin-bottom:.4rem">Tu texto en inglés</label>' +
+      '<textarea id="texto" spellcheck="false" placeholder="Escribe aquí, en inglés…">' +
+        esc(guardadoTxt ? guardadoTxt.texto : "") + "</textarea>" +
+      '<div class="counter"><span id="contador" class="muted" role="status" aria-live="polite">0 palabras</span>' +
+        '<span class="small muted" id="guardadoInfo">' +
+          (guardadoTxt ? "Guardado el " + esc(guardadoTxt.fecha) : "Sin guardar") + "</span></div>" +
+      '<div class="btn-row" style="margin-top:.8rem">' +
+        '<button class="btn btn-ghost" type="button" data-accion="guardar-texto">💾 Guardar borrador</button>' +
+        '<button class="btn btn-primary" type="button" data-accion="terminar-texto">Terminar y ver el texto modelo</button>' +
+      "</div>" +
+    "</div>" +
+    '<div class="card"><p class="eyebrow">Autorrevisión</p>' +
+      '<p class="small muted">Léelo otra vez y marca lo que cumpliste. Nadie corrige por ti: así aprendes a revisarte.</p>' +
+      '<ul class="check-list">' + w.lista.map((t,i) =>
+        "<li><label><input type=\"checkbox\" data-check=\"" + l.dia + ":" + i + '"' +
+        (S.checklist[l.dia + ":" + i] ? " checked" : "") + "><span>" + esc(t) + "</span></label></li>").join("") +
+      "</ul></div>" +
+    '<div id="modeloZone">' + (yaHecho ? bloqueModelo(l) : "") + "</div>" +
+    navPasos(l, "escritura");
+}
+function bloqueModelo(l){
+  return '<div class="card"><p class="eyebrow">Texto modelo</p>' +
+    '<p class="small muted">Compáralo con el tuyo: fíjate en el orden de las palabras y en los verbos. No tiene que ser igual al tuyo.</p>' +
+    '<div class="model">' + esc(l.escritura.modelo) + "</div></div>";
+}
+function montarEscritura(l){
+  const ta = $("#texto"), cont = $("#contador");
+  const pinta = () => {
+    const n = contarPalabras(ta.value);
+    cont.textContent = n + (n === 1 ? " palabra" : " palabras") +
+      (n < l.escritura.minPalabras ? " · faltan " + (l.escritura.minPalabras - n) : " · suficiente ✓");
+  };
+  ta.addEventListener("input", pinta);
+  pinta();
+  $$('[data-check]').forEach(c => c.addEventListener("change", () => {
+    S.checklist[c.dataset.check] = c.checked; guardar();
+  }));
+}
+function guardarTexto(terminar){
+  const l = dia(vista.dia), ta = $("#texto");
+  const txt = ta.value.trim(), n = contarPalabras(txt);
+  if (!n) { toast("Escribe algo antes de guardar"); ta.focus(); return; }
+  S.textos[l.dia] = { texto: txt, palabras: n, fecha: new Date().toLocaleDateString("es") };
+  guardar();
+  $("#guardadoInfo").textContent = "Guardado el " + S.textos[l.dia].fecha;
+  if (!terminar) { toast("Borrador guardado 💾"); return; }
+  if (n < l.escritura.minPalabras) {
+    toast("Guardado, pero faltan " + (l.escritura.minPalabras - n) + " palabras para completar el paso");
+    return;
+  }
+  const completo = completarPaso(l.dia, "escritura");
+  $("#modeloZone").innerHTML = bloqueModelo(l);
+  $$(".step-btn").forEach(b => { if (b.dataset.paso === "escritura") b.classList.add("done"); });
+  $("#modeloZone").scrollIntoView({behavior:"smooth", block:"start"});
+  if (completo) festejarDia(l.dia); else toast("Paso de escritura completado ✓");
+}
+
+function festejarDia(d){
+  toast("🎉 ¡Día " + d + " completado! Racha: " + rachaViva() + (rachaViva() === 1 ? " día" : " días"));
+}
+
+/* ============================================================
+   PANTALLA: REPASO
+   ============================================================ */
+function pintarRepaso(){
+  const palabras = listaRepaso();
+  const fallos = erroresRepaso();
+  let html = '<p class="eyebrow">Repaso</p><h1 id="t-repaso">Lo que te costó</h1>' +
+    '<p class="muted">Aquí se juntan las palabras que marcaste como «Repasar» y los ejercicios que fallaste, de todos los días.</p>';
+
+  html += '<h2 style="margin-top:1.2rem">🃏 Palabras por repasar (' + palabras.length + ")</h2>";
+  if (!palabras.length) {
+    html += '<div class="card empty"><span class="big" aria-hidden="true">✨</span>No tienes palabras pendientes. ' +
+      "Cuando marques una tarjeta como «Repasar», aparecerá aquí.</div>";
+  } else {
+    html += palabras.map(p =>
+      '<div class="card card-tight">' +
+        '<div style="display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap">' +
+          '<b style="font-size:1.15rem">' + esc(p.item.w) + "</b>" +
+          '<span style="color:var(--primary);font-weight:650">' + esc(p.item.t) + "</span>" +
+          '<span class="chip" style="margin-left:auto">Día ' + p.d + "</span>" +
+        "</div>" +
+        '<p class="ex" style="font-family:var(--ff-read);font-style:italic;margin:.4rem 0 .1rem">“' + esc(p.item.e) + "”</p>" +
+        '<p class="small muted" style="margin:0 0 .6rem">' + esc(p.item.et) + "</p>" +
+        '<button class="btn btn-ok btn-sm" type="button" data-accion="ya-la-se" data-clave="' + p.clave + '">👍 Ya la sé</button>' +
+      "</div>").join("");
+  }
+
+  html += '<h2 style="margin-top:1.4rem">🧩 Ejercicios fallados (' + fallos.length + ")</h2>";
+  if (!fallos.length) {
+    html += '<div class="card empty"><span class="big" aria-hidden="true">🎯</span>No hay ejercicios fallados. ' +
+      "Si fallas alguno, podrás repetirlo aquí.</div>";
+  } else {
+    html += '<p class="small muted">Vuelve a intentarlo. Si aciertas, el ejercicio sale de la lista (tu porcentaje de aciertos no cambia).</p>' +
+      '<div id="repasoEj">' + fallos.map(f => bloqueRepaso(f)).join("") + "</div>";
+  }
+  $("#screen-repaso").innerHTML = html;
+}
+function bloqueRepaso(f){
+  const estado = S.repasoTmp && S.repasoTmp[f.clave];
+  const titulo = "Día " + f.d + " · " + (f.tipo === "g" ? "Gramática" : "Lectura") + " · ";
+  return '<div class="q" data-rq="' + f.clave + '">' +
+    '<p class="qt"><span class="chip chip-accent" style="margin-right:.4rem">' + esc(titulo.trim()) + "</span><br>" +
+      esc(f.ej.q).replace(/___/g, '<span class="gap">____</span>') + "</p>" +
+    '<div class="opts">' + f.ej.opciones.map((o,k) =>
+      '<button type="button" class="opt' + (estado !== undefined ? (k === f.ej.correcta ? " is-ok" : (estado === k ? " is-bad" : "")) : "") +
+      '" data-rep="' + f.clave + "|" + k + '"' + (estado !== undefined ? " disabled" : "") + ">" +
+      '<span class="mark" aria-hidden="true">' + String.fromCharCode(65+k) + "</span><span>" + esc(o) + "</span></button>").join("") +
+    "</div>" +
+    (estado !== undefined
+      ? '<div class="feedback ' + (estado === f.ej.correcta ? "ok" : "bad") + '"><b>' +
+        (estado === f.ej.correcta ? "✓ Correcto, este sale del repaso" : "✗ Respuesta correcta: " + esc(f.ej.opciones[f.ej.correcta])) +
+        "</b>" + f.ej.exp + "</div>" +
+        (estado === f.ej.correcta ? "" :
+         '<button class="btn btn-ghost btn-sm" style="margin-top:.6rem" type="button" data-accion="reintentar" data-clave="' + f.clave + '">Intentar de nuevo</button>')
+      : "") +
+    "</div>";
+}
+function responderRepaso(clave, k){
+  const f = erroresRepaso().find(x => x.clave === clave);
+  if (!f) return;
+  S.repasoTmp = S.repasoTmp || {};
+  S.repasoTmp[clave] = k;
+  if (k === f.ej.correcta) {
+    S.ejercicios[clave].superado = true;
+    S.ejercicios[clave].ok = true;
+    guardar();
+    const nodo = $('[data-rq="' + clave + '"]');
+    if (nodo) nodo.outerHTML = bloqueRepaso(f);
+    toast("¡Correcto! Sale de la lista de repaso ✓");
+    setTimeout(() => { if (vista.seccion === "repaso") pintarRepaso(); }, 1400);
+  } else {
+    const nodo = $('[data-rq="' + clave + '"]');
+    if (nodo) nodo.outerHTML = bloqueRepaso(f);
+  }
+}
+
+/* ============================================================
+   PANTALLA: PROGRESO
+   ============================================================ */
+function pintarProgreso(){
+  const st = estadisticas();
+  const t1 = S.textos[1], t7 = S.textos[7];
+  let html = '<p class="eyebrow">Progreso</p><h1 id="t-progreso">Tus resultados</h1>' +
+    '<div class="card"><div class="stats">' +
+      '<div class="stat"><span class="n">' + st.palabras + '</span><span class="l">Palabras que sé</span></div>' +
+      '<div class="stat"><span class="n">' + st.precision + '%</span><span class="l">Aciertos (' + st.aciertos + "/" + st.respondidos + ")</span></div>" +
+      '<div class="stat"><span class="n">' + st.dias + "/" + CURSO.length + '</span><span class="l">Días completados</span></div>' +
+      '<div class="stat"><span class="n">' + st.textos + '</span><span class="l">Textos guardados</span></div>' +
+    "</div>" +
+    '<p class="small muted" style="margin:.8rem 0 0">🔥 Racha actual: <b>' + rachaViva() + '</b> · 🔁 Por repasar: <b>' +
+      st.porRepasar + " palabras</b> y <b>" + erroresRepaso().length + " ejercicios</b></p></div>";
+
+  html += '<h2 style="margin-top:1.3rem">Comparar tu escritura</h2>';
+  if (t1 && t7) {
+    html += '<p class="muted small">Este es el cambio de la semana: el mismo autor, siete días después.</p>' +
+      '<div class="compare">' +
+        '<div class="card"><p class="eyebrow">Día 1 · ' + esc(dia(1).escritura.tema) + "</p>" +
+          '<p class="small muted">' + t1.palabras + " palabras · " + esc(t1.fecha) + "</p>" +
+          '<div class="saved-text">' + esc(t1.texto) + "</div></div>" +
+        '<div class="card"><p class="eyebrow">Día 7 · ' + esc(dia(7).escritura.tema) + "</p>" +
+          '<p class="small muted">' + t7.palabras + " palabras · " + esc(t7.fecha) + "</p>" +
+          '<div class="saved-text">' + esc(t7.texto) + "</div></div>" +
+      "</div>" +
+      '<p class="small muted center">Diferencia: <b>' + (t7.palabras - t1.palabras >= 0 ? "+" : "") +
+        (t7.palabras - t1.palabras) + " palabras</b> entre el primer texto y el último.</p>";
+  } else {
+    html += '<div class="card empty"><span class="big" aria-hidden="true">📝</span>' +
+      "Guarda el texto del <b>día 1</b> y el del <b>día 7</b> para verlos aquí, uno al lado del otro." +
+      '<p class="small" style="margin-top:.6rem">' +
+        (t1 ? "✓ Día 1 guardado" : "· Falta el día 1") + " · " + (t7 ? "✓ Día 7 guardado" : "· Falta el día 7") + "</p></div>";
+  }
+
+  html += '<h2 style="margin-top:1.4rem">Todos tus textos</h2>';
+  const claves = Object.keys(S.textos).map(Number).sort((a,b) => a-b);
+  if (!claves.length) {
+    html += '<div class="card empty"><span class="big" aria-hidden="true">✍️</span>Todavía no has guardado ningún texto.</div>';
+  } else {
+    html += claves.map(d =>
+      '<details class="card"><summary style="cursor:pointer;font-weight:650">Día ' + d + " · " +
+        esc(dia(d) ? dia(d).escritura.tema : "") + ' <span class="small muted">(' + S.textos[d].palabras + " palabras)</span></summary>" +
+      '<div class="saved-text" style="margin-top:.7rem">' + esc(S.textos[d].texto) + "</div>" +
+      '<p class="small muted" style="margin:.6rem 0 0">Guardado el ' + esc(S.textos[d].fecha) + "</p></details>").join("");
+  }
+
+  html += '<div class="card" style="margin-top:1.6rem">' +
+    '<p class="eyebrow">Zona de reinicio</p>' +
+    '<p class="small muted">Borra todo tu progreso y empieza la semana desde cero. Se pedirá confirmación.</p>' +
+    '<button class="btn btn-danger btn-block" type="button" data-accion="reiniciar">🗑️ Reiniciar mi progreso</button>' +
+    "</div>" +
+    '<p class="small muted center" style="margin-top:1rem">' +
+      (Store.disponible ? "Tu progreso se guarda solo en este navegador." : "Sin almacenamiento: el progreso no se conservará al recargar.") + "</p>";
+
+  $("#screen-progreso").innerHTML = html;
+}
+
+/* ============================================================
+   EVENTOS (delegación)
+   ============================================================ */
+document.addEventListener("click", function(ev){
+  const t = ev.target.closest("[data-nav],[data-dia],[data-paso],[data-accion],[data-resp],[data-rep],[data-kw]");
+  if (!t) return;
+
+  if (t.dataset.nav)  { ir(t.dataset.nav, {}); return; }
+  if (t.dataset.dia)  { ir("leccion", {dia: +t.dataset.dia}); return; }
+  if (t.dataset.paso) { vista.paso = t.dataset.paso; vista.tarjeta = 0; vista.revelada = false; pintarLeccion(); window.scrollTo({top:0}); return; }
+  if (t.dataset.kw)   { mostrarGlosa(t.dataset.kw); return; }
+  if (t.dataset.resp) { const p = t.dataset.resp.split("|"); responder(p[0], +p[1]); return; }
+  if (t.dataset.rep)  { const p = t.dataset.rep.split("|"); responderRepaso(p[0], +p[1]); return; }
+
+  switch (t.dataset.accion) {
+    case "continuar":
+      ir("leccion", {dia: primerDiaPendiente(), paso: primerPasoPendiente(primerDiaPendiente())});
+      break;
+    case "vocab-revelar": vista.revelada = true; refrescarVocab(); break;
+    case "vocab-sabe":    marcarVocab("sabe"); break;
+    case "vocab-repasar": marcarVocab("repasar"); break;
+    case "vocab-prev":    vista.tarjeta = Math.max(0, vista.tarjeta - 1); vista.revelada = false; refrescarVocab(); break;
+    case "vocab-next":    vista.tarjeta = Math.min(dia(vista.dia).vocab.length - 1, vista.tarjeta + 1); vista.revelada = false; refrescarVocab(); break;
+    case "guardar-texto": guardarTexto(false); break;
+    case "terminar-texto":guardarTexto(true); break;
+    case "ya-la-se":
+      S.vocab[t.dataset.clave] = "sabe"; guardar(); pintarRepaso();
+      toast("Palabra movida a «la sé» 👍");
+      break;
+    case "reintentar":
+      if (S.repasoTmp) delete S.repasoTmp[t.dataset.clave];
+      pintarRepaso();
+      break;
+    case "cerrar-glosa": { const c = $("#glossbox"); if (c) c.hidden = true; break; }
+    case "reiniciar": $("#confirmDlg").showModal(); break;
+  }
+});
+
+/* teclado: flechas para moverse entre tarjetas de vocabulario */
+document.addEventListener("keydown", function(ev){
+  if (vista.seccion !== "leccion" || vista.paso !== "vocab") return;
+  if (ev.target.tagName === "TEXTAREA" || ev.target.tagName === "INPUT") return;
+  if (ev.key === "ArrowRight" && vista.tarjeta < dia(vista.dia).vocab.length - 1) {
+    vista.tarjeta++; vista.revelada = false; refrescarVocab();
+  } else if (ev.key === "ArrowLeft" && vista.tarjeta > 0) {
+    vista.tarjeta--; vista.revelada = false; refrescarVocab();
+  } else if (ev.key === " " || ev.key === "Enter") {
+    if (!vista.revelada && ev.target === document.body) { ev.preventDefault(); vista.revelada = true; refrescarVocab(); }
+  }
+});
+
+/* diálogo de reinicio */
+$("#cdCancel").addEventListener("click", () => $("#confirmDlg").close());
+$("#cdOk").addEventListener("click", function(){
+  const tema = S.tema;
+  Store.borrar();
+  S = estadoNuevo();
+  S.tema = tema;
+  palabrasVistas = {};
+  guardar();
+  $("#confirmDlg").close();
+  vista = {seccion:"inicio", dia:1, paso:"vocab", tarjeta:0};
+  ir("inicio", {});
+  toast("Progreso reiniciado. ¡A empezar de nuevo!");
+});
+
+/* guardar antes de cerrar, por si quedó algo pendiente */
+window.addEventListener("beforeunload", () => { clearTimeout(guardadoPendiente); Store.escribir(S); });
+
+/* arranque */
+vista.dia = primerDiaPendiente();
+pintarNav();
+ir("inicio", {});
+})();
+</script>
+</body>
+</html>
