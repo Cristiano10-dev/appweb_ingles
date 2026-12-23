@@ -403,6 +403,11 @@ textarea:focus{border-color:var(--primary)}
 .compare{display:grid;gap:.8rem}
 @media(min-width:700px){.compare{grid-template-columns:1fr 1fr}}
 
+.ruta-cab{margin:1.8rem 0 .8rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.ruta-cab h2{margin:0 0 .2rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.ruta-cab p{margin:0 0 .6rem}
+.semana-h{font-size:.95rem;font-weight:650;color:var(--text-soft);margin:1.1rem 0 .6rem}
+
 /* Lista de temas del diagnóstico */
 .lista-temas{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
 .lista-temas li{display:flex;gap:.6rem;align-items:center;font-size:.95rem}
@@ -1854,6 +1859,723 @@ const CURSO = [
     ],
     modelo: "Fourteen days ago I started this course. I want to write what changed and what comes next.\n\nIn the first week I learned the base: to be, there is, the present and the past. In the second week I learned to describe what is happening now, to ask for things in a shop and to talk about my experiences.\n\nThe most difficult part was the past of irregular verbs. The easiest part was the vocabulary, because I practised it every morning on the bus.\n\nI have written seven texts and I have read fourteen. Two weeks ago that was impossible for me.\n\nMy plan for the next month is clear: twenty minutes every day, one new text every week, and one film in English on Sundays, with subtitles.\n\nI am slow, but I am not stopping."
   }
+},
+/* ===================== DÍA 15 (avanzado) ===================== */
+{
+  dia: 15, ruta: "avanzado",
+  titulo: "Present perfect y pasado simple",
+  foco: "Contar tu trayectoria sin confundir los dos pasados",
+  vocab: [
+    {w:"achievement", t:"logro", e:"Finishing the course was a real achievement.", et:"Terminar el curso fue un verdadero logro."},
+    {w:"to apply (for)", t:"postularse (a)", e:"I have applied for three jobs this month.", et:"Me he postulado a tres trabajos este mes."},
+    {w:"career", t:"carrera profesional", e:"Her career started in a small shop.", et:"Su carrera empezó en una tienda pequeña."},
+    {w:"challenge", t:"reto", e:"The biggest challenge was the language.", et:"El mayor reto fue el idioma."},
+    {w:"to deal with", t:"lidiar con / ocuparse de", e:"I deal with customers every day.", et:"Me ocupo de los clientes todos los días."},
+    {w:"skill", t:"habilidad", e:"Writing is a skill you can train.", et:"Escribir es una habilidad que se puede entrenar."},
+    {w:"to develop", t:"desarrollar", e:"He has developed a good system.", et:"Él ha desarrollado un buen sistema."},
+    {w:"since", t:"desde", e:"I have worked here since 2019.", et:"Trabajo aquí desde 2019."},
+    {w:"so far", t:"hasta ahora", e:"So far, everything has gone well.", et:"Hasta ahora, todo ha ido bien."},
+    {w:"to manage", t:"gestionar / dirigir", e:"She manages a team of six.", et:"Ella dirige un equipo de seis."},
+    {w:"ability", t:"capacidad", e:"His ability to listen is unusual.", et:"Su capacidad de escuchar es poco común."},
+    {w:"background", t:"formación / trayectoria", e:"My background is in cooking, not in sales.", et:"Mi formación es en cocina, no en ventas."},
+    {w:"to hire", t:"contratar", e:"They hired me two years ago.", et:"Me contrataron hace dos años."},
+    {w:"staff", t:"personal (empleados)", e:"The staff has grown from two to ten.", et:"El personal pasó de dos a diez."},
+    {w:"deadline", t:"fecha límite", e:"We never miss a deadline.", et:"Nunca incumplimos una fecha límite."},
+    {w:"to handle", t:"manejar / llevar", e:"He handles the money of the shop.", et:"Él maneja el dinero de la tienda."},
+    {w:"responsibility", t:"responsabilidad", e:"My main responsibility is the schedule.", et:"Mi responsabilidad principal es el horario."},
+    {w:"to succeed", t:"tener éxito", e:"Not everybody succeeds on the first try.", et:"No todos tienen éxito al primer intento."},
+    {w:"failure", t:"fracaso", e:"That failure taught me more than any course.", et:"Ese fracaso me enseñó más que cualquier curso."},
+    {w:"lately", t:"últimamente", e:"Lately I have read more in English.", et:"Últimamente he leído más en inglés."},
+    {w:"opportunity", t:"oportunidad", e:"This is the opportunity I was waiting for.", et:"Esta es la oportunidad que esperaba."},
+    {w:"to be in charge of", t:"estar a cargo de", e:"I am in charge of the morning shift.", et:"Estoy a cargo del turno de la mañana."},
+    {w:"strength", t:"fortaleza", e:"Patience is my main strength.", et:"La paciencia es mi mayor fortaleza."},
+    {w:"to quit", t:"renunciar / dejar", e:"He quit his job in March.", et:"Él renunció a su trabajo en marzo."},
+    {w:"worth it", t:"que vale la pena", e:"It was hard, but it was worth it.", et:"Fue duro, pero valió la pena."}
+  ],
+  gramatica: {
+    titulo: "Present perfect y pasado simple: cuál usar",
+    explicacion: [
+      "Los dos hablan del pasado, pero responden a preguntas distintas. El <b>pasado simple</b> cuenta algo <b>cerrado, con su momento</b>: <i>I worked there <b>in 2019</b></i>, <i>she called me <b>yesterday</b></i>. Si la frase lleva o sugiere cuándo pasó, va pasado simple.",
+      "El <b>present perfect</b> (have/has + participio) conecta el pasado con <b>ahora</b>: una experiencia sin fecha (<i>I have worked in three countries</i>), algo que empezó antes y <b>sigue</b> (<i>I have worked here since 2019</i>) o un resultado que todavía importa (<i>I have lost my keys</i>: aún no las tengo).",
+      "<b>For</b> y <b>since</b> marcan la duración: <b>for</b> + cuánto tiempo (<i>for three years, for a long time</i>), <b>since</b> + desde cuándo (<i>since 2019, since Monday, since I arrived</i>). Los dos piden present perfect cuando la situación continúa.",
+      "Acompañantes típicos del present perfect: <i>ever, never, already, yet, just, so far, lately, recently, this week</i> (la semana todavía no termina). Del pasado simple: <i>yesterday, last year, in 2020, two days ago, when I was a child</i>."
+    ],
+    ejemplos: [
+      {en:"I have worked here since 2019, and before that I worked in a hotel for two years.", es:"Trabajo aquí desde 2019, y antes trabajé en un hotel durante dos años."},
+      {en:"She has already sent the report, but she sent the invoice yesterday.", es:"Ella ya envió el informe, pero la factura la envió ayer."},
+      {en:"Have you ever managed a team? — Yes, I managed one when I lived in Quito.", es:"¿Has dirigido un equipo alguna vez? — Sí, dirigí uno cuando vivía en Quito."}
+    ],
+    ejercicios: [
+      {q:"I ___ in this company since March.", opciones:["work","worked","have worked"], correcta:2,
+       exp:"«Since March» y la situación continúa: <b>have worked</b>."},
+      {q:"She ___ the report yesterday afternoon.", opciones:["has finished","finished","has finish"], correcta:1,
+       exp:"«Yesterday afternoon» cierra el momento, así que va pasado simple: <b>finished</b>."},
+      {q:"We have known each other ___ ten years.", opciones:["since","for","from"], correcta:1,
+       exp:"<b>For</b> + cuánto tiempo; «since» sería «since 2015»."},
+      {q:"___ you ever ___ for a job abroad?", opciones:["Did / apply","Have / applied","Have / apply"], correcta:1,
+       exp:"Experiencia de vida con «ever»: <b>Have you ever applied…?</b>"},
+      {q:"He ___ three deadlines this week, and the week isn't over.", opciones:["missed","has missed","was missing"], correcta:1,
+       exp:"«This week» todavía no termina, así que el periodo sigue abierto: <b>has missed</b>."}
+    ]
+  },
+  lectura: {
+    titulo: "Twelve years behind a counter",
+    texto: [
+      "Marta has worked behind a counter since she was nineteen. She started in a bakery in her neighbourhood, and she still remembers her first morning: she arrived at four, burned two trays of bread and cried in the back room. Her boss said nothing. He simply showed her how to read the oven again, and the next day she arrived at ten to four.",
+      "Twelve years later, she manages that same bakery. The owner retired in 2021 and offered her the business before offering it to anyone else. \"You have made fewer mistakes than me,\" he told her, which was not true, but it was kind.",
+      "Her background is not in business. She has never studied accounting, and for the first six months she handled the money with a notebook and a calculator. She has made expensive errors: she once ordered flour for a month instead of for a week, and the kitchen smelled of damp paper until August.",
+      "Lately, things have changed. She has hired three people, she has developed a system for the orders, and she has not missed a single deadline this year. The staff call her strict. She says she is only tired.",
+      "What has she learned so far? That a failure costs less than people think, and that patience is a skill, not a gift. When young people apply for a job in her bakery, she asks them one question: \"What was the last thing you did badly, and what did you do about it?\" The ones who answer honestly usually get the job."
+    ],
+    glosario: {
+      "counter":"mostrador","neighbourhood":"barrio","burned":"quemó","trays":"bandejas",
+      "oven":"horno","retired":"se jubiló","owner":"dueño","accounting":"contabilidad",
+      "notebook":"cuaderno","flour":"harina","damp":"húmedo","strict":"estricta",
+      "honestly":"con honestidad","gift":"don","behind":"detrás de"
+    },
+    preguntas: [
+      {q:"What happened on Marta's first morning?", opciones:["She was late and lost her job","She burned two trays and cried","She refused to use the oven"], correcta:1,
+       exp:"«she arrived at four, burned two trays of bread and cried in the back room»."},
+      {q:"Why does she manage the bakery now?", opciones:["She bought it at an auction","The owner retired and offered it to her first","She opened a second bakery of her own"], correcta:1,
+       exp:"«The owner retired in 2021 and offered her the business before offering it to anyone else»."},
+      {q:"How did she handle the money at the beginning?", opciones:["With a notebook and a calculator","With an accountant","With a computer program"], correcta:0,
+       exp:"«for the first six months she handled the money with a notebook and a calculator»."},
+      {q:"Which sentence about this year is true?", opciones:["She has missed several deadlines","She has not missed a single deadline","She has closed the bakery for a month"], correcta:1,
+       exp:"«she has not missed a single deadline this year»: el año sigue abierto, por eso el present perfect."},
+      {q:"What does she value in the people she hires?", opciones:["That they have studied business","That they answer honestly about their mistakes","That they can work at four in the morning"], correcta:1,
+       exp:"«The ones who answer honestly usually get the job»."}
+    ]
+  },
+  escritura: {
+    tema: "Mi trayectoria",
+    instrucciones: "Escribe sobre tu trayectoria: dónde empezaste, qué has hecho desde entonces, un error que te enseñó algo y dónde estás ahora. Usa <b>present perfect</b> para lo que sigue abierto y <b>pasado simple</b> para los hechos con fecha, y al menos una vez <b>for</b> y <b>since</b>.",
+    minPalabras: 100,
+    lista: [
+      "Usé pasado simple cada vez que dije cuándo pasó algo.",
+      "Usé present perfect para lo que empezó antes y sigue.",
+      "Usé for con una duración y since con un punto de partida.",
+      "Conté un error concreto y qué aprendí de él.",
+      "Evité mezclar los dos tiempos en la misma idea.",
+      "Releí buscando participios mal formados (I have went, I have saw)."
+    ],
+    modelo: "I have worked in kitchens since I was eighteen, so almost fifteen years.\n\nI started as a dishwasher in a small restaurant in 2011. I did not choose that job; I needed money and it was the only place that answered my call. I stayed there for two years and I learned more about speed than about cooking.\n\nIn 2014 I moved to a bigger restaurant and they hired me as a cook. That was the real beginning. I have cooked in four kitchens since then, and I have worked with three chefs who taught me something different.\n\nMy biggest failure was in 2018. I accepted a position as a manager and I was terrible at it: I could cook, but I could not organise people. I quit after seven months. For a long time I thought it was a waste of time, but now I think it was worth it, because I learned what I am not good at.\n\nSo far this year I have trained two new cooks, and I have not shouted once. For me, that is an achievement."
+  }
+},
+
+/* ===================== DÍA 16 (avanzado) ===================== */
+{
+  dia: 16, ruta: "avanzado",
+  titulo: "Futuros y primer condicional",
+  foco: "Proponer, prometer y prever consecuencias",
+  vocab: [
+    {w:"to arrange", t:"organizar / concertar", e:"I have arranged a meeting for Friday.", et:"He concertado una reunión para el viernes."},
+    {w:"schedule", t:"horario / agenda", e:"The schedule is tight this week.", et:"La agenda está apretada esta semana."},
+    {w:"to postpone", t:"aplazar", e:"We will postpone the visit until June.", et:"Aplazaremos la visita hasta junio."},
+    {w:"unless", t:"a menos que", e:"We will start unless it rains.", et:"Empezaremos a menos que llueva."},
+    {w:"as soon as", t:"en cuanto", e:"I will call you as soon as I arrive.", et:"Te llamaré en cuanto llegue."},
+    {w:"to afford", t:"poder permitirse", e:"We cannot afford a second car.", et:"No podemos permitirnos un segundo carro."},
+    {w:"budget", t:"presupuesto", e:"The budget is small but enough.", et:"El presupuesto es pequeño pero suficiente."},
+    {w:"to attend", t:"asistir a", e:"She will attend the course in July.", et:"Ella asistirá al curso en julio."},
+    {w:"target", t:"meta", e:"Our target is to open in March.", et:"Nuestra meta es abrir en marzo."},
+    {w:"to promise", t:"prometer", e:"I promise I will answer today.", et:"Prometo que responderé hoy."},
+    {w:"to expect", t:"esperar (prever)", e:"We expect twenty people.", et:"Esperamos veinte personas."},
+    {w:"likely", t:"probable", e:"It is likely to rain tomorrow.", et:"Es probable que llueva mañana."},
+    {w:"unlikely", t:"poco probable", e:"It is unlikely that he will come.", et:"Es poco probable que venga."},
+    {w:"deal", t:"acuerdo / trato", e:"We closed the deal on Monday.", et:"Cerramos el trato el lunes."},
+    {w:"supplier", t:"proveedor", e:"Our supplier raised the prices.", et:"Nuestro proveedor subió los precios."},
+    {w:"to deliver", t:"entregar", e:"They will deliver the chairs on Friday.", et:"Entregarán las sillas el viernes."},
+    {w:"in advance", t:"por adelantado", e:"Please pay half in advance.", et:"Por favor paga la mitad por adelantado."},
+    {w:"to confirm", t:"confirmar", e:"I will confirm the time tonight.", et:"Confirmaré la hora esta noche."},
+    {w:"draft", t:"borrador", e:"I am sending you a first draft.", et:"Te envío un primer borrador."},
+    {w:"to be about to", t:"estar a punto de", e:"I am about to leave the office.", et:"Estoy a punto de salir de la oficina."},
+    {w:"otherwise", t:"si no / de lo contrario", e:"Send it today; otherwise we lose the client.", et:"Envíalo hoy; si no, perdemos al cliente."},
+    {w:"to warn", t:"advertir", e:"I warned them about the delay.", et:"Les advertí del retraso."},
+    {w:"delay", t:"retraso", e:"A two-day delay is acceptable.", et:"Un retraso de dos días es aceptable."},
+    {w:"to take place", t:"tener lugar", e:"The meeting will take place online.", et:"La reunión tendrá lugar en línea."},
+    {w:"so that", t:"para que", e:"I wrote a list so that nobody forgets.", et:"Escribí una lista para que nadie olvide."}
+  ],
+  gramatica: {
+    titulo: "will, going to, presente continuo y el primer condicional",
+    explicacion: [
+      "Tres formas de hablar del futuro, y la diferencia está en <b>cuándo se decidió</b>. <b>Will</b>: decisión del momento, promesa o predicción sin pruebas (<i>I will call you tonight</i>). <b>Going to</b>: plan ya decidido antes de hablar, o predicción con pruebas delante (<i>Look at those clouds: it is going to rain</i>). <b>Presente continuo</b>: una cita ya cerrada, con hora y lugar (<i>I am meeting the supplier at five</i>).",
+      "El <b>primer condicional</b> habla de algo posible y su consecuencia: <b>if</b> + presente simple, y en la otra parte <b>will</b> + verbo. <i>If the supplier raises the price, we will look for another one.</i> El error más repetido es poner will en las dos partes: nunca <i>if it will rain</i>.",
+      "Después de <b>when, as soon as, until, before, after</b> pasa lo mismo: va presente, aunque hablemos del futuro. <i>I will call you <b>as soon as I arrive</b></i>, no <i>as soon as I will arrive</i>.",
+      "<b>Unless</b> significa «si no» y ya lleva la negación dentro: <i>We will start <b>unless</b> it rains</i> = empezaremos si no llueve. Por eso no se dice <i>unless it doesn't rain</i>."
+    ],
+    ejemplos: [
+      {en:"I am meeting the supplier on Thursday, and I will tell you what he says.", es:"Me reúno con el proveedor el jueves, y te diré lo que dice."},
+      {en:"If we pay in advance, they will deliver on Friday.", es:"Si pagamos por adelantado, entregarán el viernes."},
+      {en:"We are going to postpone the visit unless the budget arrives this week.", es:"Vamos a aplazar la visita a menos que el presupuesto llegue esta semana."}
+    ],
+    ejercicios: [
+      {q:"If the client ___ today, we will send the draft tomorrow.", opciones:["will answer","answers","is answering"], correcta:1,
+       exp:"Tras <b>if</b> va presente simple, aunque hablemos del futuro."},
+      {q:"I ___ the supplier at four; it's in my calendar.", opciones:["will meet","am meeting","meet"], correcta:1,
+       exp:"Cita cerrada con hora: presente continuo, <b>am meeting</b>."},
+      {q:"Don't worry, I ___ you as soon as I get the prices.", opciones:["call","will call","am calling"], correcta:1,
+       exp:"Promesa en el momento: <b>will call</b>. Y tras «as soon as» el otro verbo va en presente."},
+      {q:"We will lose the client ___ we answer today.", opciones:["unless","if","so that"], correcta:0,
+       exp:"<b>Unless</b> = si no. «If we answer» diría justo lo contrario."},
+      {q:"Look at that queue! We ___ wait at least an hour.", opciones:["will","are going to","would"], correcta:1,
+       exp:"Hay pruebas delante, así que es una predicción con <b>going to</b>."}
+    ]
+  },
+  lectura: {
+    titulo: "A proposal nobody expected",
+    texto: [
+      "The library of San Pablo closes at six, and until last year almost nobody went in after four. The building is old, the chairs are hard, and the nearest bus stop is a ten-minute walk away. The council was going to close it in June.",
+      "Then a librarian called Teresa sent a two-page proposal. She did not ask for money for the building. She asked for three things: a key for the back door, permission to open until nine on Tuesdays, and a coffee machine.",
+      "Her argument was simple. \"If we open in the evening, the people who work will finally be able to come,\" she wrote. \"If nobody comes, we will close in September and I will not ask again.\"",
+      "The council accepted. The first Tuesday, eleven people came. The second, nineteen. By November the library was lending more books on Tuesday evening than during the whole rest of the week, and two companies had offered to pay for the coffee.",
+      "Teresa is now arranging something else. As soon as the council confirms the budget, she is going to start a reading group in Spanish and English, and a student from the technical school will teach older neighbours to use the catalogue online. The group will take place in the same room, with the same hard chairs.",
+      "She warns everybody about one thing. \"This will work unless we try to make it big,\" she says. \"If we grow too fast, we will need rules, and rules are what emptied this place.\""
+    ],
+    glosario: {
+      "council":"ayuntamiento / concejo","librarian":"bibliotecaria","proposal":"propuesta",
+      "permission":"permiso","argument":"argumento","lending":"prestando","offered":"ofrecieron",
+      "catalogue":"catálogo","neighbours":"vecinos","emptied":"vació","hard":"duras",
+      "nearest":"más cercana"
+    },
+    preguntas: [
+      {q:"What was going to happen to the library?", opciones:["It was going to move to a new building","The council was going to close it","It was going to open on Sundays"], correcta:1,
+       exp:"«The council was going to close it in June»."},
+      {q:"What did Teresa ask for?", opciones:["Money for a new building","A key, longer hours on Tuesdays and a coffee machine","More librarians and new chairs"], correcta:1,
+       exp:"«a key for the back door, permission to open until nine on Tuesdays, and a coffee machine»."},
+      {q:"What did she promise if nobody came?", opciones:["To pay for the coffee herself","To close in September and not ask again","To open on Saturdays too"], correcta:1,
+       exp:"«If nobody comes, we will close in September and I will not ask again»."},
+      {q:"What is she waiting for to start the reading group?", opciones:["That the council confirms the budget","That the school sends more students","That the chairs are replaced"], correcta:0,
+       exp:"«As soon as the council confirms the budget, she is going to start a reading group»."},
+      {q:"What does she think will ruin the project?", opciones:["Growing too fast and needing rules","Opening too late in the evening","Letting companies pay for the coffee"], correcta:0,
+       exp:"«If we grow too fast, we will need rules, and rules are what emptied this place»."}
+    ]
+  },
+  escritura: {
+    tema: "Una propuesta",
+    instrucciones: "Escribe una propuesta corta para mejorar algo concreto (tu trabajo, tu barrio, tu casa): qué propones, qué pasará si se acepta y qué pasará si no. Usa <b>will</b>, <b>going to</b> y el <b>primer condicional</b>, y al menos una vez <b>unless</b> y <b>as soon as</b>.",
+    minPalabras: 100,
+    lista: [
+      "Dije en una frase qué propongo exactamente.",
+      "Usé going to para lo que ya está decidido y will para promesas.",
+      "Escribí al menos dos condicionales con if + presente, y will en la otra parte.",
+      "Usé unless donde quería decir «si no».",
+      "Tras when o as soon as puse presente, no will.",
+      "Terminé diciendo qué pasa si la propuesta no se acepta."
+    ],
+    modelo: "I work in a workshop with six mechanics, and we lose time every morning looking for tools. My proposal is simple: a board with a painted outline for each tool, next to the door.\n\nI am going to build it myself on Saturday. I have already measured the wall and the wood costs less than thirty dollars. If the company pays for the paint, I will not ask for anything else.\n\nIf we put every tool back in its place, we will save about fifteen minutes each morning. That is more than an hour a week for each mechanic. As soon as the board is ready, I will take a photograph of it and send it to the office, so that everybody knows how it works.\n\nI expect some resistance. Two colleagues have already told me that nobody will respect the board. They are probably right at the beginning, and that is why I will check it every Friday for a month.\n\nUnless we try something, we will keep losing those minutes. If the board does not work by December, I will take it down myself and I will not mention it again."
+  }
+},
+
+/* ===================== DÍA 17 (avanzado) ===================== */
+{
+  dia: 17, ruta: "avanzado",
+  titulo: "Segundo y tercer condicional",
+  foco: "Hablar de lo imaginario y de lo que ya no se puede cambiar",
+  vocab: [
+    {w:"to regret", t:"arrepentirse de", e:"I regret leaving that city.", et:"Me arrepiento de haber dejado esa ciudad."},
+    {w:"to hesitate", t:"dudar / titubear", e:"I hesitated for a week before answering.", et:"Dudé una semana antes de responder."},
+    {w:"to afford to", t:"permitirse (hacer algo)", e:"If I earned more, I could afford to study.", et:"Si ganara más, podría permitirme estudiar."},
+    {w:"choice", t:"elección", e:"It was not a free choice.", et:"No fue una elección libre."},
+    {w:"to choose", t:"elegir", e:"I would choose the same road again.", et:"Elegiría el mismo camino otra vez."},
+    {w:"instead of", t:"en lugar de", e:"I studied at night instead of sleeping.", et:"Estudiaba de noche en lugar de dormir."},
+    {w:"to realise", t:"darse cuenta", e:"I did not realise how hard it was.", et:"No me di cuenta de lo difícil que era."},
+    {w:"to wish", t:"desear / ojalá", e:"I wish I had more time.", et:"Ojalá tuviera más tiempo."},
+    {w:"turning point", t:"punto de inflexión", e:"That call was the turning point.", et:"Esa llamada fue el punto de inflexión."},
+    {w:"to avoid", t:"evitar", e:"I would avoid the same trap now.", et:"Ahora evitaría la misma trampa."},
+    {w:"consequence", t:"consecuencia", e:"Every choice has a consequence.", et:"Cada elección tiene una consecuencia."},
+    {w:"to blame", t:"culpar", e:"I do not blame anybody for that.", et:"No culpo a nadie de eso."},
+    {w:"luck", t:"suerte", e:"Part of it was luck.", et:"Parte fue suerte."},
+    {w:"on purpose", t:"a propósito", e:"I did not do it on purpose.", et:"No lo hice a propósito."},
+    {w:"to turn down", t:"rechazar", e:"I turned down the offer.", et:"Rechacé la oferta."},
+    {w:"to accept", t:"aceptar", e:"If they had asked earlier, I would have accepted.", et:"Si hubieran preguntado antes, habría aceptado."},
+    {w:"worth", t:"que vale", e:"The risk was worth the trouble.", et:"El riesgo valió la pena."},
+    {w:"to borrow", t:"pedir prestado", e:"I borrowed money from my brother.", et:"Le pedí dinero prestado a mi hermano."},
+    {w:"to lend", t:"prestar", e:"He lent me enough for the ticket.", et:"Él me prestó lo suficiente para el boleto."},
+    {w:"debt", t:"deuda", e:"The debt took three years.", et:"La deuda tardó tres años."},
+    {w:"to afford the risk", t:"poder asumir el riesgo", e:"We could not afford the risk then.", et:"No podíamos asumir el riesgo entonces."},
+    {w:"to turn out", t:"resultar", e:"It turned out better than I expected.", et:"Resultó mejor de lo que esperaba."},
+    {w:"to look back", t:"mirar atrás", e:"When I look back, I understand it better.", et:"Cuando miro atrás, lo entiendo mejor."},
+    {w:"fair", t:"justo", e:"It was not fair, but it was clear.", et:"No era justo, pero era claro."},
+    {w:"to give up", t:"rendirse / abandonar", e:"I nearly gave up in the second year.", et:"Casi me rindo en el segundo año."}
+  ],
+  gramatica: {
+    titulo: "Condicionales 2 y 3: lo imaginario y lo imposible",
+    explicacion: [
+      "El <b>segundo condicional</b> habla de algo <b>imaginario o poco probable ahora</b>: <b>if</b> + pasado simple, y en la otra parte <b>would</b> + verbo. <i>If I had more time, I would read more.</i> No es pasado de verdad: el verbo en pasado solo marca que es hipotético. Con el verbo to be se usa <b>were</b> para todas las personas en lenguaje cuidado: <i>If I <b>were</b> you…</i>",
+      "El <b>tercer condicional</b> habla de lo que <b>ya no se puede cambiar</b>: <b>if</b> + had + participio, y en la otra parte <b>would have</b> + participio. <i>If they had asked earlier, I would have accepted.</i> Se usa para arrepentirse, explicar o reprochar.",
+      "La diferencia en una línea: <i>If I had money, I would travel</i> (hoy no tengo, pero podría pasar) frente a <i>If I had had money, I would have travelled</i> (no lo tuve, y ese viaje ya no existe).",
+      "<b>I wish</b> funciona igual: <i>I wish I had more time</i> (ojalá tuviera, ahora) y <i>I wish I had studied</i> (ojalá hubiera estudiado, ya pasó). Nunca se pone <i>would</i> dentro del if: no se dice <i>if I would have…</i>"
+    ],
+    ejemplos: [
+      {en:"If I were you, I would turn down that offer.", es:"Si yo fuera tú, rechazaría esa oferta."},
+      {en:"If I had borrowed less money, I would not have spent three years paying it back.", es:"Si hubiera pedido menos dinero prestado, no habría pasado tres años pagándolo."},
+      {en:"I wish somebody had warned me about the consequences.", es:"Ojalá alguien me hubiera advertido de las consecuencias."}
+    ],
+    ejercicios: [
+      {q:"If I ___ more time, I would study another language.", opciones:["have","had","would have"], correcta:1,
+       exp:"Segundo condicional: <b>if</b> + pasado simple, y «would» solo en la otra parte."},
+      {q:"If they had told me earlier, I ___ the ticket.", opciones:["would buy","would have bought","bought"], correcta:1,
+       exp:"Tercer condicional: ya no se puede cambiar, así que <b>would have bought</b>."},
+      {q:"If I ___ you, I would not sign that today.", opciones:["was","were","am"], correcta:1,
+       exp:"En este tipo de frase se usa <b>were</b> para todas las personas: If I were you."},
+      {q:"Elige la oración correcta.", opciones:["If I would have known, I would have come.","If I had known, I would have come.","If I knew, I would have come."], correcta:1,
+       exp:"Dentro del <b>if</b> nunca va «would»: if I had known."},
+      {q:"I wish I ___ that job offer last year.", opciones:["didn't turn down","hadn't turned down","wouldn't turn down"], correcta:1,
+       exp:"Es un arrepentimiento sobre algo cerrado: <b>I wish I hadn't turned down…</b>"}
+    ]
+  },
+  lectura: {
+    titulo: "The offer he turned down",
+    texto: [
+      "In 2016 Julián was offered a job in another country. The salary was three times what he earned, the contract was for two years, and the company paid the flight. He said no on a Tuesday, by telephone, in under a minute.",
+      "People still ask him about it. His cousin says that if Julián had accepted, he would own a flat by now. His mother says that if he had gone, she would have had nobody to take her to the hospital that winter. Both of them are probably right, and that is the part nobody likes.",
+      "What he does not tell them is why he refused. His daughter was seven. If he had taken the job, he would have seen her twice a year, and he had already lost two years of her life when he worked nights at the port. He did not calculate it carefully; he simply knew the answer before the man finished the sentence.",
+      "There were consequences. He borrowed money in 2018 and spent three years paying the debt. If he had earned that salary, the debt would not have existed. He is honest about this: he does not pretend that the choice was free of cost.",
+      "But when he looks back, he does not regret it. \"If I were twenty-five again, with no daughter, I would get on that plane the same afternoon,\" he says. \"That is the point. It was not a good offer or a bad offer. It was a good offer for a different man.\"",
+      "His daughter is sixteen now. She has read the old email, and she says that if she ever receives an offer like that, she will ask her father first, which is not the same as doing what he says."
+    ],
+    glosario: {
+      "salary":"salario","contract":"contrato","refused":"rechazó","port":"puerto",
+      "calculate":"calcular","consequences":"consecuencias","pretend":"fingir",
+      "free of cost":"sin costo","plane":"avión","receives":"recibe","own":"tener en propiedad",
+      "flat":"piso / apartamento","winter":"invierno"
+    },
+    preguntas: [
+      {q:"How long did Julián take to say no?", opciones:["Under a minute, by telephone","Two weeks, after thinking","He never gave an answer"], correcta:0,
+       exp:"«He said no on a Tuesday, by telephone, in under a minute»."},
+      {q:"According to his cousin, what would have happened if he had accepted?", opciones:["He would own a flat by now","He would have lost his family","He would have returned in a year"], correcta:0,
+       exp:"«if Julián had accepted, he would own a flat by now»."},
+      {q:"Why did he really refuse?", opciones:["Because the salary was low","Because of his seven-year-old daughter","Because he did not speak the language"], correcta:1,
+       exp:"«If he had taken the job, he would have seen her twice a year», y ya había perdido dos años trabajando de noche."},
+      {q:"What does he admit about his decision?", opciones:["That it had no cost","That it caused a debt he paid for three years","That he decided it with a calculator"], correcta:1,
+       exp:"«He borrowed money in 2018 and spent three years paying the debt… he does not pretend that the choice was free of cost»."},
+      {q:"What does he mean at the end?", opciones:["That the offer was bad","That he would accept it today","That it was a good offer for a different person"], correcta:2,
+       exp:"«It was not a good offer or a bad offer. It was a good offer for a different man»."}
+    ]
+  },
+  escritura: {
+    tema: "Qué habría hecho diferente",
+    instrucciones: "Escribe sobre una decisión de tu vida: qué elegiste, qué habría pasado si hubieras elegido lo contrario, y qué harías hoy si volvieras a esa situación. Usa el <b>tercer condicional</b> para lo que ya pasó y el <b>segundo</b> para lo de ahora, y al menos una vez <b>I wish</b>.",
+    minPalabras: 100,
+    lista: [
+      "Conté la decisión concreta, con su fecha o su momento.",
+      "Usé el tercer condicional (if + had + participio → would have + participio).",
+      "Usé el segundo condicional para lo que haría hoy.",
+      "Escribí una frase con I wish, correcta según sea presente o pasado.",
+      "No puse would dentro del if.",
+      "Reconocí también lo que salió bien de esa decisión."
+    ],
+    modelo: "In 2017 I left my studies to work full time in a call centre. I was twenty and my mother had just lost her job.\n\nIf I had stayed at the university, I would have finished my degree in 2019 and I would probably earn more today. Two friends from my class are engineers now. When I see their photographs, I feel something that is not exactly envy.\n\nBut if I had stayed, my mother would have paid for everything alone, and I do not think she could have done it. We would have lost the apartment. So the choice was not really between study and work; it was between my degree and our address.\n\nI wish somebody had told me that I could study at night. Nobody in my family had been to a university, so nobody knew. I found out two years later, when it was harder.\n\nIf I were twenty again, with the same mother and the same debt, I would do the same thing, but I would ask more questions first. And if I had more energy now, I would go back in February. That is still possible, and that is the difference between the two halves of this text."
+  }
+},
+/* ===================== DÍA 18 (avanzado) ===================== */
+{
+  dia: 18, ruta: "avanzado",
+  titulo: "La voz pasiva",
+  foco: "Explicar procesos cuando importa el qué, no el quién",
+  vocab: [
+    {w:"to be made of", t:"estar hecho de", e:"The box is made of recycled paper.", et:"La caja está hecha de papel reciclado."},
+    {w:"to produce", t:"producir", e:"The coffee is produced in the north.", et:"El café se produce en el norte."},
+    {w:"to grind", t:"moler", e:"The beans are ground every morning.", et:"Los granos se muelen cada mañana."},
+    {w:"to pack", t:"empacar", e:"The bags are packed by hand.", et:"Las bolsas se empacan a mano."},
+    {w:"to store", t:"almacenar", e:"The sacks are stored in a dry room.", et:"Los sacos se almacenan en un cuarto seco."},
+    {w:"to inspect", t:"inspeccionar", e:"Every batch is inspected twice.", et:"Cada lote se inspecciona dos veces."},
+    {w:"batch", t:"lote / tanda", e:"This batch was roasted on Monday.", et:"Este lote se tostó el lunes."},
+    {w:"to weigh", t:"pesar", e:"The sacks are weighed before they leave.", et:"Los sacos se pesan antes de salir."},
+    {w:"to label", t:"etiquetar", e:"Each bag is labelled with a date.", et:"Cada bolsa se etiqueta con una fecha."},
+    {w:"to ship", t:"enviar (mercancía)", e:"The order was shipped yesterday.", et:"El pedido se envió ayer."},
+    {w:"warehouse", t:"bodega / almacén", e:"The goods are kept in a warehouse.", et:"La mercancía se guarda en una bodega."},
+    {w:"to repair", t:"reparar", e:"The machine was repaired in April.", et:"La máquina se reparó en abril."},
+    {w:"tool", t:"herramienta", e:"Every tool is cleaned at the end.", et:"Cada herramienta se limpia al final."},
+    {w:"layer", t:"capa", e:"A second layer is added later.", et:"Se añade una segunda capa después."},
+    {w:"to allow", t:"permitir", e:"Visitors are not allowed in this room.", et:"No se permiten visitantes en este cuarto."},
+    {w:"to require", t:"requerir / exigir", e:"Two signatures are required.", et:"Se requieren dos firmas."},
+    {w:"to reject", t:"rechazar / descartar", e:"Broken pieces are rejected.", et:"Las piezas rotas se descartan."},
+    {w:"waste", t:"desperdicio", e:"The waste is used for compost.", et:"El desperdicio se usa para abono."},
+    {w:"process", t:"proceso", e:"The whole process takes four days.", et:"Todo el proceso toma cuatro días."},
+    {w:"step by step", t:"paso a paso", e:"It is explained step by step.", et:"Se explica paso a paso."},
+    {w:"to measure", t:"medir", e:"The water is measured carefully.", et:"El agua se mide con cuidado."},
+    {w:"temperature", t:"temperatura", e:"The temperature is kept at ninety degrees.", et:"La temperatura se mantiene en noventa grados."},
+    {w:"to be born", t:"nacer", e:"She was born in a village near here.", et:"Ella nació en un pueblo cerca de aquí."},
+    {w:"to be told", t:"que le digan a uno", e:"We were told to wait outside.", et:"Nos dijeron que esperáramos afuera."},
+    {w:"supplies", t:"suministros", e:"The supplies are delivered on Mondays.", et:"Los suministros se entregan los lunes."}
+  ],
+  gramatica: {
+    titulo: "La pasiva: be + participio",
+    explicacion: [
+      "La pasiva se usa cuando <b>importa más la acción que quien la hace</b>: en procesos, normas, noticias y textos técnicos. Se forma con el verbo <b>to be</b> en el tiempo que toque + <b>participio</b>: <i>the bags <b>are packed</b></i> (presente), <i>the order <b>was shipped</b></i> (pasado), <i>the room <b>will be cleaned</b></i> (futuro), <i>the machine <b>has been repaired</b></i> (present perfect).",
+      "Quien hace la acción se puede añadir con <b>by</b>, pero muchas veces se omite justo porque no interesa: <i>The bags are packed <b>by hand</b></i>, <i>The letter was written <b>by my sister</b></i>, frente a <i>The shop was closed in 2020</i> (no decimos quién la cerró).",
+      "En español muchas pasivas se dicen con <b>se</b>: «se empacan a mano», «se revisa dos veces». Cuando en español te salga ese «se», en inglés suele tocar pasiva. Cuidado con traducir literalmente: no se dice <i>it packs by hand</i>.",
+      "Dos usos muy frecuentes que ya son fijos: <b>to be born</b> (<i>I was born in 1990</i>, nunca <i>I born</i>) y las instrucciones impersonales (<i>Visitors are not allowed</i>, <i>Two signatures are required</i>)."
+    ],
+    ejemplos: [
+      {en:"The coffee is grown in the north and it is roasted here every Tuesday.", es:"El café se cultiva en el norte y se tuesta aquí todos los martes."},
+      {en:"The order was shipped on Friday and it has already been delivered.", es:"El pedido se envió el viernes y ya ha sido entregado."},
+      {en:"Visitors are not allowed in the warehouse without a helmet.", es:"No se permite la entrada de visitantes a la bodega sin casco."}
+    ],
+    ejercicios: [
+      {q:"The bags ___ by hand every morning.", opciones:["pack","are packed","are packing"], correcta:1,
+       exp:"Lo importante es la acción, no quién la hace: <b>are packed</b>."},
+      {q:"The machine ___ last April.", opciones:["was repaired","is repaired","repaired"], correcta:0,
+       exp:"Pasado y pasiva: <b>was repaired</b>."},
+      {q:"I ___ in a small village near the coast.", opciones:["born","was born","am born"], correcta:1,
+       exp:"Nacer en inglés es siempre pasivo: <b>was born</b>."},
+      {q:"Two signatures ___ before we can start.", opciones:["require","are required","are requiring"], correcta:1,
+       exp:"Norma impersonal: <b>are required</b>."},
+      {q:"The report ___ already ___ to the client.", opciones:["has / sent","has / been sent","is / been sent"], correcta:1,
+       exp:"Present perfect en pasiva: <b>has been sent</b>."}
+    ]
+  },
+  lectura: {
+    titulo: "How a street market is built every Thursday",
+    texto: [
+      "Every Thursday, between four and six in the morning, an empty street in the old town is turned into a market with ninety stalls. By nine at night nothing is left except a wet floor and the smell of oranges.",
+      "The work is divided into three stages. First, the metal frames are brought in a lorry and placed on numbered marks painted on the ground. The marks are repainted twice a year, because they are erased by the rain and by the wheels. Then the canvas roofs are tied, always by two people, because a single person cannot hold a corner in the wind.",
+      "In the second stage the goods arrive. Fish is kept on ice and is checked by an inspector before eight. Vegetables are weighed in front of the customer, which is a rule that was introduced after a complaint in 2014. Prices must be written in numbers that can be read from two metres away; a stall was fined last year for writing them too small.",
+      "The third stage is the one nobody sees. At seven in the evening the stalls are taken down in the reverse order, the frames are loaded, and the street is swept twice. The waste is separated: cardboard on one side, organic on the other. The organic part is collected by a farm outside the city and is used for compost.",
+      "The whole process is explained in a two-page document that was written by a market inspector who retired in 2008. Nothing in it has been changed since then. \"It was written by somebody who had done the work,\" the current inspector says. \"That is why it still works.\""
+    ],
+    glosario: {
+      "stalls":"puestos","stages":"etapas","frames":"estructuras","lorry":"camión",
+      "erased":"borradas","wheels":"ruedas","canvas":"lona","tied":"se atan",
+      "inspector":"inspector","complaint":"queja","fined":"multado","reverse":"inverso",
+      "swept":"barrida","cardboard":"cartón","compost":"abono","retired":"se jubiló"
+    },
+    preguntas: [
+      {q:"How long does the market exist each Thursday?", opciones:["From four in the morning to nine at night","Only in the morning","Two days in a row"], correcta:0,
+       exp:"Se monta entre las cuatro y las seis de la mañana y a las nueve de la noche no queda nada."},
+      {q:"Why are the marks on the ground repainted twice a year?", opciones:["Because the colour changes","Because they are erased by the rain and the wheels","Because the stalls change place"], correcta:1,
+       exp:"«they are erased by the rain and by the wheels»."},
+      {q:"Why are vegetables weighed in front of the customer?", opciones:["Because it is faster","Because of a rule introduced after a complaint in 2014","Because the scales are old"], correcta:1,
+       exp:"«a rule that was introduced after a complaint in 2014»."},
+      {q:"What happens to the organic waste?", opciones:["It is burned","It is collected by a farm and used for compost","It is left on the street"], correcta:1,
+       exp:"«The organic part is collected by a farm outside the city and is used for compost»."},
+      {q:"Why does the current inspector respect the document?", opciones:["Because it is short","Because it was written by somebody who had done the work","Because it is updated every year"], correcta:1,
+       exp:"«It was written by somebody who had done the work. That is why it still works»."}
+    ]
+  },
+  escritura: {
+    tema: "Describir un proceso",
+    instrucciones: "Explica paso a paso un proceso que conozcas bien: cómo se prepara un plato, cómo se arregla algo, cómo se hace tu trabajo. Usa la <b>voz pasiva</b> al menos seis veces, ordena con <b>first, then, after that, finally</b> y añade una norma impersonal (<i>is not allowed</i>, <i>are required</i>).",
+    minPalabras: 100,
+    lista: [
+      "Usé be + participio, con el tiempo verbal correcto en cada paso.",
+      "Omití el agente cuando no hacía falta y usé by cuando sí importaba.",
+      "Ordené el proceso con conectores de secuencia.",
+      "Incluí al menos una norma impersonal.",
+      "Revisé que no se me colara una traducción literal del «se» español.",
+      "Terminé diciendo cuánto tarda todo el proceso."
+    ],
+    modelo: "This is how bread is made in the bakery where I work.\n\nFirst, the flour is weighed the night before and the water is measured at exactly thirty degrees. If the water is warmer, the dough grows too fast and the bread is ruined.\n\nThen the dough is mixed for twelve minutes and left to rest in a covered bowl. Nothing is touched for two hours. After that, it is divided into pieces of four hundred grams, which are shaped by hand. Machines are not allowed for this part; the owner says the bread can be recognised in the shop window.\n\nThe oven is heated to two hundred and forty degrees. The pieces are put in with a wooden tool and the door is not opened for the first twenty minutes. A tray of water is placed at the bottom, so that the crust is harder.\n\nFinally, the bread is taken out, left on metal shelves for an hour and counted. The loaves that are broken are kept for the staff and the rest are labelled and sold.\n\nThe whole process takes about fourteen hours, and most of them are spent waiting."
+  }
+},
+
+/* ===================== DÍA 19 (avanzado) ===================== */
+{
+  dia: 19, ruta: "avanzado",
+  titulo: "Estilo indirecto",
+  foco: "Contar lo que otros dijeron o preguntaron",
+  vocab: [
+    {w:"to claim", t:"afirmar / sostener", e:"He claimed he had paid.", et:"Él afirmó que había pagado."},
+    {w:"to admit", t:"admitir", e:"She admitted she was wrong.", et:"Ella admitió que estaba equivocada."},
+    {w:"to deny", t:"negar", e:"They denied everything.", et:"Lo negaron todo."},
+    {w:"to complain", t:"quejarse", e:"He complained about the noise.", et:"Él se quejó del ruido."},
+    {w:"to apologise", t:"pedir disculpas", e:"She apologised for the delay.", et:"Ella se disculpó por el retraso."},
+    {w:"to clarify", t:"aclarar", e:"She clarified what the rule meant.", et:"Ella aclaró qué significaba la regla."},
+    {w:"to suggest", t:"sugerir", e:"She suggested waiting a week.", et:"Ella sugirió esperar una semana."},
+    {w:"to offer", t:"ofrecer", e:"They offered to pay half.", et:"Ofrecieron pagar la mitad."},
+    {w:"to refuse", t:"negarse", e:"He refused to sign.", et:"Él se negó a firmar."},
+    {w:"to recall", t:"recordar", e:"I recall the hour of the call.", et:"Recuerdo la hora de la llamada."},
+    {w:"to mention", t:"mencionar", e:"Nobody mentioned the price.", et:"Nadie mencionó el precio."},
+    {w:"to point out", t:"señalar", e:"She pointed out a mistake in the bill.", et:"Ella señaló un error en la factura."},
+    {w:"conversation", t:"conversación", e:"The conversation lasted ten minutes.", et:"La conversación duró diez minutos."},
+    {w:"meeting", t:"reunión", e:"The meeting was short.", et:"La reunión fue corta."},
+    {w:"according to", t:"según", e:"According to him, nobody called.", et:"Según él, nadie llamó."},
+    {w:"statement", t:"declaración", e:"His statement was clear.", et:"Su declaración fue clara."},
+    {w:"to insist", t:"insistir", e:"She insisted on paying.", et:"Ella insistió en pagar."},
+    {w:"to repeat", t:"repetir", e:"He repeated the question twice.", et:"Repitió la pregunta dos veces."},
+    {w:"to wonder", t:"preguntarse", e:"I wondered why she left early.", et:"Me preguntaba por qué se fue temprano."},
+    {w:"in the end", t:"al final", e:"In the end nobody complained.", et:"Al final nadie se quejó."},
+    {w:"to sort out", t:"resolver", e:"We sorted it out in one call.", et:"Lo resolvimos en una llamada."},
+    {w:"misunderstanding", t:"malentendido", e:"It was only a misunderstanding.", et:"Fue solo un malentendido."},
+    {w:"on behalf of", t:"en nombre de", e:"I called on behalf of my mother.", et:"Llamé en nombre de mi madre."},
+    {w:"to be aware of", t:"ser consciente de", e:"We were not aware of the change.", et:"No éramos conscientes del cambio."},
+    {w:"as far as I know", t:"que yo sepa", e:"As far as I know, it is still open.", et:"Que yo sepa, sigue abierto."}
+  ],
+  gramatica: {
+    titulo: "Estilo indirecto: say, tell, ask y el verbo que retrocede",
+    explicacion: [
+      "Al contar lo que alguien dijo, el verbo <b>retrocede un paso</b> en el tiempo: presente → pasado, pasado → pasado perfecto, will → would, can → could, must → had to. <i>\"I am tired\" → She said she <b>was</b> tired.</i> <i>\"I will call\" → He said he <b>would</b> call.</i>",
+      "<b>Say</b> y <b>tell</b> no son intercambiables: <i>say</i> va sin persona o con <i>to</i> (<i>he said that…</i>, <i>he said to me</i>), y <i>tell</i> siempre lleva a quién (<i>he <b>told me</b> that…</i>). Nunca <i>he said me</i>.",
+      "En preguntas indirectas el orden vuelve a ser normal, <b>sin</b> do/does/did y sin signo de interrogación: <i>\"Where do you live?\" → She asked me <b>where I lived</b>.</i> Si la pregunta era de sí o no, se usa <b>if</b> o <b>whether</b>: <i>He asked <b>if</b> I had finished.</i>",
+      "También cambian las palabras de tiempo y lugar: <i>today → that day, tomorrow → the next day, yesterday → the day before, here → there, this → that</i>. Y si lo que se dijo <b>sigue siendo verdad</b>, se puede dejar el presente: <i>She said that water boils at 100 degrees.</i>"
+    ],
+    ejemplos: [
+      {en:"She said she was tired and that she would call me the next day.", es:"Dijo que estaba cansada y que me llamaría al día siguiente."},
+      {en:"He told me he had already paid, but he admitted he had lost the receipt.", es:"Me dijo que ya había pagado, pero admitió que había perdido el recibo."},
+      {en:"The inspector asked me where I worked and if I had a contract.", es:"El inspector me preguntó dónde trabajaba y si tenía contrato."}
+    ],
+    ejercicios: [
+      {q:"\"I am busy.\" → She said she ___ busy.", opciones:["is","was","has been"], correcta:1,
+       exp:"El presente retrocede a pasado: <b>was</b>."},
+      {q:"He ___ me that the shop was closed.", opciones:["said","told","says"], correcta:1,
+       exp:"Si aparece a quién, va <b>told me</b>. «Said» no lleva persona directamente."},
+      {q:"\"Where do you live?\" → She asked me where ___ .", opciones:["do I live","I lived","did I live"], correcta:1,
+       exp:"En la pregunta indirecta desaparece el auxiliar y vuelve el orden normal: <b>where I lived</b>."},
+      {q:"\"Have you finished?\" → He asked ___ I had finished.", opciones:["that","if","what"], correcta:1,
+       exp:"Pregunta de sí o no: se introduce con <b>if</b> (o whether)."},
+      {q:"\"I will come tomorrow.\" → He said he would come ___ .", opciones:["tomorrow","the next day","yesterday"], correcta:1,
+       exp:"Las palabras de tiempo también se mueven: tomorrow → <b>the next day</b>."}
+    ]
+  },
+  lectura: {
+    titulo: "Three versions of the same phone call",
+    texto: [
+      "On 3 March a customer called a furniture shop about a table that had arrived with a broken leg. Three people later described that call, and the three versions do not match.",
+      "The customer said that she had called twice, that nobody had answered the first time, and that the second time a young man told her the shop was not responsible for the transport. She said he had refused to give her his name. According to her, she asked whether she could speak to the manager and he replied that the manager was never there.",
+      "The young man remembered it differently. He admitted that he had answered the phone, but he denied saying that the shop was not responsible. He explained that he had told her the transport company had to be contacted first, which is not the same thing, and he pointed out that she had hung up before he could finish. He also said he had given his name twice.",
+      "The manager, who was in fact in the building, said that nobody had mentioned the call to her that day. She found out three weeks later, when the customer wrote a letter. In the letter the customer asked why a shop that sold furniture for thirty years could not replace one leg.",
+      "In the end the table was repaired and the shop paid for the transport. The manager apologised in writing and admitted that the real problem was not the leg but the fact that no one had written anything down. Since then every call is noted in a book: the hour, the name and one line about what was said. The young man, who still works there, says the book has saved him twice."
+    ],
+    glosario: {
+      "furniture":"muebles","match":"coincidir","responsible":"responsable","transport":"transporte",
+      "manager":"encargada","replied":"respondió","denied":"negó","hung up":"colgó",
+      "in fact":"de hecho","replace":"reemplazar","noted":"se anota","leg":"pata",
+      "saved":"salvado","letter":"carta"
+    },
+    preguntas: [
+      {q:"According to the customer, what did the young man refuse to do?", opciones:["Repair the table","Give her his name","Answer the phone"], correcta:1,
+       exp:"«She said he had refused to give her his name»."},
+      {q:"What did the young man admit?", opciones:["That he had answered the phone","That the shop was not responsible","That he had hung up"], correcta:0,
+       exp:"«He admitted that he had answered the phone, but he denied saying that the shop was not responsible»."},
+      {q:"Why did the manager not know about the call?", opciones:["She was not in the building","Nobody mentioned it to her that day","She was on holiday"], correcta:1,
+       exp:"«The manager, who was in fact in the building, said that nobody had mentioned the call to her that day»."},
+      {q:"What did the manager say the real problem was?", opciones:["The broken leg","The transport company","That nothing had been written down"], correcta:2,
+       exp:"«the real problem was not the leg but the fact that no one had written anything down»."},
+      {q:"What happens in the shop now?", opciones:["Calls are recorded on video","Every call is noted in a book","Customers must write a letter"], correcta:1,
+       exp:"«Since then every call is noted in a book: the hour, the name and one line about what was said»."}
+    ]
+  },
+  escritura: {
+    tema: "Resumir una conversación",
+    instrucciones: "Cuenta una conversación real o inventada: una llamada, una discusión, una entrevista. Usa el <b>estilo indirecto</b> con al menos seis verbos distintos (<i>said, told, asked, admitted, explained, denied, suggested…</i>), incluye una <b>pregunta indirecta</b> y cuida el cambio de tiempos.",
+    minPalabras: 100,
+    lista: [
+      "Retrocedí los verbos un paso (is → was, will → would, have → had).",
+      "Usé told siempre con la persona y said sin ella.",
+      "Escribí al menos una pregunta indirecta, sin do/does/did y sin signo de interrogación.",
+      "Cambié las palabras de tiempo (tomorrow → the next day).",
+      "Usé seis verbos de decir distintos, no solo said.",
+      "Terminé contando cómo acabó la conversación."
+    ],
+    modelo: "Last month I called the company that installed our water heater, because it had stopped working after five weeks.\n\nThe woman who answered told me that the guarantee covered only the machine, not the installation. I asked her who had installed it, and she admitted that it had been their own technician. She explained that the office and the technicians were two different companies, which I did not understand then and I do not understand now.\n\nI asked whether somebody could come that week. She said that the first free day was the following Tuesday and that I would have to be at home all morning. I complained that I could not lose a morning of work for a machine that was five weeks old. She apologised, but she repeated that the rule was the rule.\n\nIn the end I asked for her name and I wrote down the hour of the call. Something changed after that. She said she would speak to her manager and she called me back twenty minutes later to offer me Saturday.\n\nThe technician came on Saturday, said it was a loose pipe, and sorted it out in ten minutes."
+  }
+},
+
+/* ===================== DÍA 20 (avanzado) ===================== */
+{
+  dia: 20, ruta: "avanzado",
+  titulo: "Phrasal verbs y combinaciones frecuentes",
+  foco: "Sonar natural en un correo informal",
+  vocab: [
+    {w:"to find out", t:"enterarse / averiguar", e:"I found out yesterday.", et:"Me enteré ayer."},
+    {w:"to come up with", t:"ocurrírsele a uno", e:"She came up with a better plan.", et:"A ella se le ocurrió un plan mejor."},
+    {w:"to put off", t:"posponer", e:"Don't put it off again.", et:"No lo pospongas otra vez."},
+    {w:"to run out of", t:"quedarse sin", e:"We ran out of paper.", et:"Nos quedamos sin papel."},
+    {w:"to get on with", t:"llevarse bien con", e:"I get on with my neighbours.", et:"Me llevo bien con mis vecinos."},
+    {w:"to look after", t:"cuidar de", e:"She looks after her father.", et:"Ella cuida de su padre."},
+    {w:"to take over", t:"hacerse cargo", e:"He took over the shop in May.", et:"Él se hizo cargo de la tienda en mayo."},
+    {w:"to turn up", t:"aparecer / presentarse", e:"Nobody turned up at eight.", et:"Nadie apareció a las ocho."},
+    {w:"to work out", t:"salir bien / resolverse", e:"It worked out in the end.", et:"Al final salió bien."},
+    {w:"to bring up", t:"sacar un tema", e:"He brought up the money again.", et:"Él volvió a sacar el tema del dinero."},
+    {w:"to call off", t:"cancelar", e:"They called off the trip.", et:"Cancelaron el viaje."},
+    {w:"to catch up", t:"ponerse al día", e:"Let's catch up on Sunday.", et:"Pongámonos al día el domingo."},
+    {w:"to look forward to", t:"tener ganas de", e:"I look forward to seeing you.", et:"Tengo ganas de verte."},
+    {w:"to get rid of", t:"deshacerse de", e:"We got rid of the old sofa.", et:"Nos deshicimos del sofá viejo."},
+    {w:"to make up for", t:"compensar", e:"I will make up for it.", et:"Lo compensaré."},
+    {w:"to keep in touch", t:"mantener el contacto", e:"We keep in touch every month.", et:"Mantenemos el contacto cada mes."},
+    {w:"to take care of", t:"encargarse de", e:"I will take care of the tickets.", et:"Yo me encargo de los boletos."},
+    {w:"to pay attention", t:"prestar atención", e:"Pay attention to the dates.", et:"Presta atención a las fechas."},
+    {w:"to make a decision", t:"tomar una decisión", e:"We made a decision on Friday.", et:"Tomamos una decisión el viernes."},
+    {w:"to take part in", t:"participar en", e:"She took part in the course.", et:"Ella participó en el curso."},
+    {w:"to do me a favour", t:"hacerme un favor", e:"Can you do me a favour?", et:"¿Me puedes hacer un favor?"},
+    {w:"to be up to", t:"estar haciendo / tramar", e:"What have you been up to?", et:"¿Qué has estado haciendo?"},
+    {w:"to give someone a hand", t:"echar una mano", e:"Can you give me a hand?", et:"¿Me echas una mano?"},
+    {w:"to sort of", t:"más o menos", e:"I sort of agree with you.", et:"Más o menos estoy de acuerdo contigo."},
+    {w:"by the way", t:"por cierto", e:"By the way, your book is here.", et:"Por cierto, tu libro está aquí."}
+  ],
+  gramatica: {
+    titulo: "Phrasal verbs: cómo se colocan y cómo se aprenden",
+    explicacion: [
+      "Un <b>phrasal verb</b> es un verbo con una partícula que le cambia el significado: <i>look</i> es mirar, pero <i>look after</i> es cuidar y <i>look for</i> es buscar. No se traducen por partes; se aprenden enteros, como si fueran una palabra sola.",
+      "Algunos se pueden <b>separar</b> y otros no. Si llevan objeto y son separables, el objeto puede ir en medio o al final: <i>turn the light off</i> o <i>turn off the light</i>. Pero si el objeto es un pronombre, <b>siempre va en medio</b>: <i>turn <b>it</b> off</i>, nunca <i>turn off it</i>.",
+      "Los que llevan preposición fija no se separan nunca: <i>look after the children</i>, <i>get on with him</i>, <i>run out of milk</i>. Aquí el pronombre va detrás: <i>look after <b>them</b></i>.",
+      "Tras <b>look forward to</b>, <b>be used to</b> y en general tras preposición, el verbo va en <b>-ing</b>: <i>I look forward to <b>seeing</b> you</i>, no <i>to see you</i>. Es uno de los errores más fáciles de cometer en un correo."
+    ],
+    ejemplos: [
+      {en:"I found out yesterday that they had called off the meeting.", es:"Me enteré ayer de que habían cancelado la reunión."},
+      {en:"Can you give me a hand? I have run out of boxes and I can't put it off any longer.", es:"¿Me echas una mano? Me quedé sin cajas y no lo puedo posponer más."},
+      {en:"I look forward to catching up with you on Sunday.", es:"Tengo ganas de ponerme al día contigo el domingo."}
+    ],
+    ejercicios: [
+      {q:"The light is on. Can you turn ___ ?", opciones:["off it","it off","off"], correcta:1,
+       exp:"Con pronombre, el phrasal separable se parte: <b>turn it off</b>."},
+      {q:"I look forward to ___ from you.", opciones:["hear","hearing","heard"], correcta:1,
+       exp:"Tras «to» de look forward to va -ing: <b>hearing</b>."},
+      {q:"We ___ milk, so I'll buy some on the way.", opciones:["ran out of","ran out","got out of"], correcta:0,
+       exp:"Quedarse sin algo es <b>run out of</b> + cosa."},
+      {q:"She ___ her grandmother every afternoon.", opciones:["looks for","looks after","looks up"], correcta:1,
+       exp:"Cuidar de alguien es <b>look after</b>; «look for» es buscar."},
+      {q:"Nobody ___ at the meeting, so it was called off.", opciones:["turned up","turned on","turned over"], correcta:0,
+       exp:"Aparecer o presentarse es <b>turn up</b>."}
+    ]
+  },
+  lectura: {
+    titulo: "An email that took three years to write",
+    texto: [
+      "Hi Dani,\n\nI know. Three years. I kept putting it off and then I ran out of excuses, so here I am.",
+      "First of all, I'm sorry about the wedding. I found out two days before and by then I couldn't get the time off work. I should have called you instead of sending that message at midnight. I've thought about it more than you'd imagine.",
+      "Things here have changed a lot. I took over my uncle's workshop in January. He didn't exactly hand it to me: he got sick, I gave him a hand for a few weeks, and one morning he told me he wasn't coming back. So now I look after four employees, two of whom are older than my father and neither of whom pays any attention to me. It sort of works anyway.",
+      "The good news is that we've got rid of the old machines and we came up with a system for the orders that my cousin designed. The bad news is that I haven't had a free Saturday since March.",
+      "How about you? Last thing I heard, you were taking part in some project in the south. Did it work out? And what have you been up to apart from that? Marisol tells me you've learned to cook, which I refuse to believe until I see it.",
+      "By the way, I'll be in your city from the 12th to the 15th of next month. If you're around, let's catch up properly, not for twenty minutes in a bus station. I'll make up for the wedding, I promise. Dinner's on me.",
+      "Look after yourself, and answer this one faster than I did.\n\nJuan"
+    ],
+    glosario: {
+      "excuses":"excusas","wedding":"boda","midnight":"medianoche","imagine":"imaginar",
+      "workshop":"taller","hand it to me":"entregármelo","employees":"empleados",
+      "neither":"ninguno de los dos","anyway":"de todos modos","designed":"diseñó",
+      "refuse":"me niego","properly":"como es debido","station":"estación","around":"por ahí"
+    },
+    preguntas: [
+      {q:"Why did Juan not go to the wedding?", opciones:["He found out two days before and could not get time off","He was ill that week","He was not invited"], correcta:0,
+       exp:"«I found out two days before and by then I couldn't get the time off work»."},
+      {q:"How did he end up running the workshop?", opciones:["He bought it from his uncle","His uncle got sick and did not come back","He opened it with his cousin"], correcta:1,
+       exp:"«he got sick, I gave him a hand for a few weeks, and one morning he told me he wasn't coming back»."},
+      {q:"What does he say about his employees?", opciones:["They are all younger than him","Two are older than his father and don't pay attention to him","He had to get rid of two of them"], correcta:1,
+       exp:"«two of whom are older than my father and neither of whom pays any attention to me»."},
+      {q:"What does he ask Dani about?", opciones:["About a project in the south and what he has been up to","About buying a machine","About moving to his city"], correcta:0,
+       exp:"«you were taking part in some project in the south. Did it work out? And what have you been up to…?»"},
+      {q:"What does he propose at the end?", opciones:["To meet properly when he visits next month","To call every Sunday","To send him money for the wedding"], correcta:0,
+       exp:"«I'll be in your city from the 12th to the 15th… let's catch up properly»."}
+    ]
+  },
+  escritura: {
+    tema: "Un correo informal largo",
+    instrucciones: "Escribe un correo a alguien con quien hace tiempo que no hablas: discúlpate por algo, cuenta qué ha cambiado en tu vida, pregúntale por la suya y propón un encuentro. Usa al menos <b>ocho phrasal verbs</b> y un tono natural, con contracciones (<i>I've, didn't, I'll</i>).",
+    minPalabras: 110,
+    lista: [
+      "Empecé con un saludo informal y una razón para escribir.",
+      "Usé ocho o más phrasal verbs, bien colocados.",
+      "Puse los pronombres en medio de los phrasal verbs separables.",
+      "Escribí -ing después de look forward to y de otras preposiciones.",
+      "Hice al menos dos preguntas sobre la otra persona.",
+      "Usé contracciones: en un correo informal suenan naturales."
+    ],
+    modelo: "Hi Lucía,\n\nI've been meaning to write for months and I kept putting it off, so I'm doing it now before I come up with another excuse.\n\nFirst, sorry about December. I said I'd call and I didn't. I'd just taken over my mother's shop and I was running out of hours in the day. That's an explanation, not a good reason, and I'll make up for it.\n\nA lot has changed here. We got rid of half the stock, my brother gives me a hand on Saturdays, and I've finally found out how the accounts work. I get on with the two women who were already working here, which was my main worry. Some days it sort of runs itself. Other days nobody turns up and I close early.\n\nWhat about you? Did the course work out? And are you still looking after your grandmother, or did your sister take over in the end?\n\nBy the way, I'll be in Bogotá the first week of May. If you're around, let's catch up. I look forward to hearing from you, and this time I'll answer faster.\n\nTake care,\nSofía"
+  }
+},
+
+/* ===================== DÍA 21 (avanzado) ===================== */
+{
+  dia: 21, ruta: "avanzado",
+  titulo: "Registro formal y repaso B1",
+  foco: "Reclamar por escrito sin perder las formas",
+  vocab: [
+    {w:"to regret to inform", t:"lamentar informar", e:"We regret to inform you of a delay.", et:"Lamentamos informarle de un retraso."},
+    {w:"further to", t:"en relación con", e:"Further to our conversation of 3 May…", et:"En relación con nuestra conversación del 3 de mayo…"},
+    {w:"enclosed", t:"adjunto", e:"Please find enclosed the receipt.", et:"Adjunto encontrará el recibo."},
+    {w:"to request", t:"solicitar", e:"I am writing to request a refund.", et:"Escribo para solicitar un reembolso."},
+    {w:"refund", t:"reembolso", e:"A full refund was agreed.", et:"Se acordó un reembolso completo."},
+    {w:"invoice", t:"factura", e:"The invoice was dated 12 June.", et:"La factura tenía fecha del 12 de junio."},
+    {w:"receipt", t:"recibo", e:"I still have the receipt.", et:"Todavía tengo el recibo."},
+    {w:"faulty", t:"defectuoso", e:"The product arrived faulty.", et:"El producto llegó defectuoso."},
+    {w:"to replace", t:"reemplazar", e:"They agreed to replace the item.", et:"Aceptaron reemplazar el artículo."},
+    {w:"inconvenience", t:"molestia", e:"We apologise for the inconvenience.", et:"Pedimos disculpas por la molestia."},
+    {w:"prompt", t:"pronto / rápido", e:"Thank you for your prompt reply.", et:"Gracias por su pronta respuesta."},
+    {w:"to look into", t:"investigar / revisar", e:"We will look into the matter.", et:"Investigaremos el asunto."},
+    {w:"matter", t:"asunto", e:"The matter is still open.", et:"El asunto sigue abierto."},
+    {w:"to be entitled to", t:"tener derecho a", e:"You are entitled to a refund.", et:"Usted tiene derecho a un reembolso."},
+    {w:"within", t:"dentro de (plazo)", e:"Please reply within seven days.", et:"Responda dentro de siete días."},
+    {w:"outstanding", t:"pendiente (de pago)", e:"The amount is still outstanding.", et:"El importe sigue pendiente."},
+    {w:"to attach", t:"adjuntar", e:"I have attached two photographs.", et:"He adjuntado dos fotografías."},
+    {w:"sincerely", t:"atentamente", e:"Yours sincerely, Ana Ruiz.", et:"Atentamente, Ana Ruiz."},
+    {w:"furthermore", t:"además", e:"Furthermore, the invoice was wrong.", et:"Además, la factura estaba equivocada."},
+    {w:"nevertheless", t:"aun así", e:"Nevertheless, I would like a solution.", et:"Aun así, me gustaría una solución."},
+    {w:"despite", t:"a pesar de", e:"Despite three calls, nobody came.", et:"A pesar de tres llamadas, nadie vino."},
+    {w:"in spite of", t:"a pesar de", e:"In spite of the delay, the work was good.", et:"A pesar del retraso, el trabajo fue bueno."},
+    {w:"consequently", t:"en consecuencia", e:"Consequently, I request a replacement.", et:"En consecuencia, solicito un reemplazo."},
+    {w:"as a result", t:"como resultado", e:"As a result, we lost two days.", et:"Como resultado, perdimos dos días."},
+    {w:"I would appreciate it if", t:"le agradecería que", e:"I would appreciate it if you could reply today.", et:"Le agradecería que respondiera hoy."}
+  ],
+  gramatica: {
+    titulo: "Registro formal, conectores de contraste y repaso",
+    explicacion: [
+      "El <b>registro formal</b> no es inglés difícil: es inglés claro sin contracciones ni palabras de confianza. Se escribe <i>I am writing to…</i> en vez de <i>I'm writing to…</i>, <i>I would like</i> en vez de <i>I want</i>, <i>to request</i> en vez de <i>to ask for</i>, y se evitan los phrasal verbs más coloquiales (<i>sort out</i> → <i>resolve</i>).",
+      "Fórmulas que se repiten siempre: <i>Dear Sir or Madam</i> cuando no se sabe el nombre y <i>Dear Mr García</i> cuando sí; se cierra con <b>Yours faithfully</b> (sin nombre) o <b>Yours sincerely</b> (con nombre). <i>I am writing to request…</i>, <i>Please find enclosed…</i>, <i>I would appreciate it if you could…</i>, <i>Thank you for your prompt reply.</i>",
+      "Contraste: <b>but</b> une dentro de la frase; <b>however</b> y <b>nevertheless</b> abren frase y llevan coma (<i>However, the problem continues</i>); <b>although</b> va delante de una oración completa (<i>Although I called three times…</i>); <b>despite</b> e <b>in spite of</b> van delante de un sustantivo o de un verbo en -ing (<i>Despite three calls…</i>, <i>In spite of calling…</i>), nunca delante de una oración con sujeto y verbo.",
+      "Para reclamar bien, el orden importa: qué compraste y cuándo (pasado simple), qué ha pasado desde entonces (present perfect), qué pediste ya (estilo indirecto), qué solicitas ahora (formal) y en qué plazo."
+    ],
+    ejemplos: [
+      {en:"I am writing to request a refund for an oven that was delivered on 4 March.", es:"Escribo para solicitar el reembolso de un horno entregado el 4 de marzo."},
+      {en:"Despite two telephone calls, the matter has not been resolved. However, I am still willing to accept a replacement.", es:"A pesar de dos llamadas, el asunto no se ha resuelto. Sin embargo, sigo dispuesto a aceptar un reemplazo."},
+      {en:"I would appreciate it if you could reply within seven days. Yours faithfully, Ana Ruiz.", es:"Le agradecería que respondiera en un plazo de siete días. Atentamente, Ana Ruiz."}
+    ],
+    ejercicios: [
+      {q:"___ three emails, nobody has answered.", opciones:["Although","Despite","However"], correcta:1,
+       exp:"<b>Despite</b> va delante de un sustantivo: despite three emails."},
+      {q:"___ I called twice, the problem continues.", opciones:["Despite","In spite of","Although"], correcta:2,
+       exp:"Delante de una oración con sujeto y verbo va <b>Although</b>."},
+      {q:"Elige la fórmula formal.", opciones:["I'm writing to ask for my money back.","I am writing to request a refund.","Give me my money back, please."], correcta:1,
+       exp:"Sin contracciones y con vocabulario formal: <b>I am writing to request a refund</b>."},
+      {q:"La carta empieza con «Dear Mr García». ¿Cómo se cierra?", opciones:["Yours faithfully","Yours sincerely","Best wishes"], correcta:1,
+       exp:"Con el nombre de la persona se cierra con <b>Yours sincerely</b>; «faithfully» es para «Dear Sir or Madam»."},
+      {q:"The item arrived faulty. ___, I would like a replacement rather than a refund.", opciones:["Therefore","Despite","Although"], correcta:0,
+       exp:"Introduce una consecuencia: <b>Therefore</b>."}
+    ]
+  },
+  lectura: {
+    titulo: "Two letters about the same washing machine",
+    texto: [
+      "Dear Sir or Madam,\n\nI am writing to request a replacement for a washing machine purchased in your shop on 14 February, invoice number 20418.",
+      "The machine was delivered on 19 February and stopped working eleven days later. I telephoned your customer service on 2 March and I was told that a technician would visit within forty-eight hours. Nobody came. I called again on 6 March and I was informed that the first visit had never been registered.",
+      "A technician finally attended on 11 March. He explained that the drum was damaged and that the machine should be replaced rather than repaired. He added that he would send a report the same day. Despite two further emails, I have received no reply.",
+      "Although I understand that delays occur, the machine has now been unusable for over a month and I have been paying for a laundry service. I am entitled to a replacement under the guarantee, and I have attached the invoice, the technician's name and the dates of all my calls.",
+      "I would appreciate it if you could confirm a delivery date within seven days. Yours faithfully, Beatriz Alarcón.",
+      "The shop replied four days later: \"Dear Ms Alarcón, Further to your letter of 24 March, we regret to inform you that the model you purchased is no longer available. Nevertheless, we would like to offer you a newer model at no extra cost, or a full refund, whichever you prefer. We apologise for the inconvenience caused and for the lack of response to your emails, which were sent to an address that is no longer in use. Thank you for your patience. Yours sincerely, Customer Service.\""
+    ],
+    glosario: {
+      "purchased":"comprada","delivered":"entregada","technician":"técnico","registered":"registrada",
+      "attended":"acudió","drum":"tambor","damaged":"dañado","unusable":"inservible",
+      "laundry":"lavandería","guarantee":"garantía","available":"disponible",
+      "whichever":"la que","lack":"falta","patience":"paciencia"
+    },
+    preguntas: [
+      {q:"When did the machine stop working?", opciones:["Eleven days after delivery","On the day it was delivered","After the technician's visit"], correcta:0,
+       exp:"«The machine was delivered on 19 February and stopped working eleven days later»."},
+      {q:"What happened with the first call?", opciones:["A technician came in 48 hours","The visit had never been registered","They refused to help"], correcta:1,
+       exp:"«I was informed that the first visit had never been registered»."},
+      {q:"What did the technician recommend?", opciones:["Repairing the drum","Replacing the machine","Buying a guarantee"], correcta:1,
+       exp:"«the machine should be replaced rather than repaired»."},
+      {q:"Why does she say she is entitled to a replacement?", opciones:["Because of the guarantee","Because she paid in cash","Because the shop apologised"], correcta:0,
+       exp:"«I am entitled to a replacement under the guarantee»."},
+      {q:"What does the shop offer, and why were the emails unanswered?", opciones:["Only a repair; the emails were lost","A newer model or a refund; the address was no longer in use","Nothing; the guarantee had expired"], correcta:1,
+       exp:"«a newer model at no extra cost, or a full refund» y los correos iban «to an address that is no longer in use»."}
+    ]
+  },
+  escritura: {
+    tema: "Una carta de reclamación",
+    instrucciones: "Escribe una reclamación formal por algo que compraste o contrataste: qué fue y cuándo, qué ha pasado desde entonces, qué gestiones hiciste ya y qué solicitas, con plazo. Sin contracciones, con <b>dos conectores de contraste</b> y cerrando con la fórmula correcta.",
+    minPalabras: 110,
+    lista: [
+      "Empecé con Dear Sir or Madam o Dear Mr/Ms y cerré con la fórmula que corresponde.",
+      "Dije en la primera frase para qué escribo.",
+      "Conté los hechos con fechas, en pasado simple y present perfect.",
+      "Usé estilo indirecto para lo que me dijeron.",
+      "Usé dos conectores de contraste bien colocados (however, although, despite).",
+      "No usé contracciones ni phrasal verbs coloquiales, y pedí una respuesta con plazo."
+    ],
+    modelo: "Dear Sir or Madam,\n\nI am writing to request a refund for a pair of boots purchased in your shop on 8 October, receipt number 7741.\n\nThe boots were worn for the first time on 15 October and the sole of the right boot separated after two days. On 20 October I returned to the shop and I was told that the matter had to be reported to the manufacturer. I was asked to leave the boots and to wait for a response.\n\nFour weeks have passed. I have telephoned three times and I have sent two emails. On each occasion I was informed that the report had been sent and that somebody would contact me. Nobody has.\n\nAlthough I understand that the decision depends on the manufacturer, the boots have now been in your shop for longer than they were in my house. Despite my calls, I have received no written answer.\n\nI am entitled to a refund under the guarantee, and I have attached a copy of the receipt and a photograph of the sole. I would appreciate it if you could confirm a decision within seven days.\n\nYours faithfully,\nMartín Ospina"
+  }
 }
 
 ];
@@ -2000,6 +2722,17 @@ const SECCIONES = [
 const PANTALLAS = SECCIONES.map(s => s.id).concat(["final", "acceso", "prueba", "bienvenida"]);
 const EXAMEN_FINAL_PREGUNTAS = 30;
 const dia = n => CURSO[n-1];
+/* Rutas: los días 1-14 son la base; los que lleven ruta:"avanzado" van aparte. */
+const RUTAS = {
+  base:     { nombre:"Ruta base",     desc:"De cero a leer y escribir solo" },
+  avanzado: { nombre:"Ruta avanzada", desc:"Nivel B1: estructuras y textos largos" }
+};
+const rutaDe = l => (l && l.ruta) || "base";
+const rutaActual = () => (S.nivel === "avanzado" && diasDeRuta("avanzado").length ? "avanzado" : "base");
+const diasDeRuta = r => CURSO.filter(l => rutaDe(l) === r);
+const misDias = () => diasDeRuta(rutaActual());
+const totalDias = () => misDias().length;
+const enMiRuta = d => rutaDe(dia(d)) === rutaActual();
 const contarPalabras = t => (String(t).trim().match(/[^\s]+/g) || []).length;
 const plural = (n, uno, varios) => n + " " + (n === 1 ? uno : varios);
 function iso(d){ const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4); return z.toISOString().slice(0,10); }
@@ -2099,21 +2832,23 @@ function guardar(){
 /* ---------- consultas sobre el estado ---------- */
 const pasoHecho = (d, p) => S.pasos[d+":"+p] === true;
 const diaHecho  = d => PASOS_DIA.every(p => pasoHecho(d, p.id));
-const diasHechos = () => CURSO.filter(l => diaHecho(l.dia)).length;
+const diasHechos = () => misDias().filter(l => diaHecho(l.dia)).length;
 function primerDiaPendiente(){
-  for (let i=1; i<=CURSO.length; i++) if (!diaHecho(i)) return i;
-  return CURSO.length;
+  const mios = misDias();
+  for (let k = 0; k < mios.length; k++) if (!diaHecho(mios[k].dia)) return mios[k].dia;
+  return mios[mios.length - 1].dia;
 }
 function primerPasoPendiente(d){
   const p = PASOS_DIA.find(p => !pasoHecho(d, p.id));
   if (p) return p.id;
   return examenAprobado(d) ? PASOS_DIA[0].id : "examen";
 }
-function semanas(){
+function semanasDe(lista){
   const out = [];
-  for (let i = 0; i < CURSO.length; i += 7) out.push(CURSO.slice(i, i + 7));
+  for (let i = 0; i < lista.length; i += 7) out.push(lista.slice(i, i + 7));
   return out;
 }
+function semanas(){ return semanasDe(misDias()); }
 function rachaViva(){
   const u = S.racha.ultima;
   if (!u) return 0;
@@ -2138,12 +2873,16 @@ function examenAprobado(d){ const e = examenDe(d); return !!(e && e.aprobado); }
 const finalAprobado = () => !!(S.examenFinal && S.examenFinal.aprobado);
 /* el día completado más reciente cuyo examen todavía no está aprobado */
 function diaExamenPendiente(){
-  for (let i = CURSO.length; i >= 1; i--) if (diaHecho(i) && !examenAprobado(i)) return i;
+  const mios = misDias();
+  for (let k = mios.length - 1; k >= 0; k--) {
+    const d = mios[k].dia;
+    if (diaHecho(d) && !examenAprobado(d)) return d;
+  }
   return 0;
 }
-function examenesAprobados(){ return CURSO.filter(l => examenAprobado(l.dia)).length; }
+function examenesAprobados(){ return misDias().filter(l => examenAprobado(l.dia)).length; }
 function notaMedia(){
-  const notas = CURSO.map(l => examenDe(l.dia)).filter(Boolean);
+  const notas = misDias().map(l => examenDe(l.dia)).filter(Boolean);
   if (!notas.length) return null;
   const suma = notas.reduce((a, e) => a + (e.mejor / e.total), 0);
   return Math.round(suma * 100 / notas.length);
@@ -2665,6 +3404,7 @@ function terminarPrueba(){
   const total = res.length * 5;
   S.nivel = nivel;
   S.pruebaVista = true;
+  if (nivel === "avanzado") vista.dia = diasDeRuta("avanzado")[0].dia;
   S.prueba = {
     fecha: new Date().toLocaleDateString("es"),
     aciertos: aciertos, total: total, nivel: nivel, temas: temas,
@@ -2674,6 +3414,19 @@ function terminarPrueba(){
   pruebaActual.terminada = true;
   pintarPrueba();
   window.scrollTo({top:0});
+}
+/* "Día 3" en la base; "Avanzado · Día 1" en la otra ruta. */
+function numeroEnRuta(d){
+  const l = dia(d);
+  if (!l || rutaDe(l) === "base") return d;
+  return diasDeRuta(rutaDe(l)).findIndex(x => x.dia === d) + 1;
+}
+function etiquetaDia(d){
+  const l = dia(d);
+  if (!l) return "Día " + d;
+  if (rutaDe(l) === "base") return "Día " + d;
+  const n = diasDeRuta(rutaDe(l)).findIndex(x => x.dia === d) + 1;
+  return "Avanzado · Día " + n;
 }
 const diaDominado = d => !!(S.prueba && S.prueba.diasFirmes && S.prueba.diasFirmes.indexOf(d) >= 0);
 
@@ -2752,8 +3505,10 @@ function responderPrueba(k, j){
 
 /* Por dónde empezar: el primer día sin terminar que no domine ya. */
 function diaRecomendado(){
-  for (let i = 1; i <= CURSO.length; i++) {
-    if (!diaHecho(i) && !diaDominado(i)) return i;
+  const mios = misDias();
+  for (let k = 0; k < mios.length; k++) {
+    const d = mios[k].dia;
+    if (!diaHecho(d) && !diaDominado(d)) return d;
   }
   return primerDiaPendiente();
 }
@@ -2769,7 +3524,7 @@ function pintarAcceso(){
     : '<div role="status" aria-live="polite" class="sr-only"></div>';
 
   const puntos = [
-    ["plan", plural(CURSO.length, "día de lecciones", "días de lecciones") + ", de cero a escribir solo"],
+    ["plan", plural(diasDeRuta("base").length, "día de lecciones", "días de lecciones") + ", de cero a escribir solo"],
     ["vocab", CURSO.reduce((a,l) => a + l.vocab.length, 0) + " palabras con ejemplo y traducción"],
     ["examen", "Exámenes por día, repaso y examen final"]
   ];
@@ -2820,16 +3575,16 @@ function pintarInicio(){
   S.diaActual = d;
   const l = dia(d);
   const hechos = diasHechos();
-  const todo = hechos === CURSO.length;
+  const todo = hechos === totalDias();
   const pendiente = primerPasoPendiente(d);
   const hechosHoy = PASOS_DIA.filter(p => pasoHecho(d, p.id)).length;
   const dExamen = diaExamenPendiente();
   const st = estadisticas();
 
   $("#screen-inicio").innerHTML =
-    '<p class="eyebrow">Tu plan de ' + CURSO.length + " días" +
+    '<p class="eyebrow">Tu plan de ' + totalDias() + " días" +
       (S.prueba ? ' · <span class="chip chip-nivel">Nivel ' + esc(NIVELES[S.nivel].nombre) + "</span>" : "") + "</p>" +
-    '<h1 id="t-inicio">' + (todo ? "¡Terminaste los " + CURSO.length + " días!" : "Día " + d + ": " + esc(l.titulo)) + "</h1>" +
+    '<h1 id="t-inicio">' + (todo ? "¡Terminaste los " + totalDias() + " días!" : etiquetaDia(d) + ": " + esc(l.titulo)) + "</h1>" +
     '<p class="muted">' + (todo
       ? "Puedes repasar cualquier día o comparar tu primer texto con el último."
       : esc(l.foco) + ". Hoy tienes 4 pasos: vocabulario, gramática, lectura y escritura.") + "</p>" +
@@ -2837,16 +3592,16 @@ function pintarInicio(){
     '<div class="card">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.5rem">' +
         '<b>Progreso del plan</b>' +
-        '<span class="chip chip-primary">' + hechos + " de " + CURSO.length + " días</span>" +
+        '<span class="chip chip-primary">' + hechos + " de " + totalDias() + " días</span>" +
       "</div>" +
-      '<div class="bar"><i style="width:' + Math.round(hechos * 100 / CURSO.length) + '%"></i></div>' +
+      '<div class="bar"><i style="width:' + Math.round(hechos * 100 / totalDias()) + '%"></i></div>' +
       semanas().map(function(sem, iSem){
         return (semanas().length > 1
           ? '<p class="week-label">Semana ' + (iSem+1) + '</p>' : "") +
         '<div class="week">' + sem.map(c =>
         '<button type="button" class="week-day ' + (diaHecho(c.dia) ? "done" : "") + (c.dia === d && !todo ? " today" : "") +
-        '" data-dia="' + c.dia + '" aria-label="Día ' + c.dia + ": " + esc(c.titulo) +
-        (diaHecho(c.dia) ? " (completado)" : "") + '"><b>' + c.dia + "</b>" +
+        '" data-dia="' + c.dia + '" aria-label="' + esc(etiquetaDia(c.dia)) + ": " + esc(c.titulo) +
+        (diaHecho(c.dia) ? " (completado)" : "") + '"><b>' + numeroEnRuta(c.dia) + "</b>" +
         (diaHecho(c.dia) ? ico("check") : "") + "</button>").join("") + "</div>";
       }).join("") +
     "</div>" +
@@ -2871,11 +3626,21 @@ function pintarInicio(){
         "</div>").join("") +
     "</div>") +
 
+    (todo && rutaActual() === "base" && diasDeRuta("avanzado").length ?
+      '<div class="card" style="border-color:var(--accent)">' +
+        '<p class="eyebrow">Lo que sigue</p>' +
+        '<p style="margin-bottom:.7rem"><b>' + ico("medalla") + " Ruta avanzada</b><br>" +
+        '<span class="small muted">' + plural(diasDeRuta("avanzado").length, "día", "días") +
+        " de nivel B1: condicionales, pasiva, estilo indirecto, phrasal verbs y textos largos. " +
+        "Pide 25 palabras por sesión y el examen se aprueba con el 85 %.</span></p>" +
+        '<button class="btn btn-primary btn-block" type="button" data-accion="cambiar-ruta" data-r="avanzado">' +
+        "Empezar la ruta avanzada</button></div>" : "") +
+
     (todo && !finalAprobado() ?
       '<div class="card" style="border-color:var(--primary)">' +
         '<p class="eyebrow">Último paso</p>' +
         '<p style="margin-bottom:.7rem"><b>' + ico("examen") + " Examen final</b><br>" +
-        '<span class="small muted">' + EXAMEN_FINAL_PREGUNTAS + " preguntas de los " + CURSO.length +
+        '<span class="small muted">' + EXAMEN_FINAL_PREGUNTAS + " preguntas de los " + totalDias() +
         " días" + (S.examenFinal ? ". Mejor nota: <b>" + S.examenFinal.mejor + " de " +
           S.examenFinal.total + "</b>" : "") + ".</span></p>" +
         '<button class="btn btn-primary btn-block" type="button" data-accion="final-abrir">' +
@@ -2904,7 +3669,7 @@ function pintarInicio(){
 
     (todo && !dExamen ? "" :
     '<button class="btn btn-primary btn-block" type="button" data-accion="continuar">' +
-      (todo ? "Repasar el día " + CURSO.length
+      (todo ? "Repasar el día " + misDias()[misDias().length-1].dia
             : (hechosHoy ? "Continuar el día " + d : "Empezar el día " + d)) + "</button>") +
 
     (st.porRepasar || erroresRepaso().length ?
@@ -2917,47 +3682,64 @@ function pintarInicio(){
    PANTALLA: PLAN
    ============================================================ */
 function pintarPlan(){
-  $("#screen-plan").innerHTML =
-    '<p class="eyebrow">Plan de estudio</p>' +
-    '<h1 id="t-plan">Los ' + CURSO.length + ' días</h1>' +
-    '<p class="muted">Puedes abrir cualquier día cuando quieras. Los días que terminaste quedan marcados.</p>' +
-    semanas().map(function(sem, iSem){
-      return (semanas().length > 1
-        ? '<h2 class="semana-h" style="margin:1.4rem 0 .7rem">Semana ' + (iSem+1) + ' <span class="small muted">· días ' +
-          sem[0].dia + " a " + sem[sem.length-1].dia + "</span></h2>" : "") +
-      sem.map(l => {
-      const hecho = diaHecho(l.dia);
-      const n = PASOS_DIA.filter(p => pasoHecho(l.dia, p.id)).length;
-      return '<button class="day-item ' + (hecho ? "done" : diaDominado(l.dia) ? "dominado" : "") +
-        '" type="button" data-dia="' + l.dia + '">' +
-        '<span class="num" aria-hidden="true">' + (hecho ? ico("check") : l.dia) + "</span>" +
-        '<span class="t"><b>Día ' + l.dia + ": " + esc(l.titulo) + "</b>" +
-        '<span>' + esc(l.foco) + " · " +
-        (hecho ? "Completado" : diaDominado(l.dia) ? "Ya lo dominas" : n + " de 4 pasos") +
-        (examenDe(l.dia)
-          ? " · " + (examenAprobado(l.dia) ? "examen aprobado " : "examen ") +
-            examenDe(l.dia).mejor + "/" + examenDe(l.dia).total
-          : "") + "</span></span>" +
-        '<span class="go">' + ico("flecha") + "</span>" +
-        '<span class="sr-only">Tema de escritura: ' + esc(l.escritura.tema) + "</span></button>";
+  let html = '<p class="eyebrow">Plan de estudio</p>' +
+    '<h1 id="t-plan">Tu plan completo</h1>' +
+    '<p class="muted">Puedes abrir cualquier día cuando quieras. Los que terminaste quedan marcados, ' +
+    "y los que ya dominas según tu prueba de nivel aparecen más claros.</p>";
+
+  Object.keys(RUTAS).forEach(function(r){
+    const dias = diasDeRuta(r);
+    if (!dias.length) return;
+    const mia = r === rutaActual();
+    html += '<div class="ruta-cab">' +
+      "<h2>" + esc(RUTAS[r].nombre) +
+      (mia ? ' <span class="chip chip-ok">tu ruta</span>' : "") + "</h2>" +
+      '<p class="small muted">' + esc(RUTAS[r].desc) + " · " + plural(dias.length, "día", "días") + "</p>" +
+      (mia ? "" :
+        '<button class="btn btn-ghost btn-sm" type="button" data-accion="cambiar-ruta" data-r="' + r + '">' +
+        (r === "avanzado" ? "Pasar a esta ruta (exige más)" : "Volver a esta ruta") + "</button>") +
+      "</div>";
+
+    const sems = semanasDe(dias);
+    html += sems.map(function(sem, iSem){
+      return (sems.length > 1
+        ? '<h3 class="semana-h">Semana ' + (iSem+1) + ' <span class="small muted">· días ' +
+          sem[0].dia + " a " + sem[sem.length-1].dia + "</span></h3>" : "") +
+      sem.map(function(l){
+        const hecho = diaHecho(l.dia);
+        const n = PASOS_DIA.filter(p => pasoHecho(l.dia, p.id)).length;
+        return '<button class="day-item ' + (hecho ? "done" : diaDominado(l.dia) ? "dominado" : "") +
+          '" type="button" data-dia="' + l.dia + '">' +
+          '<span class="num" aria-hidden="true">' + (hecho ? ico("check") : numeroEnRuta(l.dia)) + "</span>" +
+          '<span class="t"><b>' + esc(etiquetaDia(l.dia)) + ": " + esc(l.titulo) + "</b>" +
+          '<span>' + esc(l.foco) + " · " +
+          (hecho ? "Completado" : diaDominado(l.dia) ? "Ya lo dominas" : n + " de 4 pasos") +
+          (examenDe(l.dia)
+            ? " · " + (examenAprobado(l.dia) ? "examen aprobado " : "examen ") +
+              examenDe(l.dia).mejor + "/" + examenDe(l.dia).total
+            : "") + "</span></span>" +
+          '<span class="go">' + ico("flecha") + "</span>" +
+          '<span class="sr-only">Tema de escritura: ' + esc(l.escritura.tema) + "</span></button>";
       }).join("");
-    }).join("") +
-    tarjetaExamenFinal();
+    }).join("");
+  });
+
+  $("#screen-plan").innerHTML = html + tarjetaExamenFinal();
 }
 function tarjetaExamenFinal(){
   const f = S.examenFinal;
-  const listo = diasHechos() === CURSO.length;
+  const listo = diasHechos() === totalDias();
   return '<div class="card" style="margin-top:1.6rem;border-color:var(--primary)">' +
     '<p class="eyebrow">Al terminar el plan</p>' +
     "<h2>" + ico("examen") + " Examen final</h2>" +
-    "<p>" + EXAMEN_FINAL_PREGUNTAS + " preguntas de los " + CURSO.length +
+    "<p>" + EXAMEN_FINAL_PREGUNTAS + " preguntas de los " + totalDias() +
       " días, mezcladas: vocabulario, frases para completar y gramática.</p>" +
     (f
       ? '<p class="small"><span class="chip ' + (f.aprobado ? "chip-ok" : "") + '">' +
         (f.aprobado ? ico("check") + " Aprobado" : "Sin aprobar") + "</span> Mejor nota: <b>" +
         f.mejor + " de " + f.total + "</b> · " + plural(f.intentos, "intento", "intentos") + "</p>"
       : '<p class="small muted">' + (listo
-          ? "Ya terminaste los " + CURSO.length + " días: es tu momento."
+          ? "Ya terminaste los " + totalDias() + " días: es tu momento."
           : "Puedes presentarte cuando quieras, aunque te falten días.") + "</p>") +
     '<button class="btn ' + (listo || f ? "btn-primary" : "btn-ghost") +
       ' btn-block" type="button" data-accion="final-abrir">' +
@@ -2977,7 +3759,7 @@ function pintarLeccion(){
   const cuerpo = render(l);
 
   $("#screen-leccion").innerHTML =
-    '<p class="eyebrow">Día ' + d + " de " + CURSO.length + "</p>" +
+    '<p class="eyebrow">' + etiquetaDia(d) + " de " + totalDias() + " · " + esc(RUTAS[rutaDe(l)].nombre) + "</p>" +
     '<h1 id="t-leccion">' + esc(l.titulo) + "</h1>" +
     '<div class="steps" role="tablist" aria-label="Pasos de la lección">' +
       PASOS.map(p =>
@@ -3467,7 +4249,7 @@ function candidatasDia(d){
 }
 
 function generarExamenFinal(){
-  const porDia = CURSO.map(l => candidatasDia(l.dia));
+  const porDia = misDias().map(l => candidatasDia(l.dia));
   const elegidas = [];
   const sobran = [];
   porDia.forEach(lista => {
@@ -3487,14 +4269,14 @@ function pintarFinal(){
   if (!ex) {
     html += '<h1 id="t-final">Examen final del plan</h1>' +
       '<div class="card">' +
-        "<p><b>" + EXAMEN_FINAL_PREGUNTAS + " preguntas</b> de los " + CURSO.length +
+        "<p><b>" + EXAMEN_FINAL_PREGUNTAS + " preguntas</b> de los " + totalDias() +
         " días: vocabulario en los dos sentidos, frases para completar y gramática. " +
         "Al menos dos preguntas de cada día.</p>" +
         "<p>Se aprueba con <b>" + Math.ceil(EXAMEN_FINAL_PREGUNTAS * ajustes().aprobado) + " de " +
         EXAMEN_FINAL_PREGUNTAS + "</b>. No hay tiempo límite ni pistas hasta entregar. " +
         "Al terminar verás el desglose por día, para saber qué repasar.</p>" +
-        (hechos < CURSO.length
-          ? '<div class="feedback bad"><b>Llevas ' + hechos + " de " + CURSO.length + " días</b>" +
+        (hechos < totalDias()
+          ? '<div class="feedback bad"><b>Llevas ' + hechos + " de " + totalDias() + " días</b>" +
             "Puedes presentarte igual, pero saldrán preguntas de días que aún no has estudiado.</div>"
           : "") +
         (previo
@@ -3547,7 +4329,7 @@ function pintarFinal(){
         ? '<p class="muted small">Conviene repasar: ' +
           flojos.map(d => '<button class="btn btn-sm btn-ghost" type="button" data-dia="' + d + '">Día ' + d + "</button>").join(" ") + "</p>"
         : '<p class="muted small">No hay ningún día flojo. Buen trabajo.</p>') +
-      '<div class="desglose">' + CURSO.map(l => {
+      '<div class="desglose">' + misDias().map(l => {
         const r = porDia[l.dia];
         if (!r) return "";
         const p = Math.round(r.ok * 100 / r.n);
@@ -3959,11 +4741,11 @@ function pintarProgreso(){
     '<div class="card"><div class="stats">' +
       '<div class="stat"><span class="n">' + st.palabras + '</span><span class="l">Palabras que sé</span></div>' +
       '<div class="stat"><span class="n">' + st.precision + '%</span><span class="l">Aciertos (' + st.aciertos + "/" + st.respondidos + ")</span></div>" +
-      '<div class="stat"><span class="n">' + st.dias + "/" + CURSO.length + '</span><span class="l">Días completados</span></div>' +
+      '<div class="stat"><span class="n">' + st.dias + "/" + totalDias() + '</span><span class="l">Días completados</span></div>' +
       '<div class="stat"><span class="n">' + st.textos + '</span><span class="l">Textos guardados</span></div>' +
     "</div>" +
     '<div class="stats" style="margin-top:.7rem">' +
-      '<div class="stat"><span class="n">' + examenesAprobados() + "/" + CURSO.length +
+      '<div class="stat"><span class="n">' + examenesAprobados() + "/" + totalDias() +
         '</span><span class="l">' + ico("examen") + " Exámenes aprobados</span></div>" +
       '<div class="stat"><span class="n">' + (notaMedia() === null ? "—" : notaMedia() + "%") +
         '</span><span class="l">Nota media</span></div>' +
@@ -3978,7 +4760,7 @@ function pintarProgreso(){
           plural(S.examenFinal.intentos, "intento", "intentos") + "</span>" +
           '<button class="btn btn-sm btn-ghost" type="button" data-accion="final-abrir">Abrir</button></div>'
         : '<button class="btn btn-ghost btn-block btn-sm" type="button" data-accion="final-abrir">' + ico("examen") + " Hacer el examen final de los " +
-          CURSO.length + " días</button>") +
+          totalDias() + " días</button>") +
     "</div>" +
     '<p class="small muted" style="margin:.8rem 0 0">' + ico("racha") + " Racha actual: <b>" + plural(rachaViva(), "día", "días") +
       "</b> · " + ico("repaso") + " Por repasar: <b>" + plural(st.porRepasar, "palabra", "palabras") +
@@ -4077,6 +4859,16 @@ document.addEventListener("click", function(ev){
       pintarRepaso();
       break;
     case "cerrar-glosa": { const c = $("#glossbox"); if (c) c.hidden = true; break; }
+    case "cambiar-ruta": {
+      const r = t.dataset.r;
+      S.nivel = (r === "avanzado") ? "avanzado" : (S.nivel === "avanzado" ? "base" : S.nivel || "base");
+      guardar();
+      vista.dia = primerDiaPendiente();
+      pintarPlan();
+      toast(r === "avanzado" ? "Ruta avanzada activada: más palabras por sesión y examen más exigente."
+                             : "De vuelta a la ruta base.");
+      break;
+    }
     case "prueba-abrir":   empezarPrueba(); break;
     case "prueba-seguir":  siguienteBloque(); break;
     case "prueba-saltar":

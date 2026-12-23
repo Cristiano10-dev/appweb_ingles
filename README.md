@@ -46,6 +46,29 @@ Para publicar una versión nueva: haz push y vuelve a desplegar el Worker
 cambiando la constante `SHA` por el commit nuevo. `/estado` dice qué versión
 está publicada y si ya está guardada.
 
+## Prueba de nivel y rutas
+
+Al crear la cuenta se ofrece una prueba de 15 preguntas en tres bloques de cinco,
+que se corta en cuanto el nivel queda claro: quien falla el primer bloque no ve
+los otros diez. A quien ya está estudiando se le ofrece al terminar un paso,
+nunca a mitad de un ejercicio, y se puede repetir desde Progreso.
+
+Cada pregunta lleva su tema, así que el resultado dice qué domina y qué no,
+marca los días que ya controla y recomienda por dónde empezar. Según el nivel
+cambian las tarjetas por sesión (10, 20 o 25), el listón del examen (60, 70 u
+85 %) y el mínimo al escribir.
+
+Hay dos rutas, y el plan las muestra las dos:
+
+- **Ruta base**, 14 días, de cero a escribir solo.
+- **Ruta avanzada**, 7 días de nivel B1: present perfect frente a pasado simple,
+  futuros y primer condicional, condicionales 2 y 3, voz pasiva, estilo
+  indirecto, phrasal verbs y registro formal. 25 palabras por día, lecturas de
+  250 a 290 palabras y cinco preguntas de comprensión.
+
+Para añadir días a una ruta, pon `ruta: "avanzado"` en el objeto del día; sin
+ese campo el día pertenece a la base.
+
 ## Entrada con cuenta
 
 La app está detrás de una portada: sin iniciar sesión no se ve el contenido. Quien
