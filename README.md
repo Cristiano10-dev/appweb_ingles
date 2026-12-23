@@ -33,6 +33,26 @@ palabras, de cualquier día o solo las pendientes, en inglés → español, al r
 mezcladas), *Palabras* (las que marcaste «Repasar») y *Ejercicios* (los que fallaste,
 en la lección o en un examen).
 
+## Cuenta y copia en la nube (Supabase)
+
+En **Progreso** puedes crear una cuenta con correo y contraseña para que el
+progreso te siga de un dispositivo a otro. Está hecho con `fetch` contra la API
+REST de Supabase, así que la app sigue siendo un solo archivo sin librerías.
+
+- Proyecto: `ingles-paso-a-paso` (`qimvmyiwkanqwyckuhwf`), región us-east-1.
+- Tabla `public.progreso`: una fila por usuario (`user_id`, `datos` jsonb,
+  `actualizado`), con RLS que solo deja ver y escribir la fila propia. La fecha
+  la pone el servidor con un trigger.
+- La clave que va en el HTML es la publicable; es pública a propósito y lo que
+  protege los datos es el RLS.
+- Al entrar: si la nube está vacía sube lo local, si el navegador está limpio se
+  trae lo de la nube, y si ambos cambiaron pregunta cuál conservar. Después
+  guarda solo, unos segundos después de cada cambio.
+- Sin cuenta, sin conexión o sin `localStorage`, la app funciona igual.
+
+Para desactivarlo, deja `NUBE.url` y `NUBE.key` vacíos en el HTML: desaparece la
+cuenta y queda solo el guardado local.
+
 ## Cómo abrirla
 
 Abre `index.html` con doble clic en cualquier navegador moderno. No necesita

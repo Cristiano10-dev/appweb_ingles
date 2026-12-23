@@ -317,12 +317,12 @@ html[data-theme="dark"] .btn:hover{filter:brightness(1.12)}
 /* Campos de formulario */
 .campo{margin-bottom:.8rem}
 .campo label{display:block;font-weight:650;font-size:.9rem;margin-bottom:.3rem}
-select{
+select,input[type="email"],input[type="password"],input[type="text"]{
   width:100%;min-height:48px;padding:.6rem .7rem;font:inherit;font-size:1rem;
   color:var(--text);background:var(--bg-elev);
   border:1px solid var(--line-strong);border-radius:var(--r-m);
 }
-select:focus{border-color:var(--primary)}
+select:focus,input[type="email"]:focus,input[type="password"]:focus,input[type="text"]:focus{border-color:var(--primary)}
 
 .feedback{margin-top:.6rem;padding:.65rem .8rem;border-radius:var(--r-s);font-size:.93rem}
 .feedback.ok{background:var(--ok-soft);color:var(--ok)}
@@ -469,6 +469,7 @@ dialog::backdrop{background:rgba(5,10,18,.55)}
 <dialog id="confirmDlg" aria-labelledby="cd-title">
   <h2 id="cd-title" style="margin-top:0">¿Reiniciar todo el progreso?</h2>
   <p class="muted small">Se borrarán las palabras aprendidas, los ejercicios, los días completados y los textos que escribiste. Esta acción no se puede deshacer.</p>
+  <p class="muted small" id="cdNube" hidden>⚠️ También se borrará tu copia en la nube, así que desaparecerá de tus otros dispositivos.</p>
   <div class="btn-row">
     <button type="button" class="btn btn-ghost" id="cdCancel" autofocus>Cancelar</button>
     <button type="button" class="btn btn-danger" id="cdOk">Sí, borrar todo</button>
@@ -1895,6 +1896,7 @@ function estadoNuevo(){
     examenes: {},    // "3" -> {mejor, total, intentos, fecha, aprobado}
     fallosExamen: {},// "3:g:1" -> true (fallado en un examen, pendiente de repaso)
     examenFinal: null, // {mejor, total, intentos, fecha, aprobado, porDia}
+    actualizado: null, // ISO del último cambio, para comparar con la copia de la nube
     racha: { dias: 0, ultima: null }
   };
 }
@@ -1910,10 +1912,24 @@ let S = (function(){
 })();
 if (!Store.disponible) avisoAlmacenamiento(false);
 
+/* ---------- cuenta en la nube (Supabase) ----------
+   Deja url y key vacíos si quieres la app sin cuentas: todo lo demás funciona igual. */
+const NUBE = {
+  url: "https://qimvmyiwkanqwyckuhwf.supabase.co",
+  key: "sb_publishable_dX5t62uYkzZoxEQtX5dB5w_OhS5FVDj"
+};
+const CLAVE_SESION = "ingles7dias.sesion";
+const nubeActiva = () => !!(NUBE.url && NUBE.key);
+let sesion = null;            // {access_token, refresh_token, expira, email, user_id, listo}
+let nube = { ocupado:false, mensaje:"", error:false, conflicto:null };
+let subidaPendiente = null;
+
 let guardadoPendiente = null;
 function guardar(){
+  S.actualizado = new Date().toISOString();
   clearTimeout(guardadoPendiente);
   guardadoPendiente = setTimeout(() => Store.escribir(S), 120);
+  programarSubida();
 }
 
 /* ---------- consultas sobre el estado ---------- */
@@ -2038,6 +2054,310 @@ function toast(msg){
   t.hidden = false;
   clearTimeout(toastT);
   toastT = setTimeout(() => { t.hidden = true; }, 2600);
+}
+
+/* ============================================================
+   CUENTA Y COPIA EN LA NUBE
+   Hecho con fetch contra la API REST de Supabase: sin librerías.
+   La clave publicable es pública a propósito; lo que protege los
+   datos es el RLS de la tabla, que solo deja ver la fila propia.
+   ============================================================ */
+function leerSesion(){
+  if (!Store.disponible) return null;
+  try { return JSON.parse(window.localStorage.getItem(CLAVE_SESION)); } catch(e){ return null; }
+}
+function escribirSesion(s){
+  sesion = s;
+  if (!Store.disponible) return;
+  try {
+    if (s) window.localStorage.setItem(CLAVE_SESION, JSON.stringify(s));
+    else window.localStorage.removeItem(CLAVE_SESION);
+  } catch(e){}
+}
+function guardarSesionDe(d, listo){
+  escribirSesion({
+    access_token: d.access_token,
+    refresh_token: d.refresh_token,
+    expira: Date.now() + ((d.expires_in || 3600) * 1000),
+    email: (d.user && d.user.email) || (sesion && sesion.email) || "",
+    user_id: (d.user && d.user.id) || (sesion && sesion.user_id) || "",
+    listo: listo !== undefined ? listo : (sesion ? sesion.listo : false)
+  });
+}
+function mensajeError(d, status){
+  const bruto = (d && (d.msg || d.message || d.error_description || d.error)) || "";
+  const codigo = (d && (d.error_code || (typeof d.code === "string" ? d.code : ""))) || "";
+  const t = String(bruto).toLowerCase();
+  const porCodigo = {
+    invalid_credentials: "Correo o contraseña incorrectos.",
+    email_not_confirmed: "Falta confirmar tu correo. Abre el mensaje que te envió Supabase (mira también el correo no deseado).",
+    user_already_exists: "Ese correo ya tiene cuenta. Entra con tu contraseña.",
+    email_exists: "Ese correo ya tiene cuenta. Entra con tu contraseña.",
+    weak_password: "La contraseña es demasiado débil. Usa al menos 6 caracteres.",
+    email_address_invalid: "Ese correo no lo acepta el servidor. Tiene que ser una dirección real que reciba mensajes.",
+    over_email_send_rate_limit: "Supabase solo permite unos pocos correos por hora en el plan gratis. Espera un rato y vuelve a intentarlo.",
+    over_request_rate_limit: "Demasiados intentos seguidos. Espera un minuto.",
+    signup_disabled: "El registro está desactivado en el servidor.",
+    email_provider_disabled: "El registro por correo está desactivado en el servidor.",
+    validation_failed: "Faltan datos o están mal escritos."
+  };
+  if (porCodigo[codigo]) return porCodigo[codigo];
+  if (t.indexOf("invalid login credentials") >= 0) return porCodigo.invalid_credentials;
+  if (t.indexOf("email not confirmed") >= 0) return porCodigo.email_not_confirmed;
+  if (t.indexOf("already registered") >= 0 || t.indexOf("already exists") >= 0) return porCodigo.user_already_exists;
+  if (t.indexOf("password should be at least") >= 0) return "La contraseña debe tener al menos 6 caracteres.";
+  if (t.indexOf("is invalid") >= 0 || t.indexOf("invalid email") >= 0 ||
+      t.indexOf("unable to validate email") >= 0) return porCodigo.email_address_invalid;
+  if (t.indexOf("rate limit") >= 0 || status === 429) return porCodigo.over_request_rate_limit;
+  if (t.indexOf("error sending") >= 0) return "El servidor no pudo enviar el correo de confirmación. Avísale a quien administra la app.";
+  if (status === 401 || status === 403) return "Tu sesión caducó. Vuelve a entrar.";
+  return bruto || ("No se pudo completar la operación (error " + status + ").");
+}
+async function tokenValido(){
+  if (!sesion) return null;
+  if (sesion.expira && Date.now() < sesion.expira - 60000) return sesion.access_token;
+  try {
+    const r = await fetch(NUBE.url + "/auth/v1/token?grant_type=refresh_token", {
+      method: "POST",
+      headers: { apikey: NUBE.key, "Content-Type": "application/json" },
+      body: JSON.stringify({ refresh_token: sesion.refresh_token })
+    });
+    if (!r.ok) throw new Error("refresh");
+    guardarSesionDe(await r.json());
+    return sesion.access_token;
+  } catch(e){ escribirSesion(null); return null; }
+}
+async function apiNube(ruta, op){
+  op = op || {};
+  const cab = Object.assign({ apikey: NUBE.key, "Content-Type": "application/json" }, op.headers || {});
+  if (op.conSesion) {
+    const t = await tokenValido();
+    if (!t) { const e = new Error("Tu sesión caducó. Vuelve a entrar."); e.status = 401; throw e; }
+    cab.Authorization = "Bearer " + t;
+  }
+  let r;
+  try {
+    r = await fetch(NUBE.url + ruta, {
+      method: op.method || "GET", headers: cab,
+      body: op.body !== undefined ? JSON.stringify(op.body) : undefined
+    });
+  } catch(err){
+    const e = new Error("No se pudo conectar con el servidor. Revisa tu conexión a internet.");
+    e.status = 0; throw e;
+  }
+  const texto = await r.text();
+  let datos = null;
+  if (texto) { try { datos = JSON.parse(texto); } catch(e){ datos = texto; } }
+  if (!r.ok) { const e = new Error(mensajeError(datos, r.status)); e.status = r.status; throw e; }
+  return datos;
+}
+
+/* ---------- entrar, registrarse, salir ---------- */
+function validaCorreo(c){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c); }
+async function conNube(fn, exito){
+  nube.ocupado = true; nube.mensaje = ""; nube.error = false;
+  refrescarCuenta();
+  try {
+    await fn();
+    nube.error = false;
+    if (exito && !nube.mensaje) nube.mensaje = exito;
+  } catch(e){
+    nube.error = true;
+    nube.mensaje = e.message || "Algo salió mal.";
+    if (e.status === 401) escribirSesion(null);
+  }
+  nube.ocupado = false;
+  refrescarCuenta();
+}
+async function entrar(email, pass){
+  const d = await apiNube("/auth/v1/token?grant_type=password", {
+    method: "POST", body: { email: email, password: pass }
+  });
+  guardarSesionDe(d, false);
+  await sincronizarAlEntrar();
+}
+async function registrar(email, pass){
+  const d = await apiNube("/auth/v1/signup", { method: "POST", body: { email: email, password: pass } });
+  if (d && d.access_token) {           /* el proyecto no pide confirmación: dentro */
+    guardarSesionDe(d, false);
+    await sincronizarAlEntrar();
+    nube.mensaje = "Cuenta creada. Tu progreso ya se guarda en la nube.";
+  } else {
+    nube.mensaje = "Cuenta creada. Te enviamos un correo de confirmación: ábrelo y luego entra aquí.";
+  }
+}
+async function salir(){
+  try { await apiNube("/auth/v1/logout", { method: "POST", conSesion: true, body: {} }); } catch(e){}
+  escribirSesion(null);
+  nube.conflicto = null;
+}
+async function recuperar(email){
+  await apiNube("/auth/v1/recover", { method: "POST", body: { email: email } });
+}
+
+/* ---------- subir y bajar el progreso ---------- */
+function hayProgresoLocal(){
+  return Object.keys(S.pasos).length > 0 || Object.keys(S.vocab).length > 0 ||
+         Object.keys(S.textos).length > 0 || Object.keys(S.ejercicios).length > 0;
+}
+async function bajarNube(){
+  const d = await apiNube("/rest/v1/progreso?select=datos,actualizado", { conSesion: true });
+  return (d && d.length) ? d[0] : null;
+}
+async function subirNube(){
+  const copia = Object.assign({}, S);
+  delete copia.repasoTmp;
+  const d = await apiNube("/rest/v1/progreso", {
+    method: "POST", conSesion: true,
+    headers: { Prefer: "resolution=merge-duplicates,return=representation" },
+    body: { user_id: sesion.user_id, datos: copia }
+  });
+  if (d && d.length) sesion.guardadoEn = d[0].actualizado;
+  sesion.localEn = S.actualizado || null;
+  escribirSesion(sesion);
+}
+function aplicarRemoto(fila){
+  const tema = S.tema;
+  const base = estadoNuevo();
+  const d = fila.datos || {};
+  Object.keys(base).forEach(k => { if (d[k] !== undefined && d[k] !== null) base[k] = d[k]; });
+  base.tema = tema;
+  S = base;
+  Store.escribir(S);
+  sesion.guardadoEn = fila.actualizado;
+  sesion.localEn = S.actualizado || null;
+  escribirSesion(sesion);
+  examenActual = null; examenFinalActual = null; mazo = null;
+  vista.dia = primerDiaPendiente();
+  vista.paso = primerPasoPendiente(vista.dia);
+  vista.tarjeta = 0; vista.revelada = false;
+  pintar();   /* el progreso cambió entero: no basta con refrescar la tarjeta de cuenta */
+}
+async function sincronizarAlEntrar(){
+  const remoto = await bajarNube();
+  const local = hayProgresoLocal();
+  if (!remoto) {
+    if (local) await subirNube();
+    else { sesion.localEn = S.actualizado || null; }
+    sesion.listo = true; escribirSesion(sesion);
+    nube.mensaje = local ? "Tu progreso de este navegador quedó guardado en la nube."
+                         : "Sesión iniciada. Tu progreso se guardará solo.";
+    return;
+  }
+  if (!local) {
+    aplicarRemoto(remoto);
+    sesion.listo = true; escribirSesion(sesion);
+    nube.mensaje = "Recuperamos tu progreso de la nube.";
+    return;
+  }
+  const fr = new Date(remoto.actualizado).getTime();
+  const fl = S.actualizado ? new Date(S.actualizado).getTime() : 0;
+  if (fl > fr) {
+    await subirNube();
+    sesion.listo = true; escribirSesion(sesion);
+    nube.mensaje = "Lo de este navegador era más reciente: se subió a la nube.";
+    return;
+  }
+  nube.conflicto = remoto;   /* que elija la persona */
+}
+/* ¿hay cambios locales que todavía no están en la nube? */
+function cambiosSinSubir(){
+  return (S.actualizado || null) !== ((sesion && sesion.localEn) || null);
+}
+/* Al volver a abrir la app con sesión: decide sin inventarse conflictos.
+   La fecha de la nube la pone el servidor y siempre va por delante de la
+   local, así que lo que se compara es la versión, no los relojes. */
+async function revisarAlVolver(){
+  const r = await bajarNube();
+  if (!r) {
+    if (hayProgresoLocal()) await subirNube();
+    return;
+  }
+  const nubeCambio = r.actualizado !== sesion.guardadoEn;
+  const localCambio = cambiosSinSubir();
+  if (nubeCambio && localCambio) { nube.conflicto = r; return; }
+  if (nubeCambio) { aplicarRemoto(r); nube.mensaje = "Trajimos tu progreso más reciente de la nube."; return; }
+  if (localCambio) { await subirNube(); return; }
+  sesion.guardadoEn = r.actualizado;
+  escribirSesion(sesion);
+}
+function programarSubida(){
+  if (!nubeActiva() || !sesion || !sesion.listo || nube.conflicto) return;
+  clearTimeout(subidaPendiente);
+  subidaPendiente = setTimeout(() => {
+    subirNube().then(() => { if (vista.seccion === "progreso") refrescarCuenta(); })
+               .catch(() => {});
+  }, 2500);
+}
+async function borrarEnNube(){
+  if (!nubeActiva() || !sesion) return;
+  try { await apiNube("/rest/v1/progreso?user_id=eq." + sesion.user_id, { method: "DELETE", conSesion: true }); }
+  catch(e){}
+}
+
+/* ---------- tarjeta de la cuenta, dentro de Progreso ---------- */
+function fechaCorta(iso){
+  if (!iso) return "—";
+  const d = new Date(iso);
+  return isNaN(d) ? "—" : d.toLocaleDateString("es") + " " +
+    d.toLocaleTimeString("es", {hour:"2-digit", minute:"2-digit"});
+}
+function tarjetaCuenta(){
+  if (!nubeActiva()) {
+    return '<div class="card"><p class="eyebrow">Copia en la nube</p>' +
+      '<p class="small muted">No configurada en esta copia de la app. El progreso se guarda solo en este navegador.</p></div>';
+  }
+  const aviso = nube.mensaje
+    ? '<div class="feedback ' + (nube.error ? "bad" : "ok") + '" role="status" aria-live="polite"><b>' +
+      (nube.error ? "No se pudo" : "Listo") + "</b>" + esc(nube.mensaje) + "</div>"
+    : '<div role="status" aria-live="polite" class="sr-only"></div>';
+
+  if (!sesion) {
+    return '<div class="card"><p class="eyebrow">Tu cuenta</p>' +
+      "<h2>Guarda tu progreso en la nube</h2>" +
+      '<p class="small muted">Con una cuenta puedes seguir en otro teléfono o computador, y no pierdes nada si borras el navegador. ' +
+      "Usa un correo real: el servidor te pedirá confirmarlo.</p>" +
+      aviso +
+      '<div class="campo"><label for="nbEmail">Correo</label>' +
+        '<input id="nbEmail" type="email" inputmode="email" autocomplete="email" placeholder="tucorreo@ejemplo.com"></div>' +
+      '<div class="campo"><label for="nbPass">Contraseña</label>' +
+        '<input id="nbPass" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres"></div>' +
+      '<div class="btn-row">' +
+        '<button class="btn btn-primary" type="button" data-accion="nube-entrar"' + (nube.ocupado ? " disabled" : "") + ">Entrar</button>" +
+        '<button class="btn btn-ghost" type="button" data-accion="nube-registrar"' + (nube.ocupado ? " disabled" : "") + ">Crear cuenta</button>" +
+      "</div>" +
+      '<button class="btn btn-ghost btn-sm btn-block" style="margin-top:.6rem" type="button" data-accion="nube-recuperar">He olvidado mi contraseña</button>' +
+      "</div>";
+  }
+
+  if (nube.conflicto) {
+    const r = nube.conflicto;
+    return '<div class="card" style="border-color:var(--warn)"><p class="eyebrow">Hay dos versiones</p>' +
+      "<h2>¿Cuál conservamos?</h2>" +
+      "<p>En la nube hay un progreso guardado el <b>" + esc(fechaCorta(r.actualizado)) +
+      "</b> y en este navegador hay otro del <b>" + esc(fechaCorta(S.actualizado)) + "</b>. " +
+      "Elige uno: el otro se pierde.</p>" +
+      '<div class="btn-row">' +
+        '<button class="btn btn-primary" type="button" data-accion="nube-usar-nube"' + (nube.ocupado ? " disabled" : "") + ">Traer el de la nube</button>" +
+        '<button class="btn btn-ghost" type="button" data-accion="nube-usar-local"' + (nube.ocupado ? " disabled" : "") + ">Conservar el de aquí</button>" +
+      "</div>" + aviso + "</div>";
+  }
+
+  return '<div class="card"><p class="eyebrow">Tu cuenta</p>' +
+    '<p style="margin-bottom:.3rem"><b>' + esc(sesion.email) + '</b> <span class="chip chip-ok">conectado</span></p>' +
+    '<p class="small muted">Última copia en la nube: ' + esc(fechaCorta(sesion.guardadoEn)) +
+    ". Se guarda sola cada vez que estudias.</p>" + aviso +
+    '<div class="btn-row">' +
+      '<button class="btn btn-ok" type="button" data-accion="nube-subir"' + (nube.ocupado ? " disabled" : "") + ">⬆️ Guardar ahora</button>" +
+      '<button class="btn btn-ghost" type="button" data-accion="nube-bajar"' + (nube.ocupado ? " disabled" : "") + ">⬇️ Traer de la nube</button>" +
+    "</div>" +
+    '<button class="btn btn-ghost btn-sm btn-block" style="margin-top:.6rem" type="button" data-accion="nube-salir">Cerrar sesión</button>' +
+    "</div>";
+}
+function refrescarCuenta(){
+  const z = $("#zonaCuenta");
+  if (z) z.innerHTML = tarjetaCuenta();
+  else if (vista.seccion === "progreso") pintarProgreso();
 }
 
 /* ---------- navegación ---------- */
@@ -3177,6 +3497,7 @@ function pintarProgreso(){
   const hayPar = guardados.length >= 2;
   const t1 = hayPar ? S.textos[dIni] : null, t7 = hayPar ? S.textos[dFin] : null;
   let html = '<p class="eyebrow">Progreso</p><h1 id="t-progreso">Tus resultados</h1>' +
+    '<div id="zonaCuenta">' + tarjetaCuenta() + "</div>" +
     '<div class="card"><div class="stats">' +
       '<div class="stat"><span class="n">' + st.palabras + '</span><span class="l">Palabras que sé</span></div>' +
       '<div class="stat"><span class="n">' + st.precision + '%</span><span class="l">Aciertos (' + st.aciertos + "/" + st.respondidos + ")</span></div>" +
@@ -3308,7 +3629,55 @@ document.addEventListener("click", function(ev){
     case "mazo-repasar": marcarMazo("repasar"); break;
     case "mazo-otra":    mazo = null; refrescarRepasoBody(); break;
     case "mazo-salir":   mazo = null; pintarRepaso(); break;
-    case "reiniciar": $("#confirmDlg").showModal(); break;
+    case "nube-entrar":
+    case "nube-registrar": {
+      const email = ($("#nbEmail").value || "").trim();
+      const pass = $("#nbPass").value || "";
+      if (!validaCorreo(email)) { nube.error = true; nube.mensaje = "Escribe un correo válido."; refrescarCuenta(); break; }
+      if (pass.length < 6) { nube.error = true; nube.mensaje = "La contraseña debe tener al menos 6 caracteres."; refrescarCuenta(); break; }
+      const crear = t.dataset.accion === "nube-registrar";
+      conNube(() => crear ? registrar(email, pass) : entrar(email, pass),
+              crear ? null : "Sesión iniciada.");
+      break;
+    }
+    case "nube-recuperar": {
+      const email = ($("#nbEmail").value || "").trim();
+      if (!validaCorreo(email)) { nube.error = true; nube.mensaje = "Escribe primero tu correo arriba."; refrescarCuenta(); break; }
+      conNube(() => recuperar(email), "Si ese correo tiene cuenta, te llegará un enlace para cambiar la contraseña.");
+      break;
+    }
+    case "nube-salir":
+      conNube(() => salir(), "Sesión cerrada. Tu progreso sigue en este navegador.");
+      break;
+    case "nube-subir":
+      conNube(() => subirNube(), "Progreso guardado en la nube.");
+      break;
+    case "nube-bajar":
+      conNube(async () => {
+        const r = await bajarNube();
+        if (!r) throw new Error("Todavía no hay ninguna copia en la nube.");
+        aplicarRemoto(r);
+        sesion.listo = true; escribirSesion(sesion);
+      }, "Progreso traído de la nube.");
+      break;
+    case "nube-usar-nube":
+      conNube(async () => {
+        aplicarRemoto(nube.conflicto);
+        nube.conflicto = null;
+        sesion.listo = true; escribirSesion(sesion);
+      }, "Te quedaste con el progreso de la nube.");
+      break;
+    case "nube-usar-local":
+      conNube(async () => {
+        nube.conflicto = null;
+        sesion.listo = true; escribirSesion(sesion);
+        await subirNube();
+      }, "Te quedaste con el progreso de este navegador.");
+      break;
+    case "reiniciar":
+      $("#cdNube").hidden = !(nubeActiva() && sesion);
+      $("#confirmDlg").showModal();
+      break;
   }
 });
 
@@ -3336,6 +3705,8 @@ document.addEventListener("keydown", function(ev){
 $("#cdCancel").addEventListener("click", () => $("#confirmDlg").close());
 $("#cdOk").addEventListener("click", function(){
   const tema = S.tema;
+  borrarEnNube();
+  clearTimeout(subidaPendiente);
   Store.borrar();
   S = estadoNuevo();
   S.tema = tema;
@@ -3355,6 +3726,23 @@ window.addEventListener("beforeunload", () => { clearTimeout(guardadoPendiente);
 vista.dia = primerDiaPendiente();
 pintarNav();
 ir("inicio", {});
+
+/* si había sesión guardada, se comprueba contra la nube sin molestar */
+if (nubeActiva()) {
+  sesion = leerSesion();
+  if (sesion) {
+    (async () => {
+      try {
+        const t = await tokenValido();
+        if (!t) { refrescarCuenta(); return; }
+        if (!sesion.listo) await sincronizarAlEntrar();
+        else await revisarAlVolver();
+      } catch(e){ /* sin conexión: la app sigue funcionando con lo local */ }
+      if (vista.seccion === "progreso") refrescarCuenta();
+      if (nube.conflicto) toast("Hay una copia más reciente en la nube. Míralo en Progreso.");
+    })();
+  }
+}
 })();
 </script>
 </body>
