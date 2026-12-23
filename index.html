@@ -361,6 +361,17 @@ details[open].mas summary::before{content:"−"}
 details.mas summary:hover{color:var(--text)}
 details.mas p:first-of-type{margin-top:.2rem}
 
+.interruptor{
+  display:flex;gap:.7rem;align-items:flex-start;cursor:pointer;
+  padding:.7rem 0 .2rem;margin-top:.5rem;border-top:1px solid var(--line);
+}
+.interruptor input{
+  flex:none;width:22px;height:22px;margin-top:.1rem;accent-color:var(--ok);cursor:pointer;
+}
+.interruptor b{display:block;font-size:.93rem;font-weight:600}
+.interruptor i{display:block;font-style:normal;font-size:.82rem;color:var(--text-soft);line-height:1.45;margin-top:.1rem}
+.interruptor input:disabled{opacity:.5;cursor:default}
+
 /* Ejercicios */
 .q{border:1px solid var(--line);border-radius:var(--r-m);padding:.9rem;margin-bottom:.8rem;background:var(--bg-elev)}
 .q .qt{font-weight:650;margin-bottom:.6rem}
@@ -3837,6 +3848,13 @@ function tarjetaCuenta(){
       '<button class="btn btn-ghost" type="button" data-accion="nube-bajar"' + (nube.ocupado ? " disabled" : "") + ">" +
         ico("bajar") + " Traer de la nube</button>" +
     "</div>" +
+    (nube.avisos === undefined ? "" :
+      '<label class="interruptor">' +
+        '<input type="checkbox" data-accion="avisos-cambiar"' + (nube.avisos ? " checked" : "") +
+          (nube.guardandoAvisos ? " disabled" : "") + ">" +
+        "<span><b>Recordarme si dejo de entrar</b>" +
+        '<i>Como mucho un correo por semana, y solo si llevas días sin aparecer.</i></span>' +
+      "</label>") +
     '<button class="btn btn-ghost btn-sm btn-block" style="margin-top:.6rem" type="button" data-accion="nube-salir">Cerrar sesión</button>' +
     "</div>";
 }
@@ -4047,6 +4065,33 @@ function pintarCorto(){
    PANEL (solo para quien administra)
    ============================================================ */
 let datosPanel = null;
+
+/* Preferencia de recordatorios: vive en la tabla perfil, no en el progreso,
+   porque tiene que poder consultarse desde el servidor para enviar el correo. */
+async function leerAvisos(){
+  if (!nubeActiva() || !sesion) return;
+  try {
+    const f = await apiNube("/rest/v1/perfil?select=avisos&user_id=eq." + sesion.user_id,
+      { conSesion:true });
+    nube.avisos = f && f[0] ? f[0].avisos !== false : true;
+  } catch (e) { /* si no se puede leer, no mostramos el interruptor */ }
+  if (vista.seccion === "progreso") refrescarCuenta();
+}
+async function cambiarAvisos(quiere){
+  if (!sesion) return;
+  nube.avisos = quiere; nube.guardandoAvisos = true; refrescarCuenta();
+  try {
+    await apiNube("/rest/v1/perfil?user_id=eq." + sesion.user_id, {
+      method:"PATCH", conSesion:true, headers:{ Prefer:"return=minimal" },
+      body:{ avisos: quiere }
+    });
+    toast(quiere ? "Te avisaremos si dejas de entrar." : "No te escribiremos más.");
+  } catch (e) {
+    nube.avisos = !quiere;
+    toast("No se pudo guardar. Inténtalo luego.");
+  }
+  nube.guardandoAvisos = false; refrescarCuenta();
+}
 
 async function comprobarAdmin(){
   if (!nubeActiva() || !sesion || nube.admin !== undefined) return;
@@ -5660,6 +5705,7 @@ function pintarProgreso(){
   $("#screen-progreso").innerHTML = html;
   pedirAjustesNube();
   comprobarAdmin();
+  leerAvisos();
 }
 
 /* ============================================================
@@ -5711,6 +5757,7 @@ document.addEventListener("click", function(ev){
       toast("Ahora sigues la " + RUTAS[r].nombre.toLowerCase() + ".");
       break;
     }
+    case "avisos-cambiar": cambiarAvisos(!!t.checked); break;
     case "corto-abrir":    empezarCorto(); break;
     case "corto-revelar":  corto.revelada = true; pintarCorto(); break;
     case "corto-sabe":

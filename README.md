@@ -106,6 +106,36 @@ párrafos y el resto queda plegado en "Más detalle". Los diagramas son HTML con
 clases reutilizables (`.cinta`, `.tramos`, `.frasediag`, `.vs`, `.tabla2`,
 `.escalera`, `.giro`), así que añadir uno nuevo no necesita imágenes.
 
+## Recordatorio semanal
+
+Quien deja de entrar recibe un correo. Las reglas están puestas para que no
+moleste: **solo a quien lo acepta**, solo si lleva **tres días o más** sin
+aparecer, **como mucho uno por semana**, y siempre con enlace de baja de un
+clic. A quien está estudiando no se le escribe nunca.
+
+El correo es concreto, no un "te echamos de menos": dice por qué día va,
+cuántas palabras lleva y cuántas tiene marcadas para repasar, y ofrece la
+sesión de cinco minutos como salida fácil.
+
+Las piezas:
+
+- `public.perfil` guarda si acepta avisos, cuándo se le escribió por última vez
+  y un token para darse de baja sin iniciar sesión. Cada cuenta nueva estrena
+  perfil por medio de un disparador.
+- `public.destinatarios_aviso(dias)` decide a quién escribir y saca sus datos
+  del progreso. Solo responde al servicio.
+- La función `recordatorio` compone y envía. Admite **Resend** o **Brevo**; si
+  no hay ninguno configurado funciona **en seco**: devuelve los correos que
+  enviaría sin enviarlos, que sirve para revisarlos antes.
+- `pg_cron` la llama los martes a las 15:12 UTC (10:12 en Colombia) con una
+  clave guardada en `public.config`, así que nadie puede disparar envíos desde
+  fuera.
+- En Progreso hay un interruptor para apagarlo desde dentro de la app.
+
+Para que empiece a enviar de verdad hace falta una clave de Resend o Brevo en
+los secretos de la función (`RESEND_API_KEY` o `BREVO_API_KEY`) y el remitente
+en `REMITENTE`. Sin eso no envía nada y no falla.
+
 ## Medición
 
 La app anota en la tabla `public.eventos` qué se usa: cuándo se abre, qué día y
