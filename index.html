@@ -2409,7 +2409,9 @@ function tarjetaCuenta(){
       '<p class="small muted">Con una cuenta puedes seguir en otro teléfono o computador, y no pierdes nada si borras el navegador. ' +
       (nube.autoconfirm === true
         ? "Entras al momento, sin correo de confirmación.</p>"
-        : "Usa un correo real: el servidor te pedirá confirmarlo.</p>") +
+        : nube.autoconfirm === false
+        ? "Usa un correo real: el servidor te pedirá confirmarlo.</p>"
+        : "</p>") +
       aviso +
       '<div class="campo"><label for="nbEmail">Correo</label>' +
         '<input id="nbEmail" type="email" inputmode="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" value="' +
@@ -2541,10 +2543,10 @@ function pintarAcceso(){
         "<li>" + ico(x[0]) + "<span>" + esc(x[1]) + "</span></li>").join("") + "</ul>" +
 
       '<p class="small muted center" style="margin-top:1.2rem">' +
-        (n.autoconfirm === true
-          ? "Al crear la cuenta entras al momento."
-          : "Usa un correo real: el servidor te pedirá confirmarlo.") +
-        " Tu progreso queda guardado en tu cuenta y te sigue en cualquier dispositivo.</p>" +
+        (n.autoconfirm === true ? "Al crear la cuenta entras al momento. "
+          : n.autoconfirm === false ? "Usa un correo real: el servidor te pedirá confirmarlo. "
+          : "") +
+        "Tu progreso queda guardado en tu cuenta y te sigue en cualquier dispositivo.</p>" +
     "</div>";
   pedirAjustesNube();
 }
