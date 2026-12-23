@@ -2295,6 +2295,20 @@ async function borrarEnNube(){
   catch(e){}
 }
 
+/* Ajustes públicos del servidor: dicen si hace falta confirmar el correo
+   y si el registro está abierto. Se piden una vez y el texto se adapta. */
+let ajustesPedidos = false;
+async function pedirAjustesNube(){
+  if (ajustesPedidos || !nubeActiva() || sesion) return;
+  ajustesPedidos = true;
+  try {
+    const d = await apiNube("/auth/v1/settings");
+    nube.autoconfirm = !!d.mailer_autoconfirm;
+    nube.registroAbierto = !d.disable_signup;
+    refrescarCuenta();
+  } catch(e){ /* si no se puede, el texto por defecto sigue valiendo */ }
+}
+
 /* ---------- tarjeta de la cuenta, dentro de Progreso ---------- */
 function fechaCorta(iso){
   if (!iso) return "—";
@@ -2316,7 +2330,9 @@ function tarjetaCuenta(){
     return '<div class="card"><p class="eyebrow">Tu cuenta</p>' +
       "<h2>Guarda tu progreso en la nube</h2>" +
       '<p class="small muted">Con una cuenta puedes seguir en otro teléfono o computador, y no pierdes nada si borras el navegador. ' +
-      "Usa un correo real: el servidor te pedirá confirmarlo.</p>" +
+      (nube.autoconfirm === true
+        ? "Entras al momento, sin correo de confirmación.</p>"
+        : "Usa un correo real: el servidor te pedirá confirmarlo.</p>") +
       aviso +
       '<div class="campo"><label for="nbEmail">Correo</label>' +
         '<input id="nbEmail" type="email" inputmode="email" autocomplete="email" placeholder="tucorreo@ejemplo.com"></div>' +
@@ -2324,7 +2340,9 @@ function tarjetaCuenta(){
         '<input id="nbPass" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres"></div>' +
       '<div class="btn-row">' +
         '<button class="btn btn-primary" type="button" data-accion="nube-entrar"' + (nube.ocupado ? " disabled" : "") + ">Entrar</button>" +
-        '<button class="btn btn-ghost" type="button" data-accion="nube-registrar"' + (nube.ocupado ? " disabled" : "") + ">Crear cuenta</button>" +
+        (nube.registroAbierto === false ? "" :
+          '<button class="btn btn-ghost" type="button" data-accion="nube-registrar"' +
+          (nube.ocupado ? " disabled" : "") + ">Crear cuenta</button>") +
       "</div>" +
       '<button class="btn btn-ghost btn-sm btn-block" style="margin-top:.6rem" type="button" data-accion="nube-recuperar">He olvidado mi contraseña</button>' +
       "</div>";
@@ -3569,6 +3587,7 @@ function pintarProgreso(){
       (Store.disponible ? "Tu progreso se guarda solo en este navegador." : "Sin almacenamiento: el progreso no se conservará al recargar.") + "</p>";
 
   $("#screen-progreso").innerHTML = html;
+  pedirAjustesNube();
 }
 
 /* ============================================================
