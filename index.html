@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Aprende a leer y escribir en inglés en 7 días. Curso básico para hispanohablantes.">
+<meta name="description" content="Aprende a leer y escribir en inglés con un plan diario. Curso básico para hispanohablantes.">
 <meta name="color-scheme" content="light dark">
-<title>Inglés en 7 días — Leer y escribir</title>
+<title>Inglés paso a paso — Leer y escribir</title>
 <style>
 /* ============================================================
    1. TOKENS DE DISEÑO
@@ -191,6 +191,9 @@ html[data-theme="dark"] .btn:hover{filter:brightness(1.12)}
 .bar>i{display:block;height:100%;background:var(--primary);border-radius:var(--r-pill);transition:width .35s ease}
 
 /* Puntos de la semana */
+.week-label{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--text-soft);margin:.9rem 0 -.2rem}
+.week-label:first-of-type{margin-top:.8rem}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;margin-top:.8rem}
 .week-day{
   border:1px solid var(--line);background:var(--bg-soft);
@@ -384,7 +387,7 @@ dialog::backdrop{background:rgba(5,10,18,.55)}
 
 <header class="topbar">
   <div class="topbar-in">
-    <div class="brand"><span class="brand-mark" aria-hidden="true">EN</span><span>Inglés <span class="full">en 7 días</span></span></div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true">EN</span><span>Inglés <span class="full">paso a paso</span></span></div>
     <nav class="nav" aria-label="Secciones principales" id="nav"></nav>
     <button type="button" class="icon-btn" id="themeBtn" aria-label="Cambiar a modo oscuro"><span aria-hidden="true">🌙</span></button>
   </div>
@@ -1081,6 +1084,660 @@ const CURSO = [
     ],
     modelo: "This was my first week with English, and I am proud of it.\n\nOn Monday I learned the verb \"to be\". It was easy, but I made many mistakes with \"there is\" and \"there are\".\n\nOn Tuesday and Wednesday I studied the present simple and the past simple. The letter \"s\" in \"he works\" is small, but I forgot it three times. Yesterday I remembered it.\n\nOn Thursday I wrote about my plans. I am going to visit my cousin in April, and I must save money for the ticket.\n\nOn Friday I sent a short email to a school. I asked about the prices and the hours. It was difficult, but I did it alone.\n\nToday I can read a text of one hundred and fifty words and I can write ten sentences. Next week I will continue, because this is only the beginning."
   }
+},
+/* ===================== DÍA 8 ===================== */
+{
+  dia: 8,
+  titulo: "El presente continuo",
+  foco: "Decir qué está pasando ahora mismo",
+  vocab: [
+    {w:"now", t:"ahora", e:"I am writing in English now.", et:"Ahora estoy escribiendo en inglés."},
+    {w:"at the moment", t:"en este momento", e:"She is working at the moment.", et:"Ella está trabajando en este momento."},
+    {w:"to wear", t:"llevar puesto", e:"He is wearing a blue jacket.", et:"Él lleva puesta una chaqueta azul."},
+    {w:"to carry", t:"cargar / llevar", e:"The woman is carrying two bags.", et:"La mujer lleva dos bolsas."},
+    {w:"to wait (for)", t:"esperar (a)", e:"They are waiting for the bus.", et:"Ellos están esperando el bus."},
+    {w:"to look at", t:"mirar", e:"She is looking at her phone.", et:"Ella está mirando su teléfono."},
+    {w:"to listen (to)", t:"escuchar", e:"My mother is listening to the radio.", et:"Mi madre está escuchando la radio."},
+    {w:"to run", t:"correr", e:"Two children are running in the park.", et:"Dos niños están corriendo en el parque."},
+    {w:"to sit", t:"sentarse / estar sentado", e:"I am sitting on a bench.", et:"Estoy sentado en una banca."},
+    {w:"to stand", t:"estar de pie", e:"A man is standing near the door.", et:"Un hombre está de pie cerca de la puerta."},
+    {w:"to smile", t:"sonreír", e:"The girl is smiling at her friend.", et:"La niña le sonríe a su amiga."},
+    {w:"to rain", t:"llover", e:"Look! It is raining.", et:"¡Mira! Está lloviendo."},
+    {w:"sun", t:"sol", e:"The sun is going down.", et:"El sol se está poniendo."},
+    {w:"park", t:"parque", e:"The park is quiet today.", et:"El parque está tranquilo hoy."},
+    {w:"child / children", t:"niño / niños", e:"The children are playing with a ball.", et:"Los niños están jugando con una pelota."},
+    {w:"dog", t:"perro", e:"A small dog is running after them.", et:"Un perro pequeño corre detrás de ellos."},
+    {w:"bench", t:"banca", e:"There are two benches in the square.", et:"Hay dos bancas en la plaza."},
+    {w:"ball", t:"pelota", e:"The dog has a red ball.", et:"El perro tiene una pelota roja."},
+    {w:"noise", t:"ruido", e:"There is a lot of noise in the street.", et:"Hay mucho ruido en la calle."},
+    {w:"while", t:"mientras", e:"I read while I wait.", et:"Leo mientras espero."}
+  ],
+  gramatica: {
+    titulo: "Present continuous: lo que pasa en este momento",
+    explicacion: [
+      "El <b>presente continuo</b> sirve para lo que ocurre <b>ahora</b>. Se forma con <b>am / is / are + verbo terminado en -ing</b>: <i>I am writing</i>, <i>she is working</i>, <i>they are waiting</i>.",
+      "Reglas de ortografía del -ing: si el verbo termina en -e muda, se quita la e (<i>write → writing</i>, <i>smile → smiling</i>); si termina en una vocal corta + consonante, se dobla la consonante (<i>run → running</i>, <i>sit → sitting</i>).",
+      "La diferencia con el presente simple es clara: el simple es la <b>rutina</b> y el continuo es <b>este momento</b>. <i>I work at eight every day</i> (rutina), <i>today I am working at home</i> (hoy, ahora).",
+      "Algunos verbos casi nunca se usan en continuo porque no son acciones: <b>like, want, need, know, understand</b>. Se dice <i>I want coffee</i>, no <i>I am wanting coffee</i>."
+    ],
+    ejemplos: [
+      {en:"I usually read in the evening, but now I am watching the rain.", es:"Normalmente leo en la noche, pero ahora estoy mirando la lluvia."},
+      {en:"She is wearing a red coat and she is carrying an umbrella.", es:"Ella lleva puesto un abrigo rojo y lleva un paraguas."},
+      {en:"They are not working today, because it is Sunday.", es:"Hoy no están trabajando, porque es domingo."}
+    ],
+    ejercicios: [
+      {q:"Look! It ___ .", opciones:["rains","is raining","raining"], correcta:1,
+       exp:"«Look!» señala este momento, así que se usa el presente continuo: <b>is raining</b>."},
+      {q:"She ___ a red coat today.", opciones:["wears","is wear","is wearing"], correcta:2,
+       exp:"Presente continuo = am/is/are + verbo-ing: <b>is wearing</b>."},
+      {q:"I usually ___ at seven, but today I am working late.", opciones:["finish","am finishing","finishes"], correcta:0,
+       exp:"«Usually» indica rutina, así que aquí va el presente simple: <b>I finish</b>."},
+      {q:"They ___ for the bus at the moment.", opciones:["wait","are waiting","waits"], correcta:1,
+       exp:"«At the moment» pide presente continuo: <b>are waiting</b>."},
+      {q:"We ___ in the park right now.", opciones:["are runing","are run","are running"], correcta:2,
+       exp:"«Run» termina en vocal corta + consonante, así que se dobla la n: <b>running</b>."}
+    ]
+  },
+  lectura: {
+    titulo: "Sunday in the park",
+    texto: [
+      "It is Sunday afternoon and I am sitting on a bench in the park. I come here every week, because I like to watch people.",
+      "A man is reading a newspaper near the fountain. He is wearing a blue jacket and he is drinking coffee. Two children are running after a small white dog. The dog has a red ball in its mouth, and it is not giving the ball back. The children are laughing.",
+      "On my left, a young woman is waiting for somebody. She is looking at her phone and she is smiling. Her friend arrives, and now they are talking about their week.",
+      "The sun is going down and the park is getting cold. I am closing my notebook now, because I write in English here every Sunday, and today I am finishing my tenth page. Tomorrow I work at eight, so I am going home."
+    ],
+    glosario: {
+      "fountain":"fuente","newspaper":"periódico","jacket":"chaqueta","mouth":"hocico / boca",
+      "laughing":"riendo","somebody":"alguien","smiling":"sonriendo","arrives":"llega",
+      "getting":"poniéndose","tenth":"décima","page":"página","watch":"observar","left":"izquierda"
+    },
+    preguntas: [
+      {q:"Where is the writer sitting?", opciones:["Near the fountain","On a bench in the park","At home"], correcta:1,
+       exp:"«I am sitting on a bench in the park». El hombre del periódico es quien está cerca de la fuente."},
+      {q:"What is the man near the fountain doing?", opciones:["He is reading a newspaper and drinking coffee","He is running after a dog","He is waiting for a friend"], correcta:0,
+       exp:"«A man is reading a newspaper… and he is drinking coffee»."},
+      {q:"Why are the children laughing?", opciones:["Because the sun is going down","Because the dog is not giving the ball back","Because the woman is smiling"], correcta:1,
+       exp:"«it is not giving the ball back. The children are laughing»."},
+      {q:"What does the writer do in the park every Sunday?", opciones:["He plays with the dog","He sells newspapers","He writes in English"], correcta:2,
+       exp:"«I write in English here every Sunday»: es su rutina, por eso va en presente simple."}
+    ]
+  },
+  escritura: {
+    tema: "Qué está pasando ahora",
+    instrucciones: "Mira a tu alrededor (tu casa, la calle, una foto) y escribe entre 80 y 120 palabras sobre lo que está pasando <b>en este momento</b>. Usa el presente continuo al menos seis veces y el presente simple dos veces para contar lo que es rutina.",
+    minPalabras: 70,
+    lista: [
+      "Usé am / is / are antes de cada verbo terminado en -ing.",
+      "Revisé la ortografía del -ing (writing, running, sitting).",
+      "Usé el presente simple solo para lo que es rutina.",
+      "Describí al menos tres personas o cosas distintas.",
+      "Dije qué lleva puesta alguna persona (wearing).",
+      "Leí mi texto en voz alta y quité las palabras que sobraban."
+    ],
+    modelo: "It is seven o'clock in the evening and I am sitting in my kitchen. The window is open, so I can hear the street.\n\nMy mother is cooking rice and she is listening to the radio. She usually cooks at this hour, but today she is singing too, because it is Friday.\n\nMy brother is not here. He is working late this week.\n\nOutside, it is raining. A woman is running with a yellow umbrella and two men are waiting under a tree. A dog is looking at them from a car.\n\nI am writing this text slowly, because I am thinking in English. I am not using my phone now. Every day I study for thirty minutes, but tonight I am studying for one hour."
+  }
+},
+
+/* ===================== DÍA 9 ===================== */
+{
+  dia: 9,
+  titulo: "a / an / the, some / any, much / many",
+  foco: "Hablar de cantidades y comprar comida",
+  vocab: [
+    {w:"food", t:"comida", e:"We buy food for all the week.", et:"Compramos comida para toda la semana."},
+    {w:"water", t:"agua", e:"There is no water in the bottle.", et:"No hay agua en la botella."},
+    {w:"milk", t:"leche", e:"I need a bottle of milk.", et:"Necesito una botella de leche."},
+    {w:"rice", t:"arroz", e:"We need a lot of rice.", et:"Necesitamos mucho arroz."},
+    {w:"sugar", t:"azúcar", e:"We don't need much sugar.", et:"No necesitamos mucha azúcar."},
+    {w:"salt", t:"sal", e:"There is a little salt at home.", et:"Hay un poco de sal en casa."},
+    {w:"egg", t:"huevo", e:"I am buying six eggs.", et:"Estoy comprando seis huevos."},
+    {w:"apple", t:"manzana", e:"She eats an apple every morning.", et:"Ella come una manzana cada mañana."},
+    {w:"onion", t:"cebolla", e:"My mother buys some onions.", et:"Mi madre compra algunas cebollas."},
+    {w:"bottle", t:"botella", e:"Two bottles of milk, please.", et:"Dos botellas de leche, por favor."},
+    {w:"bag", t:"bolsa", e:"We take two big bags to the market.", et:"Llevamos dos bolsas grandes al mercado."},
+    {w:"kilo", t:"kilo", e:"Three kilos of potatoes, please.", et:"Tres kilos de papas, por favor."},
+    {w:"shop", t:"tienda", e:"The shop opens at eight.", et:"La tienda abre a las ocho."},
+    {w:"to cost", t:"costar", e:"How much does the bread cost?", et:"¿Cuánto cuesta el pan?"},
+    {w:"list", t:"lista", e:"I am making my list for the market.", et:"Estoy haciendo mi lista para el mercado."},
+    {w:"a few", t:"unos pocos", e:"I need a few tomatoes.", et:"Necesito unos pocos tomates."},
+    {w:"a little", t:"un poco de", e:"There is a little oil in the kitchen.", et:"Hay un poco de aceite en la cocina."},
+    {w:"a lot of", t:"mucho / muchos", e:"My father eats a lot of rice.", et:"Mi padre come mucho arroz."},
+    {w:"any", t:"algo de / nada de", e:"We don't have any sugar.", et:"No tenemos nada de azúcar."},
+    {w:"to add", t:"añadir", e:"I am adding bread to the list.", et:"Estoy añadiendo pan a la lista."}
+  ],
+  gramatica: {
+    titulo: "Contables e incontables: a / an, some / any, much / many",
+    explicacion: [
+      "Hay palabras <b>contables</b> (se pueden contar: <i>one egg, two eggs</i>) e <b>incontables</b> (no se cuentan de uno en uno: <i>water, rice, sugar, money</i>). Los incontables no tienen plural: nunca se dice <i>two rices</i>, sino <i>two kilos of rice</i>.",
+      "<b>a / an</b> solo va con contables en singular: <i>a bottle</i>, <i>an egg</i> (se usa <b>an</b> antes de sonido de vocal). <b>The</b> se usa cuando ya sabemos de qué cosa hablamos: <i>I bought an onion. <b>The</b> onion was very big.</i>",
+      "<b>some</b> se usa en frases afirmativas (<i>I need some onions</i>, <i>some milk</i>) y <b>any</b> en negativas y preguntas (<i>We don't have any sugar</i>, <i>Is there any bread?</i>).",
+      "Para preguntar cantidad: <b>How many</b> + contable (<i>How many eggs?</i>) y <b>How much</b> + incontable (<i>How much water?</i>). Lo mismo con <i>much</i> y <i>many</i> en negativas: <i>not much sugar</i>, <i>not many apples</i>. <b>A lot of</b> sirve para los dos."
+    ],
+    ejemplos: [
+      {en:"I need an apple, some rice and a little salt.", es:"Necesito una manzana, algo de arroz y un poco de sal."},
+      {en:"There isn't any milk, and there aren't many eggs.", es:"No hay nada de leche, y no hay muchos huevos."},
+      {en:"How much is a kilo of potatoes, and how many kilos do you want?", es:"¿Cuánto cuesta un kilo de papas, y cuántos kilos quiere?"}
+    ],
+    ejercicios: [
+      {q:"I need ___ apple and ___ milk.", opciones:["a / some","an / some","an / a"], correcta:1,
+       exp:"«Apple» empieza por sonido de vocal, así que lleva <b>an</b>; «milk» es incontable, así que lleva <b>some</b>."},
+      {q:"There isn't ___ sugar in the bag.", opciones:["some","any","a"], correcta:1,
+       exp:"En frases negativas se usa <b>any</b>: there isn't any sugar."},
+      {q:"How ___ eggs do you need?", opciones:["much","many","long"], correcta:1,
+       exp:"«Eggs» se cuenta, así que se pregunta con <b>How many</b>."},
+      {q:"How ___ water is there in the bottle?", opciones:["much","many","few"], correcta:0,
+       exp:"«Water» es incontable, así que se pregunta con <b>How much</b>."},
+      {q:"I bought ___ onion. ___ onion was very big.", opciones:["the / An","an / The","a / A"], correcta:1,
+       exp:"La primera vez es algo nuevo (<b>an</b> onion); la segunda ya sabemos cuál es (<b>The</b> onion)."}
+    ]
+  },
+  lectura: {
+    titulo: "At the market",
+    texto: [
+      "Every Saturday morning I go to the market on Flores Street with my mother. We take two big bags, because we buy food for all the week.",
+      "First, we look for vegetables. My mother always buys three kilos of potatoes, some onions and a few tomatoes. She says the tomatoes in the supermarket are not fresh.",
+      "Then we go to the next shop for eggs, rice and sugar. We don't need much sugar this week, because we have a bag at home. We need a lot of rice: my father eats rice every day.",
+      "At the end, we buy some bread and a bottle of milk. My mother always asks: \"How much is it?\" and the man always answers with a smile: \"For you, a good price.\"",
+      "We don't buy any meat on Saturday. My brother is a vegetarian, so my mother cooks beans with vegetables."
+    ],
+    glosario: {
+      "market":"mercado","vegetables":"verduras","potatoes":"papas","tomatoes":"tomates",
+      "supermarket":"supermercado","fresh":"frescos","smile":"sonrisa","meat":"carne",
+      "vegetarian":"vegetariano","beans":"frijoles","answers":"responde","next":"siguiente"
+    },
+    preguntas: [
+      {q:"When do they go to the market?", opciones:["Every Saturday morning","Every day","On Sunday afternoon"], correcta:0,
+       exp:"«Every Saturday morning I go to the market»."},
+      {q:"Why doesn't the mother buy tomatoes at the supermarket?", opciones:["Because they are expensive","Because they are not fresh","Because she has tomatoes at home"], correcta:1,
+       exp:"«She says the tomatoes in the supermarket are not fresh»."},
+      {q:"Why don't they need much sugar?", opciones:["Because they have a bag at home","Because nobody drinks coffee","Because sugar is not in the market"], correcta:0,
+       exp:"«We don't need much sugar this week, because we have a bag at home»."},
+      {q:"Why don't they buy any meat?", opciones:["Because it costs a lot","Because the brother is a vegetarian","Because the shop is closed"], correcta:1,
+       exp:"«My brother is a vegetarian, so my mother cooks beans with vegetables»."}
+    ]
+  },
+  escritura: {
+    tema: "Mi lista de compras",
+    instrucciones: "Escribe entre 80 y 130 palabras sobre lo que necesitas comprar esta semana y por qué. Di las cantidades (<b>a kilo of…, two bottles of…, a few…, a little…</b>) y usa <b>some</b>, <b>any</b>, <b>much</b> y <b>many</b> al menos una vez cada uno.",
+    minPalabras: 70,
+    lista: [
+      "Usé a / an solo con cosas contables en singular.",
+      "Usé some en frases afirmativas y any en negativas o preguntas.",
+      "Usé much con incontables y many con contables.",
+      "Escribí las cantidades con of: a kilo of rice, a bottle of milk.",
+      "Expliqué por qué necesito dos o tres de esas cosas.",
+      "Revisé que los incontables no tengan -s (rice, sugar, water)."
+    ],
+    modelo: "Tomorrow is Saturday, so I am making my list for the market.\n\nWe need a lot of rice, because my family eats rice every day. We don't have any sugar, so I must buy one kilo. We have some salt and a little oil at home, so I am not buying those.\n\nI want to cook soup on Sunday. For the soup I need three onions, a few tomatoes, two kilos of potatoes and some chicken. My mother says the vegetables in the market are fresher than the vegetables in the supermarket, and they are cheaper too.\n\nI am also buying six eggs, two bottles of milk and some bread for breakfast.\n\nHow much money do I need? Maybe twenty dollars. It isn't much for one week of food."
+  }
+},
+
+/* ===================== DÍA 10 ===================== */
+{
+  dia: 10,
+  titulo: "Pronombres y posesivos",
+  foco: "Hablar de las personas que te rodean",
+  vocab: [
+    {w:"me", t:"me / a mí", e:"My boss called me yesterday.", et:"Mi jefe me llamó ayer."},
+    {w:"him", t:"lo / a él", e:"I see him every Sunday.", et:"Lo veo todos los domingos."},
+    {w:"her", t:"la / a ella / su (de ella)", e:"I read her letters to her.", et:"Le leo sus cartas a ella."},
+    {w:"us", t:"nos / a nosotros", e:"She cooked for us every day.", et:"Ella cocinó para nosotros todos los días."},
+    {w:"them", t:"los / a ellos", e:"I help them with the shopping.", et:"Los ayudo con las compras."},
+    {w:"mine", t:"mío / mía", e:"Her soup is better than mine.", et:"Su sopa es mejor que la mía."},
+    {w:"yours", t:"tuyo / suyo (de usted)", e:"Are these keys yours?", et:"¿Estas llaves son tuyas?"},
+    {w:"ours", t:"nuestro", e:"That table is ours.", et:"Esa mesa es nuestra."},
+    {w:"neighbor", t:"vecino / vecina", e:"My neighbor is seventy-two years old.", et:"Mi vecina tiene setenta y dos años."},
+    {w:"partner", t:"pareja", e:"My partner works at night.", et:"Mi pareja trabaja de noche."},
+    {w:"boss", t:"jefe / jefa", e:"Our boss is a serious woman.", et:"Nuestra jefa es una mujer seria."},
+    {w:"colleague", t:"compañero de trabajo", e:"I helped a new colleague today.", et:"Hoy ayudé a un compañero nuevo."},
+    {w:"to support", t:"apoyar", e:"My family supports me a lot.", et:"Mi familia me apoya mucho."},
+    {w:"to meet", t:"conocer / encontrarse con", e:"We met at school in 2010.", et:"Nos conocimos en la escuela en 2010."},
+    {w:"to know", t:"conocer / saber", e:"I know her very well.", et:"La conozco muy bien."},
+    {w:"to trust", t:"confiar en", e:"I trust them with my children.", et:"Confío en ellos con mis hijos."},
+    {w:"kind", t:"amable", e:"She is kind with everybody.", et:"Ella es amable con todos."},
+    {w:"funny", t:"divertido / gracioso", e:"My brother is very funny.", et:"Mi hermano es muy gracioso."},
+    {w:"serious", t:"serio", e:"He looks serious, but he is not.", et:"Él parece serio, pero no lo es."},
+    {w:"honest", t:"honesto / sincero", e:"An honest friend tells you the truth.", et:"Un amigo sincero te dice la verdad."}
+  ],
+  gramatica: {
+    titulo: "Pronombres de objeto, posesivos y el genitivo 's",
+    explicacion: [
+      "Los <b>pronombres de sujeto</b> (I, you, he, she, it, we, they) hacen la acción. Los <b>pronombres de objeto</b> (me, you, him, her, it, us, them) la reciben y van <b>después</b> del verbo o de una preposición: <i>She helps <b>me</b></i>, <i>I work with <b>them</b></i>.",
+      "Los <b>adjetivos posesivos</b> van siempre delante de un sustantivo: <b>my</b> house, <b>your</b> car, <b>his</b> job, <b>her</b> letters, <b>our</b> family, <b>their</b> children. No cambian en plural: se dice <i>my friends</i>, nunca <i>mys friends</i>.",
+      "Los <b>pronombres posesivos</b> van solos, sin sustantivo detrás: <b>mine, yours, his, hers, ours, theirs</b>. <i>This book is <b>mine</b></i> (no <i>is my</i>).",
+      "Para decir de quién es algo se usa <b>'s</b> después de la persona: <i>Ana<b>'s</b> car</i> (el carro de Ana), <i>my mother<b>'s</b> house</i>. En español el orden es al revés, así que cuidado: no se dice <i>the car of Ana</i>."
+    ],
+    ejemplos: [
+      {en:"My neighbor helps me, and I help her too.", es:"Mi vecina me ayuda, y yo también la ayudo a ella."},
+      {en:"Her soup is better than mine, but I never tell her that.", es:"Su sopa es mejor que la mía, pero nunca se lo digo."},
+      {en:"This is my sister's apartment; ours is on the next floor.", es:"Este es el apartamento de mi hermana; el nuestro está en el piso siguiente."}
+    ],
+    ejercicios: [
+      {q:"This is my sister. I see ___ every Sunday.", opciones:["she","her","hers"], correcta:1,
+       exp:"Después del verbo va el pronombre de objeto: <b>her</b>."},
+      {q:"That book is ___ . (de nosotros)", opciones:["our","ours","us"], correcta:1,
+       exp:"Si no hay sustantivo detrás, se usa el pronombre posesivo <b>ours</b>."},
+      {q:"Choose the correct sentence.", opciones:["This is the car of Ana.","This is Ana car.","This is Ana's car."], correcta:2,
+       exp:"La posesión se marca con <b>'s</b> detrás de la persona: Ana's car."},
+      {q:"My boss called ___ yesterday. (a mí)", opciones:["me","I","my"], correcta:0,
+       exp:"El que recibe la acción es el objeto: <b>me</b>."},
+      {q:"___ children are at school. (de ellos)", opciones:["They","Theirs","Their"], correcta:2,
+       exp:"Delante de un sustantivo va el adjetivo posesivo: <b>Their</b> children."}
+    ]
+  },
+  lectura: {
+    titulo: "My neighbor Elena",
+    texto: [
+      "My neighbor's name is Elena. She lives in the apartment next to mine, and she is seventy-two years old.",
+      "Elena helps me a lot. When I am at work, she waits for my daughter at the school door and she brings her home. My daughter loves her. She calls her \"grandma\", because our family is far away and Elena's children live in another country.",
+      "Last winter I was sick for two weeks. Elena cooked for me every day. Her soup is better than mine, but I never tell her that.",
+      "Now I help her too. Her eyes are not good, so I read her letters to her and I write the answers. We do it together on Sunday afternoons, with a cup of tea.",
+      "She always says: \"A good neighbor is closer than a far brother.\" I think she is right. Elena is not my family, but she is my friend, and her house is my house."
+    ],
+    glosario: {
+      "apartment":"apartamento","brings":"la trae","grandma":"abuela","winter":"invierno",
+      "sick":"enferma","soup":"sopa","eyes":"ojos","letters":"cartas","answers":"respuestas",
+      "closer":"más cercano","right":"razón","loves":"quiere mucho"
+    },
+    preguntas: [
+      {q:"How does Elena help the writer?", opciones:["She cleans her apartment","She waits for her daughter and brings her home","She pays for the school"], correcta:1,
+       exp:"«she waits for my daughter at the school door and she brings her home»."},
+      {q:"Why does the daughter call Elena \"grandma\"?", opciones:["Because Elena is her grandmother","Because their own family is far away","Because Elena asked her to"], correcta:1,
+       exp:"«because our family is far away and Elena's children live in another country»."},
+      {q:"What happened last winter?", opciones:["The writer was sick and Elena cooked for her","Elena was sick for two weeks","They travelled together"], correcta:0,
+       exp:"«Last winter I was sick for two weeks. Elena cooked for me every day»."},
+      {q:"What does the writer do for Elena now?", opciones:["She cooks her soup","She reads her letters and writes the answers","She takes her to the doctor"], correcta:1,
+       exp:"«Her eyes are not good, so I read her letters to her and I write the answers»."}
+    ]
+  },
+  escritura: {
+    tema: "Una persona importante para mí",
+    instrucciones: "Escribe entre 90 y 130 palabras sobre una persona importante en tu vida: quién es, cómo es, qué hace por ti y qué haces tú por ella. Usa pronombres de objeto (<b>me, him, her, us, them</b>), posesivos (<b>my, her, their…</b>) y el genitivo <b>'s</b> al menos dos veces.",
+    minPalabras: 80,
+    lista: [
+      "Dije quién es y qué relación tiene conmigo.",
+      "Usé me, him, her, us o them después de los verbos.",
+      "Usé my, your, his, her, our o their delante de los sustantivos.",
+      "Escribí al menos dos veces el genitivo 's (my mother's house).",
+      "Describí su carácter con dos o tres adjetivos (kind, funny, honest).",
+      "Conté algo concreto que esa persona hizo por mí."
+    ],
+    modelo: "The most important person in my life is my aunt Rosa. She is my mother's sister, and she lives near us.\n\nRosa helped me a lot when I was a child. My parents worked all day, so she cooked for me and she took me to school. Her house was my second home.\n\nNow I help her too. Her legs are not strong, so I go to the market for her on Saturdays and I clean her kitchen. We drink coffee together and she tells me stories about my mother.\n\nRosa is kind, funny and very honest. When I make a mistake, she tells me. When I do something well, she tells me too.\n\nHer life was not easy, but she never talks about that. I love her and she knows it."
+  }
+},
+/* ===================== DÍA 11 ===================== */
+{
+  dia: 11,
+  titulo: "El present perfect",
+  foco: "Contar experiencias de tu vida",
+  vocab: [
+    {w:"ever", t:"alguna vez", e:"Have you ever eaten Japanese food?", et:"¿Has comido comida japonesa alguna vez?"},
+    {w:"already", t:"ya", e:"She has already finished the course.", et:"Ella ya terminó el curso."},
+    {w:"yet", t:"todavía / ya", e:"I haven't visited Mexico yet.", et:"Todavía no he visitado México."},
+    {w:"just", t:"acabar de", e:"I have just written my first letter.", et:"Acabo de escribir mi primera carta."},
+    {w:"experience", t:"experiencia", e:"It was a good experience.", et:"Fue una buena experiencia."},
+    {w:"to taste", t:"probar (comida)", e:"I have never tasted that fruit.", et:"Nunca he probado esa fruta."},
+    {w:"to swim", t:"nadar", e:"He has swum in the sea twice.", et:"Él ha nadado en el mar dos veces."},
+    {w:"to fly", t:"volar", e:"I have never flown in a plane.", et:"Nunca he volado en avión."},
+    {w:"abroad", t:"en el extranjero", e:"She has worked abroad for a year.", et:"Ella ha trabajado un año en el extranjero."},
+    {w:"beach", t:"playa", e:"We have been to that beach before.", et:"Hemos estado en esa playa antes."},
+    {w:"mountain", t:"montaña", e:"They have climbed three mountains.", et:"Ellos han escalado tres montañas."},
+    {w:"plane", t:"avión", e:"The plane leaves at six.", et:"El avión sale a las seis."},
+    {w:"to climb", t:"escalar / subir", e:"I have climbed to the top once.", et:"He subido hasta arriba una vez."},
+    {w:"to win", t:"ganar", e:"Our team has won two games.", et:"Nuestro equipo ha ganado dos partidos."},
+    {w:"to lose", t:"perder", e:"I have lost my keys again.", et:"He perdido mis llaves otra vez."},
+    {w:"twice", t:"dos veces", e:"I have seen the sea twice.", et:"He visto el mar dos veces."},
+    {w:"before", t:"antes", e:"I have never done this before.", et:"Nunca había hecho esto antes."},
+    {w:"life", t:"vida", e:"This is my life in ten lines.", et:"Esta es mi vida en diez líneas."},
+    {w:"to decide", t:"decidir", e:"I have decided to continue.", et:"He decidido continuar."},
+    {w:"far", t:"lejos", e:"My family lives far from here.", et:"Mi familia vive lejos de aquí."}
+  ],
+  gramatica: {
+    titulo: "Present perfect: experiencias sin fecha",
+    explicacion: [
+      "El <b>present perfect</b> se forma con <b>have / has + participio</b>: <i>I have worked</i>, <i>she has finished</i>. En los verbos regulares el participio es igual al pasado (-ed); en los irregulares hay que aprenderlo: <i>see → seen</i>, <i>do → done</i>, <i>be → been</i>, <i>write → written</i>, <i>read → read</i>, <i>eat → eaten</i>.",
+      "Se usa para <b>experiencias de la vida, sin decir cuándo</b>: <i>I have worked in four jobs</i> (en algún momento, no importa la fecha). Si dices <b>cuándo</b> ocurrió, se usa el pasado simple: <i>I worked there <b>in 2019</b></i>, <i>I saw that film <b>last Friday</b></i>. Esta es la diferencia más importante.",
+      "Palabras que lo acompañan: <b>ever</b> (en preguntas: <i>Have you ever…?</i>), <b>never</b> (<i>I have never been abroad</i>), <b>already</b> (ya, en afirmativas), <b>yet</b> (al final de negativas y preguntas: <i>I haven't finished yet</i>), <b>just</b> (acabo de).",
+      "La negación es <i>have not</i> (haven't) y <i>has not</i> (hasn't). Ojo: con <b>never</b> no se añade otra negación: se dice <i>I have never been</i>, no <i>I haven't never been</i>."
+    ],
+    ejemplos: [
+      {en:"I have worked in four different jobs, but I have never worked in an office.", es:"He trabajado en cuatro empleos distintos, pero nunca he trabajado en una oficina."},
+      {en:"Have you ever travelled by plane? I haven't done it yet.", es:"¿Has viajado en avión alguna vez? Yo todavía no lo he hecho."},
+      {en:"She has already read the letter, and she answered it yesterday.", es:"Ella ya leyó la carta, y la respondió ayer."}
+    ],
+    ejercicios: [
+      {q:"I have never ___ abroad.", opciones:["been","was","be"], correcta:0,
+       exp:"Después de have / has va el participio: el de «be» es <b>been</b>."},
+      {q:"___ you ever eaten Japanese food?", opciones:["Did","Are","Have"], correcta:2,
+       exp:"Las preguntas de experiencia con «ever» se hacen con <b>Have you…?</b>"},
+      {q:"She ___ already finished her course.", opciones:["have","has","is"], correcta:1,
+       exp:"Con he, she, it se usa <b>has</b> + participio."},
+      {q:"I ___ that film last Friday.", opciones:["have seen","saw","have saw"], correcta:1,
+       exp:"«Last Friday» dice cuándo pasó, así que va el pasado simple: <b>saw</b>."},
+      {q:"We haven't visited the museum ___ .", opciones:["already","yet","just"], correcta:1,
+       exp:"Al final de una negación se usa <b>yet</b> (todavía no)."}
+    ]
+  },
+  lectura: {
+    titulo: "Things I have done",
+    texto: [
+      "My name is Pablo and I am thirty-eight years old. I have never travelled by plane, but I have seen the sea three times.",
+      "I have worked in four different jobs. I have been a waiter, a driver, a security guard and now a cook. The best job is this one, because I have learned something new every week.",
+      "I have never studied at a university, and for many years I thought that was a problem. Now I think differently. I have read more than two hundred books, and nobody can take them from me.",
+      "Last year I started English. I haven't finished the course yet, but I have already written my first letter in English. I sent it to my cousin in Canada. He answered: \"Your English is better than my Spanish.\"",
+      "Have you ever done something difficult, slowly, for a long time? That is my whole life, and I am happy with it."
+    ],
+    glosario: {
+      "travelled":"viajado","sea":"mar","waiter":"mesero","driver":"conductor",
+      "guard":"guardia","cook":"cocinero","university":"universidad","thought":"pensé",
+      "differently":"diferente","nobody":"nadie","cousin":"primo","whole":"entera","sent":"envié"
+    },
+    preguntas: [
+      {q:"How many times has Pablo seen the sea?", opciones:["Never","Twice","Three times"], correcta:2,
+       exp:"«I have seen the sea three times». Lo que no ha hecho nunca es viajar en avión."},
+      {q:"Why is his job as a cook the best one?", opciones:["Because he earns more money","Because he has learned something new every week","Because he works near his house"], correcta:1,
+       exp:"«The best job is this one, because I have learned something new every week»."},
+      {q:"What has Pablo already written in English?", opciones:["A book","His first letter","Two hundred pages"], correcta:1,
+       exp:"«I have already written my first letter in English»."},
+      {q:"Has Pablo finished his English course?", opciones:["Yes, last year","No, not yet","He never started it"], correcta:1,
+       exp:"«I haven't finished the course yet»: yet = todavía no."}
+    ]
+  },
+  escritura: {
+    tema: "Mis experiencias",
+    instrucciones: "Escribe entre 90 y 140 palabras sobre tu vida hasta hoy: tres cosas que <b>has hecho</b> y dos que <b>nunca has hecho</b>. Usa <b>have / has + participio</b>, y usa el pasado simple solo cuando digas la fecha exacta.",
+    minPalabras: 80,
+    lista: [
+      "Usé have con I/you/we/they y has con he/she/it.",
+      "Después de have o has puse el participio, no el infinitivo.",
+      "Usé never, ever, already o yet al menos dos veces.",
+      "Cuando dije cuándo pasó algo, cambié al pasado simple.",
+      "No escribí doble negación (I have never been, no I haven't never been).",
+      "Terminé con una frase sobre lo que quiero hacer todavía."
+    ],
+    modelo: "I am thirty years old and this is my life in ten lines.\n\nI have lived in two cities and I have worked in three jobs. I have never worked in an office, and I think I never will.\n\nI have travelled by bus for twenty hours, but I have never flown in a plane. I have seen the sea twice, and both times I cried a little.\n\nI have never studied at a university, but I have read many books about history. I have already finished two courses on the internet.\n\nI haven't visited another country yet. I want to visit Mexico, because my best friend lives there now. We met at school in 2010 and we are still friends.\n\nHave I done everything I wanted? No. But I have started."
+  }
+},
+
+/* ===================== DÍA 12 ===================== */
+{
+  dia: 12,
+  titulo: "Superlativos, adverbios y too / enough",
+  foco: "Describir tu lugar favorito",
+  vocab: [
+    {w:"the best", t:"el mejor", e:"It is the best place in my city.", et:"Es el mejor lugar de mi ciudad."},
+    {w:"the worst", t:"el peor", e:"Sunday is the worst day to go.", et:"El domingo es el peor día para ir."},
+    {w:"the most", t:"el más", e:"It is the most beautiful place I know.", et:"Es el lugar más hermoso que conozco."},
+    {w:"slowly", t:"lentamente", e:"The light comes through the trees slowly.", et:"La luz entra lentamente entre los árboles."},
+    {w:"quickly", t:"rápidamente", e:"He reads quickly.", et:"Él lee rápidamente."},
+    {w:"carefully", t:"con cuidado / con atención", e:"I read carefully for one hour.", et:"Leo con atención durante una hora."},
+    {w:"quietly", t:"en silencio", e:"The water sounds quietly.", et:"El agua suena en silencio."},
+    {w:"well", t:"bien", e:"She speaks English very well.", et:"Ella habla inglés muy bien."},
+    {w:"badly", t:"mal", e:"I slept badly last night.", et:"Dormí mal anoche."},
+    {w:"beautiful", t:"hermoso", e:"It is a beautiful square.", et:"Es una plaza hermosa."},
+    {w:"noisy", t:"ruidoso", e:"The street is too noisy for me.", et:"La calle es demasiado ruidosa para mí."},
+    {w:"safe", t:"seguro", e:"This neighborhood is safe at night.", et:"Este barrio es seguro de noche."},
+    {w:"crowded", t:"lleno de gente", e:"The square becomes crowded on Sunday.", et:"La plaza se llena de gente el domingo."},
+    {w:"view", t:"vista", e:"From the roof the view is perfect.", et:"Desde la azotea la vista es perfecta."},
+    {w:"square", t:"plaza", e:"There is a small square behind the church.", et:"Hay una plaza pequeña detrás de la iglesia."},
+    {w:"river", t:"río", e:"I can see the river from here.", et:"Puedo ver el río desde aquí."},
+    {w:"hill", t:"colina", e:"The hills are green in May.", et:"Las colinas están verdes en mayo."},
+    {w:"to relax", t:"relajarse", e:"I go there to relax.", et:"Voy allí para relajarme."},
+    {w:"to enjoy", t:"disfrutar", e:"I enjoy the silence.", et:"Disfruto el silencio."},
+    {w:"perfect", t:"perfecto", e:"On Tuesday morning it is perfect.", et:"El martes en la mañana es perfecto."}
+  ],
+  gramatica: {
+    titulo: "Superlativos, adverbios de modo y too / enough",
+    explicacion: [
+      "El <b>superlativo</b> dice que algo es el máximo del grupo. Con adjetivos cortos: <b>the</b> + adjetivo + <b>-est</b> (<i>the oldest, the biggest, the cheapest</i>). Con adjetivos largos: <b>the most</b> + adjetivo (<i>the most beautiful, the most important</i>). Irregulares: good → <b>the best</b>, bad → <b>the worst</b>.",
+      "No hay que confundirlo con el comparativo del día 5: <i>cheaper <b>than</b></i> compara dos cosas; <i><b>the</b> cheapest</i> señala una entre todas.",
+      "Los <b>adverbios de modo</b> dicen cómo se hace algo y casi siempre se forman con <b>-ly</b>: slow → <i>slowly</i>, quick → <i>quickly</i>, careful → <i>carefully</i>, quiet → <i>quietly</i>. Dos son irregulares: good → <b>well</b>, y <b>fast</b> no cambia. El adverbio va después del verbo: <i>She speaks <b>slowly</b></i>, no <i>She speaks slow</i>.",
+      "<b>too</b> significa «demasiado» y es negativo: <i>too noisy</i> (demasiado ruidoso). <b>enough</b> significa «suficiente» y va <b>después</b> del adjetivo: <i>quiet enough</i>, <i>big enough</i>. Con un sustantivo va delante: <i>enough money</i>."
+    ],
+    ejemplos: [
+      {en:"This is the most beautiful square in the city, and it is free.", es:"Esta es la plaza más hermosa de la ciudad, y es gratis."},
+      {en:"He drives carefully, because the road is not safe.", es:"Él maneja con cuidado, porque la carretera no es segura."},
+      {en:"My room is too small and it is not quiet enough to study.", es:"Mi cuarto es demasiado pequeño y no es lo bastante tranquilo para estudiar."}
+    ],
+    ejercicios: [
+      {q:"This is ___ park in the city.", opciones:["the most beautiful","more beautiful","the beautifulest"], correcta:0,
+       exp:"«Beautiful» es largo, así que el superlativo es <b>the most beautiful</b>."},
+      {q:"She speaks English very ___ .", opciones:["good","well","better"], correcta:1,
+       exp:"Para decir cómo se hace algo se usa el adverbio: <b>well</b>."},
+      {q:"He drives ___ , because the road is dangerous.", opciones:["careful","with careful","carefully"], correcta:2,
+       exp:"El adverbio de modo se forma con -ly: <b>carefully</b>."},
+      {q:"The music is ___ loud. I cannot read.", opciones:["enough","too","very much"], correcta:1,
+       exp:"«Demasiado» + adjetivo es <b>too loud</b>, y expresa un problema."},
+      {q:"This room isn't big ___ for ten people.", opciones:["too","enough","more"], correcta:1,
+       exp:"<b>Enough</b> va después del adjetivo: big enough."}
+    ]
+  },
+  lectura: {
+    titulo: "The best place in my city",
+    texto: [
+      "The best place in my city is not the biggest or the most famous. It is a small square behind the old church, and almost nobody goes there.",
+      "The square has six trees, two benches and a fountain. The fountain is the oldest one in the city: it is two hundred years old. In the morning the light comes through the trees very slowly, and the water sounds quietly, like rain.",
+      "I go there when the street is too noisy for me, or when my room is not quiet enough to think. I sit on the second bench, the one under the biggest tree, and I read carefully for one hour.",
+      "The worst day to go is Sunday, because a market opens near the church and the square becomes crowded. But on Tuesday morning it is perfect. It is the most beautiful place I know, and it is free."
+    ],
+    glosario: {
+      "famous":"famoso","church":"iglesia","almost":"casi","trees":"árboles",
+      "fountain":"fuente","light":"luz","through":"a través de","sounds":"suena",
+      "under":"debajo de","becomes":"se pone","free":"gratis","nobody":"nadie"
+    },
+    preguntas: [
+      {q:"Where is the square?", opciones:["In front of the market","Behind the old church","Near the river"], correcta:1,
+       exp:"«It is a small square behind the old church»."},
+      {q:"How old is the fountain?", opciones:["Two hundred years","Six years","Nobody knows"], correcta:0,
+       exp:"«it is two hundred years old», y además es la más antigua de la ciudad."},
+      {q:"When does the writer go to the square?", opciones:["When the street is too noisy or the room is not quiet enough","Every Sunday morning","When the market opens"], correcta:0,
+       exp:"«I go there when the street is too noisy for me, or when my room is not quiet enough to think»."},
+      {q:"Why is Sunday the worst day?", opciones:["Because it rains","Because the church is closed","Because a market opens and the square becomes crowded"], correcta:2,
+       exp:"«because a market opens near the church and the square becomes crowded»."}
+    ]
+  },
+  escritura: {
+    tema: "Mi lugar favorito",
+    instrucciones: "Escribe entre 90 y 140 palabras sobre tu lugar favorito: dónde está, cómo es, qué haces allí y por qué lo prefieres. Usa dos <b>superlativos</b>, dos <b>adverbios en -ly</b> y una vez <b>too</b> y <b>enough</b>.",
+    minPalabras: 80,
+    lista: [
+      "Dije dónde está el lugar y cómo llego.",
+      "Usé dos superlativos (the best, the oldest, the most…).",
+      "Usé al menos dos adverbios terminados en -ly.",
+      "Usé too + adjetivo para algo que me molesta.",
+      "Usé adjetivo + enough para decir si algo basta.",
+      "Expliqué por qué ese lugar es importante para mí."
+    ],
+    modelo: "My favourite place is the roof of my building. It is not the most beautiful place in the city, but for me it is the best.\n\nFrom there I can see the hills, the river and three hundred roofs. In the evening the light is orange and everything looks quieter. The traffic sounds far away.\n\nMy apartment is too small for five people, and the living room is never quiet enough. The roof is different. Nobody goes up, because the stairs are old and dark.\n\nI go up slowly, with a chair and a book. I read carefully for one hour, and then I only look. On Saturdays I stay until the first star.\n\nIt is the cheapest place in the city, and for me it is the most beautiful."
+  }
+},
+
+/* ===================== DÍA 13 ===================== */
+{
+  dia: 13,
+  titulo: "Orden de las palabras y puntuación",
+  foco: "Escribir frases correctas y contar una historia",
+  vocab: [
+    {w:"word", t:"palabra", e:"I don't know this word.", et:"No conozco esta palabra."},
+    {w:"order", t:"orden", e:"The order of the words is important.", et:"El orden de las palabras es importante."},
+    {w:"capital letter", t:"letra mayúscula", e:"Every sentence starts with a capital letter.", et:"Toda oración empieza con mayúscula."},
+    {w:"full stop", t:"punto", e:"Don't forget the full stop.", et:"No olvides el punto."},
+    {w:"comma", t:"coma", e:"Put a comma before \"but\".", et:"Pon una coma antes de «but»."},
+    {w:"question mark", t:"signo de interrogación", e:"A question ends with a question mark.", et:"Una pregunta termina con signo de interrogación."},
+    {w:"paragraph", t:"párrafo", e:"Each idea needs its own paragraph.", et:"Cada idea necesita su propio párrafo."},
+    {w:"subject", t:"sujeto (de la oración)", e:"English sentences always need a subject.", et:"Las oraciones en inglés siempre necesitan sujeto."},
+    {w:"to mean", t:"significar", e:"What does this word mean?", et:"¿Qué significa esta palabra?"},
+    {w:"to spell", t:"deletrear / escribir letra por letra", e:"How do you spell your name?", et:"¿Cómo se escribe tu nombre?"},
+    {w:"clear", t:"claro", e:"Short sentences are clear.", et:"Las oraciones cortas son claras."},
+    {w:"short", t:"corto", e:"My text is short but correct.", et:"Mi texto es corto pero correcto."},
+    {w:"long", t:"largo", e:"This sentence is too long.", et:"Esta oración es demasiado larga."},
+    {w:"to check", t:"revisar", e:"I check my text before I finish.", et:"Reviso mi texto antes de terminar."},
+    {w:"to correct", t:"corregir", e:"I corrected three mistakes.", et:"Corregí tres errores."},
+    {w:"story", t:"historia", e:"Now I have a story in English.", et:"Ahora tengo una historia en inglés."},
+    {w:"suddenly", t:"de repente", e:"Suddenly, I understood.", et:"De repente, entendí."},
+    {w:"later", t:"más tarde", e:"Twenty minutes later, I looked out.", et:"Veinte minutos después, miré hacia afuera."},
+    {w:"to happen", t:"pasar / ocurrir", e:"What happened yesterday?", et:"¿Qué pasó ayer?"},
+    {w:"to explain", t:"explicar", e:"Let me explain the problem.", et:"Déjame explicar el problema."}
+  ],
+  gramatica: {
+    titulo: "Orden de las palabras, puntuación y errores típicos",
+    explicacion: [
+      "El orden normal en inglés es <b>sujeto + verbo + objeto</b>, y casi no se mueve: <i>She studies English every day.</i> La expresión de tiempo va al final o al principio, nunca entre el verbo y el objeto: <i>Every day she studies English</i> sí, <i>She studies every day English</i> no.",
+      "El <b>sujeto nunca se omite</b>, aunque en español sí: se dice <i><b>It</b> is raining</i> y <i><b>I</b> am tired</i>, no <i>Is raining</i> ni <i>Am tired</i>. El adjetivo va <b>delante</b> del sustantivo: <i>a <b>red</b> car</i>, no <i>a car red</i>.",
+      "Puntuación: toda oración empieza con <b>mayúscula</b> y termina con <b>punto</b> (.), <b>interrogación</b> (?) o <b>exclamación</b> (!). Se escriben con mayúscula los días (Monday), los meses (May), los idiomas (English) y el pronombre <b>I</b>, siempre. Coma antes de <i>but</i> y <i>so</i> cuando unen dos oraciones.",
+      "Tres errores muy frecuentes de los hispanohablantes: la edad va con <b>to be</b> (<i>I am 25 years old</i>, no <i>I have 25 years</i>); <b>people</b> es plural (<i>people <b>are</b> friendly</i>); y no se usa doble negación (<i>I don't know <b>anything</b></i>, no <i>I don't know nothing</i>)."
+    ],
+    ejemplos: [
+      {en:"Every Monday I write a short text in English.", es:"Todos los lunes escribo un texto corto en inglés."},
+      {en:"It is raining, so I am not going out.", es:"Está lloviendo, así que no voy a salir."},
+      {en:"My sister is twenty years old and she doesn't want anything.", es:"Mi hermana tiene veinte años y no quiere nada."}
+    ],
+    ejercicios: [
+      {q:"Elige la oración correcta.", opciones:["I have 25 years.","I am 25 years.","I am 25 years old."], correcta:2,
+       exp:"La edad se dice con el verbo <b>to be</b> y la palabra «old»: I am 25 years old."},
+      {q:"Elige la oración correcta.", opciones:["She has a red car.","She has a car red.","She has red a car."], correcta:0,
+       exp:"El adjetivo va delante del sustantivo: <b>a red car</b>."},
+      {q:"Elige la oración correcta.", opciones:["Rains today.","It is raining today.","Is raining today."], correcta:1,
+       exp:"En inglés el sujeto no se puede quitar: hace falta <b>It</b>."},
+      {q:"Elige la oración correcta.", opciones:["I not know anything.","I don't know nothing.","I don't know anything."], correcta:2,
+       exp:"Con una negación basta: don't + <b>anything</b>. No existe la doble negación."},
+      {q:"Elige la oración correcta.", opciones:["The people are friendly.","The people is friendly.","The peoples are friendly."], correcta:0,
+       exp:"<b>People</b> ya es plural, así que lleva «are» y nunca una -s."}
+    ]
+  },
+  lectura: {
+    titulo: "A short story: the wrong bus",
+    texto: [
+      "Last Tuesday I took the wrong bus. I was reading a message on my phone, and I did not look at the number.",
+      "Twenty minutes later, I looked out of the window. I did not know the street, the shops or the people. Suddenly, I understood: this was not my bus.",
+      "I asked a woman next to me: \"Excuse me, does this bus go to the centre?\" She smiled and answered: \"No, it goes to the hospital. But don't worry, you can take the 42 at the next stop.\"",
+      "I got off the bus. It was raining, and I did not have an umbrella. While I was waiting, a man gave me half of his newspaper for my head. We laughed.",
+      "I arrived home one hour late, wet and tired. But now I have a story, and today I am writing it in English. It is my first story in another language."
+    ],
+    glosario: {
+      "wrong":"equivocado","message":"mensaje","suddenly":"de repente","understood":"entendí",
+      "excuse":"disculpe","centre":"centro","worry":"preocuparse","stop":"parada",
+      "umbrella":"paraguas","half":"la mitad","wet":"mojado","laughed":"reímos","language":"idioma"
+    },
+    preguntas: [
+      {q:"Why did the writer take the wrong bus?", opciones:["Because the bus had no number","Because she was reading a message and did not look","Because a woman gave her bad information"], correcta:1,
+       exp:"«I was reading a message on my phone, and I did not look at the number»."},
+      {q:"Where was that bus going?", opciones:["To the centre","To the hospital","To the next city"], correcta:1,
+       exp:"La mujer responde: «No, it goes to the hospital»."},
+      {q:"What did the man give the writer?", opciones:["An umbrella","Money for the bus","Half of his newspaper"], correcta:2,
+       exp:"«a man gave me half of his newspaper for my head», para protegerse de la lluvia."},
+      {q:"What does the writer have now?", opciones:["A story in English","A new umbrella","A friend from the bus"], correcta:0,
+       exp:"«But now I have a story, and today I am writing it in English»."}
+    ]
+  },
+  escritura: {
+    tema: "Una historia corta",
+    instrucciones: "Cuenta en 100 a 150 palabras algo que te pasó: un día que algo salió mal, un encuentro, un viaje. Escribe en <b>pasado</b>, divide el texto en <b>tres o cuatro párrafos</b> y cuida la puntuación: mayúsculas, puntos y comas.",
+    minPalabras: 90,
+    lista: [
+      "Cada oración empieza con mayúscula y termina con punto.",
+      "Escribí tres o cuatro párrafos, uno por momento de la historia.",
+      "Cada oración tiene sujeto, aunque en español no haga falta.",
+      "Puse los adjetivos delante del sustantivo.",
+      "Usé una palabra de tiempo para ordenar: Suddenly, Later, Then.",
+      "Releí el texto buscando los tres errores típicos (edad, people, doble negación)."
+    ],
+    modelo: "Two years ago I lost my keys in the street.\n\nIt was a cold Monday. I left my office at six and I walked to the bus stop. When I arrived home, my hands were empty. The keys were not in my bag or in my pockets.\n\nI walked back slowly and I looked at the ground. Nothing.\n\nSuddenly, a boy from the bakery opened the door and called me: \"Excuse me! Are these yours?\" He had my keys in his hand. A woman found them near the corner and she left them in the bakery.\n\nI wanted to give him some money, but he said no. He only asked for one thing: \"Tell the story to somebody.\"\n\nSo this is the story, and now it is in English."
+  }
+},
+
+/* ===================== DÍA 14 ===================== */
+{
+  dia: 14,
+  titulo: "Repaso de las dos semanas",
+  foco: "Juntar todo y preparar lo que sigue",
+  vocab: [
+    {w:"progress", t:"progreso", e:"I can see my progress now.", et:"Ahora puedo ver mi progreso."},
+    {w:"goal", t:"meta", e:"My goal is one text every week.", et:"Mi meta es un texto cada semana."},
+    {w:"habit", t:"hábito", e:"Twenty minutes a day is a good habit.", et:"Veinte minutos al día es un buen hábito."},
+    {w:"routine", t:"rutina", e:"My routine is simple.", et:"Mi rutina es sencilla."},
+    {w:"to improve", t:"mejorar", e:"My writing has improved.", et:"Mi escritura ha mejorado."},
+    {w:"to review", t:"repasar", e:"I review my notes every Sunday.", et:"Repaso mis apuntes todos los domingos."},
+    {w:"to write down", t:"anotar", e:"I write down every new word.", et:"Anoto cada palabra nueva."},
+    {w:"notebook", t:"cuaderno", e:"My notebook is always in my bag.", et:"Mi cuaderno siempre está en mi bolso."},
+    {w:"level", t:"nivel", e:"My level is basic, but it is real.", et:"Mi nivel es básico, pero es real."},
+    {w:"step", t:"paso", e:"The second step is to speak.", et:"El segundo paso es hablar."},
+    {w:"to keep", t:"mantener / seguir", e:"I will keep studying every morning.", et:"Seguiré estudiando cada mañana."},
+    {w:"little by little", t:"poco a poco", e:"Little by little, it is easier.", et:"Poco a poco, es más fácil."},
+    {w:"confident", t:"seguro de mí mismo", e:"I feel more confident now.", et:"Ahora me siento más seguro."},
+    {w:"afraid", t:"con miedo", e:"I was afraid of mistakes.", et:"Tenía miedo de los errores."},
+    {w:"to understand", t:"entender", e:"I understand more than before.", et:"Entiendo más que antes."},
+    {w:"to speak", t:"hablar (un idioma)", e:"Next month I will start to speak.", et:"El próximo mes empezaré a hablar."},
+    {w:"month", t:"mes", e:"My plan for the next month is clear.", et:"Mi plan para el próximo mes es claro."},
+    {w:"future", t:"futuro", e:"I am not afraid of the future.", et:"No le tengo miedo al futuro."},
+    {w:"useful", t:"útil", e:"This course was useful for me.", et:"Este curso fue útil para mí."},
+    {w:"to thank", t:"agradecer", e:"I want to thank my teacher.", et:"Quiero agradecer a mi profesora."}
+  ],
+  gramatica: {
+    titulo: "Repaso general: las catorce lecciones en cuatro ideas",
+    explicacion: [
+      "<b>Tiempos</b>: presente simple para la rutina (<i>I study every day</i>); presente continuo para ahora (<i>I am studying now</i>); pasado simple para lo terminado con fecha (<i>I studied yesterday</i>); present perfect para experiencias sin fecha (<i>I have studied English before</i>); will y going to para el futuro (<i>I will continue</i>, <i>I am going to travel</i>).",
+      "<b>Cantidades y artículos</b>: a / an con contables en singular, the cuando ya sabemos de qué hablamos, some en afirmativas, any en negativas y preguntas, much con incontables y many con contables.",
+      "<b>Describir y comparar</b>: there is / there are para decir «hay»; adjetivo delante del sustantivo; comparativo con -er than o more … than; superlativo con the …-est o the most …; adverbios de modo con -ly; too (demasiado) y enough (suficiente).",
+      "<b>Escribir</b>: sujeto + verbo + objeto, sujeto siempre presente, mayúscula al empezar, punto al terminar, y conectores (and, but, because, so, however, although) para unir las ideas en párrafos."
+    ],
+    ejemplos: [
+      {en:"I study every morning, I am studying right now, and I have studied for two weeks.", es:"Estudio cada mañana, estoy estudiando ahora mismo, y he estudiado durante dos semanas."},
+      {en:"There weren't many words in my head on day one, but now I know a lot of them.", es:"No había muchas palabras en mi cabeza el primer día, pero ahora conozco muchas."},
+      {en:"This is the most useful habit of my year, so I am going to keep it.", es:"Este es el hábito más útil de mi año, así que lo voy a mantener."}
+    ],
+    ejercicios: [
+      {q:"Right now I ___ this text in English.", opciones:["write","am writing","have written"], correcta:1,
+       exp:"«Right now» pide presente continuo: <b>am writing</b>."},
+      {q:"How ___ books have you read this month?", opciones:["much","many","long"], correcta:1,
+       exp:"«Books» se cuenta, así que se usa <b>many</b>."},
+      {q:"I ___ never been to London, but I will go next year.", opciones:["have","has","am"], correcta:0,
+       exp:"Con I se usa <b>have</b> + participio: I have never been."},
+      {q:"This is ___ day of my course. (el mejor)", opciones:["the better","the most good","the best"], correcta:2,
+       exp:"El superlativo irregular de good es <b>the best</b>."},
+      {q:"Elige la oración correcta.", opciones:["She studies English every day.","She studies every day English.","Every day studies she English."], correcta:0,
+       exp:"Sujeto + verbo + objeto, y el tiempo al final: <b>She studies English every day</b>."}
+    ]
+  },
+  lectura: {
+    titulo: "Two weeks later",
+    texto: [
+      "Fourteen days ago I could not write one sentence in English. Today I am writing my last text of this course, and I am not using a dictionary for the first paragraph.",
+      "In the first week I learned the small things: to be, there is, the present, the past. In the second week I learned to say what is happening now, to ask for food in a shop, to talk about the people I love and about the things I have done.",
+      "I have made many mistakes. I wrote \"I have 30 years\" three times. I forgot the s in \"he works\" more times than that. But my mistakes are smaller now, and I find them alone.",
+      "My plan for the next month is simple: twenty minutes every morning, one short text every week, and my notebook always in my bag.",
+      "I am not a good writer in English yet. But I am a writer, and two weeks ago I was not."
+    ],
+    glosario: {
+      "ago":"hace","sentence":"oración","dictionary":"diccionario","paragraph":"párrafo",
+      "happening":"pasando","mistakes":"errores","forgot":"olvidé","smaller":"más pequeños",
+      "alone":"solo","notebook":"cuaderno","writer":"escritor","yet":"todavía"
+    },
+    preguntas: [
+      {q:"What is the writer not using for the first paragraph?", opciones:["A notebook","A dictionary","A phone"], correcta:1,
+       exp:"«I am not using a dictionary for the first paragraph»."},
+      {q:"What did the writer learn in the second week?", opciones:["The verb to be and the past","To say what is happening now and to talk about experiences","Only new vocabulary"], correcta:1,
+       exp:"La segunda semana: «to say what is happening now… and about the things I have done». El verbo to be fue la primera semana."},
+      {q:"Which mistake did the writer make three times?", opciones:["\"I have 30 years\"","\"He work\"","\"There is many people\""], correcta:0,
+       exp:"«I wrote \"I have 30 years\" three times»: la edad va con to be."},
+      {q:"What is the plan for the next month?", opciones:["To stop for a while","Twenty minutes every morning and one text every week","To travel and practise abroad"], correcta:1,
+       exp:"«twenty minutes every morning, one short text every week, and my notebook always in my bag»."}
+    ]
+  },
+  escritura: {
+    tema: "Mi plan para seguir aprendiendo",
+    instrucciones: "Escribe entre 110 y 160 palabras: qué sabías hace dos semanas, qué aprendiste en cada semana, qué te costó más, qué puedes hacer hoy y cuál es tu plan para el próximo mes. Usa <b>pasado</b>, <b>present perfect</b>, <b>presente</b> y <b>futuro</b> en el mismo texto.",
+    minPalabras: 100,
+    lista: [
+      "Conté en pasado cómo empecé (two weeks ago I was / I could not…).",
+      "Usé el present perfect para lo que he hecho (I have written, I have learned).",
+      "Dije en presente qué puedo hacer hoy (Now I can…).",
+      "Escribí un plan concreto para el próximo mes con will o going to.",
+      "Nombré el error que más repetí y cómo lo corrijo.",
+      "Dividí el texto en párrafos y revisé la puntuación."
+    ],
+    modelo: "Fourteen days ago I started this course. I want to write what changed and what comes next.\n\nIn the first week I learned the base: to be, there is, the present and the past. In the second week I learned to describe what is happening now, to ask for things in a shop and to talk about my experiences.\n\nThe most difficult part was the past of irregular verbs. The easiest part was the vocabulary, because I practised it every morning on the bus.\n\nI have written seven texts and I have read fourteen. Two weeks ago that was impossible for me.\n\nMy plan for the next month is clear: twenty minutes every day, one new text every week, and one film in English on Sundays, with subtitles.\n\nI am slow, but I am not stopping."
+  }
 }
 
 ];
@@ -1112,6 +1769,7 @@ const SECCIONES = [
 ];
 const dia = n => CURSO[n-1];
 const contarPalabras = t => (String(t).trim().match(/[^\s]+/g) || []).length;
+const plural = (n, uno, varios) => n + " " + (n === 1 ? uno : varios);
 function iso(d){ const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4); return z.toISOString().slice(0,10); }
 const hoyISO = () => iso(new Date());
 function masDias(n){ const d=new Date(); d.setDate(d.getDate()+n); return iso(d); }
@@ -1196,6 +1854,11 @@ function primerDiaPendiente(){
 function primerPasoPendiente(d){
   const p = PASOS.find(p => !pasoHecho(d, p.id));
   return p ? p.id : PASOS[0].id;
+}
+function semanas(){
+  const out = [];
+  for (let i = 0; i < CURSO.length; i += 7) out.push(CURSO.slice(i, i + 7));
+  return out;
 }
 function rachaViva(){
   const u = S.racha.ultima;
@@ -1326,23 +1989,27 @@ function pintarInicio(){
   const st = estadisticas();
 
   $("#screen-inicio").innerHTML =
-    '<p class="eyebrow">Tu plan de 7 días</p>' +
-    '<h1 id="t-inicio">' + (todo ? "¡Terminaste los 7 días! 🎉" : "Día " + d + ": " + esc(l.titulo)) + "</h1>" +
+    '<p class="eyebrow">Tu plan de ' + CURSO.length + ' días</p>' +
+    '<h1 id="t-inicio">' + (todo ? "¡Terminaste los " + CURSO.length + " días! 🎉" : "Día " + d + ": " + esc(l.titulo)) + "</h1>" +
     '<p class="muted">' + (todo
       ? "Puedes repasar cualquier día o comparar tu primer texto con el último."
       : esc(l.foco) + ". Hoy tienes 4 pasos: vocabulario, gramática, lectura y escritura.") + "</p>" +
 
     '<div class="card">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.5rem">' +
-        '<b>Progreso de la semana</b>' +
+        '<b>Progreso del plan</b>' +
         '<span class="chip chip-primary">' + hechos + " de " + CURSO.length + " días</span>" +
       "</div>" +
       '<div class="bar"><i style="width:' + Math.round(hechos * 100 / CURSO.length) + '%"></i></div>' +
-      '<div class="week">' + CURSO.map(c =>
+      semanas().map(function(sem, iSem){
+        return (semanas().length > 1
+          ? '<p class="week-label">Semana ' + (iSem+1) + '</p>' : "") +
+        '<div class="week">' + sem.map(c =>
         '<button type="button" class="week-day ' + (diaHecho(c.dia) ? "done" : "") + (c.dia === d && !todo ? " today" : "") +
         '" data-dia="' + c.dia + '" aria-label="Día ' + c.dia + ": " + esc(c.titulo) +
         (diaHecho(c.dia) ? " (completado)" : "") + '"><b>' + c.dia + "</b>" +
-        (diaHecho(c.dia) ? "✓" : "·") + "</button>").join("") + "</div>" +
+        (diaHecho(c.dia) ? "✓" : "·") + "</button>").join("") + "</div>";
+      }).join("") +
     "</div>" +
 
     '<div class="card">' +
@@ -1369,8 +2036,9 @@ function pintarInicio(){
       (todo ? "Repasar el día 7" : (hechosHoy ? "Continuar el día " + d : "Empezar el día " + d)) + "</button>" +
 
     (st.porRepasar || erroresRepaso().length ?
-      '<p class="center small muted" style="margin-top:1rem">Tienes ' + st.porRepasar + ' palabras y ' +
-      erroresRepaso().length + ' ejercicios en <button class="btn btn-sm btn-ghost" type="button" data-nav="repaso">Repaso</button></p>' : "");
+      '<p class="center small muted" style="margin-top:1rem">Tienes ' + plural(st.porRepasar, "palabra", "palabras") +
+      " y " + plural(erroresRepaso().length, "ejercicio", "ejercicios") +
+      ' en <button class="btn btn-sm btn-ghost" type="button" data-nav="repaso">Repaso</button></p>' : "");
 }
 
 /* ============================================================
@@ -1379,19 +2047,23 @@ function pintarInicio(){
 function pintarPlan(){
   $("#screen-plan").innerHTML =
     '<p class="eyebrow">Plan de estudio</p>' +
-    '<h1 id="t-plan">Los 7 días</h1>' +
+    '<h1 id="t-plan">Los ' + CURSO.length + ' días</h1>' +
     '<p class="muted">Puedes abrir cualquier día cuando quieras. Los días que terminaste quedan marcados con un ✓.</p>' +
-    CURSO.map(l => {
+    semanas().map(function(sem, iSem){
+      return (semanas().length > 1
+        ? '<h2 style="margin:1.4rem 0 .7rem">Semana ' + (iSem+1) + ' <span class="small muted">· días ' +
+          sem[0].dia + " a " + sem[sem.length-1].dia + "</span></h2>" : "") +
+      sem.map(l => {
       const hecho = diaHecho(l.dia);
       const n = PASOS.filter(p => pasoHecho(l.dia, p.id)).length;
       return '<button class="day-item ' + (hecho ? "done" : "") + '" type="button" data-dia="' + l.dia + '">' +
         '<span class="num" aria-hidden="true">' + (hecho ? "✓" : l.dia) + "</span>" +
         '<span class="t"><b>Día ' + l.dia + ": " + esc(l.titulo) + "</b>" +
         '<span>' + esc(l.foco) + " · " + (hecho ? "Completado" : n + " de 4 pasos") + "</span></span>" +
-        '<span class="go" aria-hidden="true">›</span></button>';
-    }).join("") +
-    '<p class="small muted center" style="margin-top:1rem">Escribir: ' +
-      CURSO.map(l => esc(l.escritura.tema.toLowerCase())).join(" · ") + "</p>";
+        '<span class="go" aria-hidden="true">›</span>' +
+        '<span class="sr-only">Tema de escritura: ' + esc(l.escritura.tema) + "</span></button>";
+      }).join("");
+    }).join("");
 }
 
 /* ============================================================
@@ -1681,7 +2353,7 @@ function guardarTexto(terminar){
 }
 
 function festejarDia(d){
-  toast("🎉 ¡Día " + d + " completado! Racha: " + rachaViva() + (rachaViva() === 1 ? " día" : " días"));
+  toast("🎉 ¡Día " + d + " completado! Racha: " + plural(rachaViva(), "día", "días"));
 }
 
 /* ============================================================
@@ -1765,7 +2437,10 @@ function responderRepaso(clave, k){
    ============================================================ */
 function pintarProgreso(){
   const st = estadisticas();
-  const t1 = S.textos[1], t7 = S.textos[7];
+  const guardados = Object.keys(S.textos).map(Number).filter(n => dia(n)).sort((a,b) => a-b);
+  const dIni = guardados[0], dFin = guardados[guardados.length-1];
+  const hayPar = guardados.length >= 2;
+  const t1 = hayPar ? S.textos[dIni] : null, t7 = hayPar ? S.textos[dFin] : null;
   let html = '<p class="eyebrow">Progreso</p><h1 id="t-progreso">Tus resultados</h1>' +
     '<div class="card"><div class="stats">' +
       '<div class="stat"><span class="n">' + st.palabras + '</span><span class="l">Palabras que sé</span></div>' +
@@ -1773,17 +2448,19 @@ function pintarProgreso(){
       '<div class="stat"><span class="n">' + st.dias + "/" + CURSO.length + '</span><span class="l">Días completados</span></div>' +
       '<div class="stat"><span class="n">' + st.textos + '</span><span class="l">Textos guardados</span></div>' +
     "</div>" +
-    '<p class="small muted" style="margin:.8rem 0 0">🔥 Racha actual: <b>' + rachaViva() + '</b> · 🔁 Por repasar: <b>' +
-      st.porRepasar + " palabras</b> y <b>" + erroresRepaso().length + " ejercicios</b></p></div>";
+    '<p class="small muted" style="margin:.8rem 0 0">🔥 Racha actual: <b>' + plural(rachaViva(), "día", "días") +
+      '</b> · 🔁 Por repasar: <b>' + plural(st.porRepasar, "palabra", "palabras") +
+      "</b> y <b>" + plural(erroresRepaso().length, "ejercicio", "ejercicios") + "</b></p></div>";
 
   html += '<h2 style="margin-top:1.3rem">Comparar tu escritura</h2>';
   if (t1 && t7) {
-    html += '<p class="muted small">Este es el cambio de la semana: el mismo autor, siete días después.</p>' +
+    html += '<p class="muted small">Este es tu cambio: el mismo autor, ' + (dFin - dIni) +
+      " días después. Se comparan tu primer texto guardado y el último.</p>" +
       '<div class="compare">' +
-        '<div class="card"><p class="eyebrow">Día 1 · ' + esc(dia(1).escritura.tema) + "</p>" +
+        '<div class="card"><p class="eyebrow">Día ' + dIni + " · " + esc(dia(dIni).escritura.tema) + "</p>" +
           '<p class="small muted">' + t1.palabras + " palabras · " + esc(t1.fecha) + "</p>" +
           '<div class="saved-text">' + esc(t1.texto) + "</div></div>" +
-        '<div class="card"><p class="eyebrow">Día 7 · ' + esc(dia(7).escritura.tema) + "</p>" +
+        '<div class="card"><p class="eyebrow">Día ' + dFin + " · " + esc(dia(dFin).escritura.tema) + "</p>" +
           '<p class="small muted">' + t7.palabras + " palabras · " + esc(t7.fecha) + "</p>" +
           '<div class="saved-text">' + esc(t7.texto) + "</div></div>" +
       "</div>" +
@@ -1791,9 +2468,10 @@ function pintarProgreso(){
         (t7.palabras - t1.palabras) + " palabras</b> entre el primer texto y el último.</p>";
   } else {
     html += '<div class="card empty"><span class="big" aria-hidden="true">📝</span>' +
-      "Guarda el texto del <b>día 1</b> y el del <b>día 7</b> para verlos aquí, uno al lado del otro." +
+      "Guarda el texto de <b>dos días distintos</b> y aquí verás el primero y el último, uno al lado del otro." +
       '<p class="small" style="margin-top:.6rem">' +
-        (t1 ? "✓ Día 1 guardado" : "· Falta el día 1") + " · " + (t7 ? "✓ Día 7 guardado" : "· Falta el día 7") + "</p></div>";
+        (guardados.length ? "Llevas 1 texto guardado (día " + guardados[0] + "). Falta al menos uno más."
+                          : "Todavía no has guardado ningún texto.") + "</p></div>";
   }
 
   html += '<h2 style="margin-top:1.4rem">Todos tus textos</h2>';
@@ -1810,7 +2488,7 @@ function pintarProgreso(){
 
   html += '<div class="card" style="margin-top:1.6rem">' +
     '<p class="eyebrow">Zona de reinicio</p>' +
-    '<p class="small muted">Borra todo tu progreso y empieza la semana desde cero. Se pedirá confirmación.</p>' +
+    '<p class="small muted">Borra todo tu progreso y empieza el plan desde cero. Se pedirá confirmación.</p>' +
     '<button class="btn btn-danger btn-block" type="button" data-accion="reiniciar">🗑️ Reiniciar mi progreso</button>' +
     "</div>" +
     '<p class="small muted center" style="margin-top:1rem">' +

@@ -1,7 +1,14 @@
-# Inglés en 7 días — leer y escribir
+# Inglés paso a paso — leer y escribir
 
-Aplicación web para hispanohablantes de nivel básico. Un plan de 7 días con
+Aplicación web para hispanohablantes de nivel básico. Un plan de 14 días con
 vocabulario, gramática, lectura y escritura. Interfaz en español, práctica en inglés.
+
+**Semana 1 (días 1-7):** to be y there is/are · presente simple · pasado simple ·
+will, going to, can, should, must · preguntas, in/on/at y comparativos · conectores · repaso.
+
+**Semana 2 (días 8-14):** presente continuo · contables e incontables (a/an, some/any,
+much/many) · pronombres y posesivos · present perfect · superlativos, adverbios y
+too/enough · orden de las palabras y puntuación · repaso general.
 
 ## Cómo abrirla
 
@@ -17,12 +24,12 @@ pero el progreso se pierde al recargar.
 ## Cómo agregar una lección
 
 Todo el contenido está en el arreglo `CURSO`, dentro de
-`<script id="contenido">`, separado de la lógica. Para añadir el día 8, copia
-el objeto de un día, cámbiale `dia: 8` y reemplaza su contenido:
+`<script id="contenido">`, separado de la lógica. Para añadir el día 15, copia
+el objeto de un día, cámbiale `dia: 15` y reemplaza su contenido:
 
 ```js
 {
-  dia: 8,
+  dia: 15,
   titulo: "…",            // título del día
   foco: "…",              // una línea sobre el objetivo
   vocab: [ {w:"word", t:"traducción", e:"Example sentence.", et:"Traducción del ejemplo."} ],
@@ -47,6 +54,7 @@ el objeto de un día, cámbiale `dia: 8` y reemplaza su contenido:
 ```
 
 No hay que tocar nada más: las pantallas de inicio, plan, repaso y progreso
-leen la longitud de `CURSO` y se ajustan solas. Las claves del `glosario` deben
+leen la longitud de `CURSO` y se ajustan solas. El plan se agrupa en semanas de
+siete días automáticamente, así que un día 15 abriría una «Semana 3». Las claves del `glosario` deben
 ir en minúsculas y ser una sola palabra; la app las busca dentro del texto.
 El paso de escritura se marca como completo al llegar a `minPalabras`.
