@@ -2576,6 +2576,405 @@ const CURSO = [
     ],
     modelo: "Dear Sir or Madam,\n\nI am writing to request a refund for a pair of boots purchased in your shop on 8 October, receipt number 7741.\n\nThe boots were worn for the first time on 15 October and the sole of the right boot separated after two days. On 20 October I returned to the shop and I was told that the matter had to be reported to the manufacturer. I was asked to leave the boots and to wait for a response.\n\nFour weeks have passed. I have telephoned three times and I have sent two emails. On each occasion I was informed that the report had been sent and that somebody would contact me. Nobody has.\n\nAlthough I understand that the decision depends on the manufacturer, the boots have now been in your shop for longer than they were in my house. Despite my calls, I have received no written answer.\n\nI am entitled to a refund under the guarantee, and I have attached a copy of the receipt and a photograph of the sole. I would appreciate it if you could confirm a decision within seven days.\n\nYours faithfully,\nMartín Ospina"
   }
+},
+/* ===================== CIMIENTOS 1 ===================== */
+{
+  dia: 22, ruta: "cimientos",
+  titulo: "Las primeras palabras y el alfabeto",
+  foco: "Saludar, dar las gracias y deletrear tu nombre",
+  vocab: [
+    {w:"yes", t:"sí", e:"Yes, I am here.", et:"Sí, estoy aquí."},
+    {w:"no", t:"no", e:"No, thank you.", et:"No, gracias."},
+    {w:"please", t:"por favor", e:"Water, please.", et:"Agua, por favor."},
+    {w:"thank you", t:"gracias", e:"Thank you very much.", et:"Muchas gracias."},
+    {w:"sorry", t:"perdón / lo siento", e:"Sorry, I am late.", et:"Perdón, llego tarde."},
+    {w:"good", t:"bueno", e:"Good morning.", et:"Buenos días."},
+    {w:"bad", t:"malo", e:"It is not bad.", et:"No está mal."},
+    {w:"man", t:"hombre", e:"He is a good man.", et:"Él es un buen hombre."},
+    {w:"woman", t:"mujer", e:"She is a woman.", et:"Ella es una mujer."},
+    {w:"letter", t:"letra", e:"The first letter is A.", et:"La primera letra es A."}
+  ],
+  gramatica: {
+    titulo: "El alfabeto y los sonidos que no tenemos",
+    explicacion: [
+      "En inglés <b>no se lee como se escribe</b>. Esa es la primera regla, y la más importante: la palabra <i>letter</i> no se lee «letter», sino algo parecido a «léter». No intentes pronunciar letra por letra como en español.",
+      "El alfabeto se usa muchísimo para <b>deletrear</b> nombres por teléfono o en un formulario. Las letras se dicen así, de forma aproximada: <b>A</b> ei, <b>B</b> bi, <b>C</b> si, <b>D</b> di, <b>E</b> i, <b>F</b> ef, <b>G</b> yi, <b>H</b> eich, <b>I</b> ai, <b>J</b> yei, <b>K</b> kei, <b>L</b> el, <b>M</b> em, <b>N</b> en, <b>O</b> ou, <b>P</b> pi, <b>Q</b> kiu, <b>R</b> ar, <b>S</b> es, <b>T</b> ti, <b>U</b> iu, <b>V</b> vi, <b>W</b> dabliu, <b>X</b> ex, <b>Y</b> uai, <b>Z</b> zi.",
+      "Cuatro sonidos que en español no existen y conviene reconocer desde hoy: <b>th</b> (<i>thank</i>), que se hace con la lengua entre los dientes; <b>sh</b> (<i>she</i>), como mandar a callar; <b>h</b> (<i>hello</i>), que sopla y no suena a jota; y la <b>v</b> (<i>very</i>), que se hace con los dientes sobre el labio y no suena como la b.",
+      "Para preguntar cómo se escribe algo: <i>How do you spell it?</i> Y para responder, se dicen las letras una a una."
+    ],
+    ejemplos: [
+      {en:"Hello. My name is Ana. A-N-A.", es:"Hola. Me llamo Ana. A-N-A."},
+      {en:"Thank you very much. — You are welcome.", es:"Muchas gracias. — De nada."},
+      {en:"Sorry, how do you spell your name?", es:"Perdón, ¿cómo se escribe tu nombre?"}
+    ],
+    ejercicios: [
+      {q:"Para dar las gracias se dice…", opciones:["Please","Thank you","Sorry"], correcta:1,
+       exp:"<b>Thank you</b> es gracias. «Please» es por favor."},
+      {q:"Para pedir algo con educación se añade…", opciones:["please","yes","good"], correcta:0,
+       exp:"<b>Please</b> va al final: Water, please."},
+      {q:"¿Qué significa <b>woman</b>?", opciones:["hombre","mujer","niña"], correcta:1,
+       exp:"<b>Woman</b> es mujer; hombre es <i>man</i>."},
+      {q:"La letra <b>H</b> en inglés se dice…", opciones:["hache","eich","ash"], correcta:1,
+       exp:"Se dice <b>eich</b>, y en las palabras sopla: hello."}
+    ]
+  },
+  lectura: {
+    titulo: "Good morning",
+    texto: [
+      "Hello. My name is Ana. I am a woman. I am from Colombia.",
+      "This is Luis. He is a man. He is my friend.",
+      "Luis says: \"Good morning, Ana. How are you?\"",
+      "Ana says: \"I am good, thank you. And you?\"",
+      "Luis says: \"I am good too.\""
+    ],
+    glosario: {
+      "my":"mi","name":"nombre","from":"de (lugar)","this":"este / esta",
+      "friend":"amigo","says":"dice","morning":"mañana","how":"cómo","too":"también",
+      "and":"y","he":"él"
+    },
+    preguntas: [
+      {q:"Who is Ana?", opciones:["A man","A woman","A boy"], correcta:1,
+       exp:"«I am a woman»: Ana es una mujer."},
+      {q:"Where is Ana from?", opciones:["From Colombia","From Spain","From Peru"], correcta:0,
+       exp:"«I am from Colombia»."},
+      {q:"Who is Luis?", opciones:["Her brother","Her friend","Her father"], correcta:1,
+       exp:"«He is my friend»."}
+    ]
+  },
+  escritura: {
+    tema: "Tus primeras palabras",
+    instrucciones: "Escribe tu nombre y deletréalo letra por letra. Después escribe cinco palabras de hoy con su significado en español, una debajo de otra. No necesitas frases largas: esto es solo para empezar a escribir en inglés.",
+    minPalabras: 20,
+    lista: [
+      "Escribí mi nombre y lo deletreé con guiones (A-N-A).",
+      "Escribí cinco palabras en inglés.",
+      "Al lado de cada una puse su significado.",
+      "Revisé que las copié bien, letra por letra.",
+      "Dije si soy a man o a woman."
+    ],
+    modelo: "Hello. My name is Carlos. C-A-R-L-O-S.\n\nI am a man. I am from Colombia.\n\nyes — sí\nno — no\nplease — por favor\nthank you — gracias\nsorry — perdón\n\nGood morning. Thank you."
+  }
+},
+
+/* ===================== CIMIENTOS 2 ===================== */
+{
+  dia: 23, ruta: "cimientos",
+  titulo: "Números, colores y una o varias",
+  foco: "Contar cosas y decir cómo son",
+  vocab: [
+    {w:"number", t:"número", e:"What is your number?", et:"¿Cuál es tu número?"},
+    {w:"one", t:"uno", e:"I have one brother.", et:"Tengo un hermano."},
+    {w:"two", t:"dos", e:"Two coffees, please.", et:"Dos cafés, por favor."},
+    {w:"three", t:"tres", e:"Three red cars.", et:"Tres carros rojos."},
+    {w:"ten", t:"diez", e:"Ten minutes, please.", et:"Diez minutos, por favor."},
+    {w:"red", t:"rojo", e:"The door is red.", et:"La puerta es roja."},
+    {w:"blue", t:"azul", e:"I have a blue bag.", et:"Tengo una bolsa azul."},
+    {w:"black", t:"negro", e:"A black coffee, please.", et:"Un café negro, por favor."},
+    {w:"white", t:"blanco", e:"The wall is white.", et:"La pared es blanca."},
+    {w:"small", t:"pequeño", e:"It is a small house.", et:"Es una casa pequeña."}
+  ],
+  gramatica: {
+    titulo: "El plural, a / an y el orden del adjetivo",
+    explicacion: [
+      "Para decir que hay <b>más de uno</b>, en inglés se añade una <b>-s</b> al final, igual que en español: <i>one car</i> → <i>two car<b>s</b></i>, <i>one letter</i> → <i>three letter<b>s</b></i>. Si la palabra termina en -s, -ch, -sh o -x, se añade <b>-es</b>: <i>bus → buses</i>.",
+      "Para decir <b>un</b> o <b>una</b> se usa <b>a</b>: <i>a man</i>, <i>a car</i>. Pero si la palabra empieza por sonido de vocal (a, e, i, o, u), se usa <b>an</b>: <i>an apple</i>, <i>an hour</i>. Es solo para que suene bien.",
+      "El <b>adjetivo va delante</b> del sustantivo, al revés que en español: se dice <i><b>a red car</b></i>, nunca <i>a car red</i>. Y el adjetivo <b>nunca lleva -s</b>: <i>three red cars</i>, no <i>three reds cars</i>.",
+      "Los números del 1 al 10: one, two, three, four, five, six, seven, eight, nine, ten."
+    ],
+    ejemplos: [
+      {en:"I have two black bags and one blue bag.", es:"Tengo dos bolsas negras y una bolsa azul."},
+      {en:"It is a small house with three doors.", es:"Es una casa pequeña con tres puertas."},
+      {en:"A white car and an old car.", es:"Un carro blanco y un carro viejo."}
+    ],
+    ejercicios: [
+      {q:"Three ___ , please.", opciones:["coffee","coffees","coffeies"], correcta:1,
+       exp:"Más de uno lleva <b>-s</b>: three coffees."},
+      {q:"Elige la forma correcta.", opciones:["a apple","an apple","the apple one"], correcta:1,
+       exp:"«Apple» empieza por sonido de vocal, así que lleva <b>an</b>."},
+      {q:"Elige la oración correcta.", opciones:["I have a car red.","I have a red car.","I have red a car."], correcta:1,
+       exp:"El adjetivo va delante: <b>a red car</b>."},
+      {q:"Two ___ cars.", opciones:["blues","blue","blue's"], correcta:1,
+       exp:"El adjetivo nunca lleva -s: <b>two blue cars</b>."}
+    ]
+  },
+  lectura: {
+    titulo: "My street",
+    texto: [
+      "I live in a small house. The house is white.",
+      "I have two doors: one red door and one blue door.",
+      "In my street there are ten houses. Three houses are white.",
+      "My car is black. It is not a good car, but it is my car.",
+      "My number is one, two, three."
+    ],
+    glosario: {
+      "live":"vivo","street":"calle","houses":"casas","there":"hay (there are)",
+      "are":"son / están","but":"pero","door":"puerta","in":"en","is":"es / está"
+    },
+    preguntas: [
+      {q:"What colour is the house?", opciones:["Red","White","Black"], correcta:1,
+       exp:"«The house is white»."},
+      {q:"How many houses are there in the street?", opciones:["Two","Three","Ten"], correcta:2,
+       exp:"«In my street there are ten houses». Tres de ellas son blancas."},
+      {q:"What does the writer say about the car?", opciones:["It is new","It is not good, but it is his","It is blue"], correcta:1,
+       exp:"«It is not a good car, but it is my car»."}
+    ]
+  },
+  escritura: {
+    tema: "Lo que veo",
+    instrucciones: "Mira a tu alrededor y escribe entre 25 y 40 palabras: cuántas cosas hay y de qué color son. Usa <b>a</b> y <b>an</b>, el <b>plural con -s</b> y pon siempre el adjetivo <b>delante</b> del sustantivo.",
+    minPalabras: 25,
+    lista: [
+      "Usé números del uno al diez.",
+      "Puse -s en las cosas que son más de una.",
+      "Usé a o an delante de las cosas que son una sola.",
+      "Puse el color delante de la cosa: a red door.",
+      "No le puse -s a los adjetivos."
+    ],
+    modelo: "I am in my kitchen. It is a small kitchen.\n\nI have one table and three chairs. The table is white. Two chairs are black and one chair is blue.\n\nThere is a red door and a small window. I have ten cups. I have two bags on the table.\n\nIt is a good kitchen for me."
+  }
+},
+
+/* ===================== CIMIENTOS 3 ===================== */
+{
+  dia: 24, ruta: "cimientos",
+  titulo: "Yo, tú, él: el verbo to be",
+  foco: "Decir quién eres y cómo estás",
+  vocab: [
+    {w:"I", t:"yo", e:"I am Ana.", et:"Yo soy Ana."},
+    {w:"you", t:"tú / usted", e:"You are my friend.", et:"Tú eres mi amigo."},
+    {w:"he", t:"él", e:"He is my brother.", et:"Él es mi hermano."},
+    {w:"she", t:"ella", e:"She is a doctor.", et:"Ella es doctora."},
+    {w:"we", t:"nosotros", e:"We are here.", et:"Nosotros estamos aquí."},
+    {w:"they", t:"ellos / ellas", e:"They are my friends.", et:"Ellos son mis amigos."},
+    {w:"boy", t:"niño", e:"The boy is small.", et:"El niño es pequeño."},
+    {w:"girl", t:"niña", e:"The girl is my daughter.", et:"La niña es mi hija."},
+    {w:"tall", t:"alto", e:"My brother is tall.", et:"Mi hermano es alto."},
+    {w:"young", t:"joven", e:"She is young.", et:"Ella es joven."}
+  ],
+  gramatica: {
+    titulo: "am, is, are: el verbo más usado del inglés",
+    explicacion: [
+      "En español decimos «yo soy» y «yo estoy». En inglés es <b>la misma palabra</b>: el verbo <b>to be</b>. Solo cambia la forma según quién habla: <b>I am</b>, <b>you are</b>, <b>he is</b>, <b>she is</b>, <b>it is</b>, <b>we are</b>, <b>they are</b>.",
+      "Es obligatorio decir quién: en español puedes decir «soy Ana», pero en inglés <b>nunca se quita el I</b>. Se dice <i><b>I am</b> Ana</i>, nunca <i>am Ana</i>.",
+      "Para decir que <b>no</b>, se añade <b>not</b> detrás: <i>I am not tired</i>, <i>she is not here</i>. Y para preguntar, el verbo va primero: <i>Are you tired?</i>, <i>Is she your sister?</i>",
+      "En el día a día se juntan: <i>I am</i> → <b>I'm</b>, <i>you are</i> → <b>you're</b>, <i>he is</i> → <b>he's</b>, <i>is not</i> → <b>isn't</b>. Significan exactamente lo mismo."
+    ],
+    ejemplos: [
+      {en:"I am Carlos. I am a driver. I am not tired.", es:"Yo soy Carlos. Soy conductor. No estoy cansado."},
+      {en:"She is my sister. She is young and she is tall.", es:"Ella es mi hermana. Es joven y es alta."},
+      {en:"Are you from Colombia? — Yes, I am.", es:"¿Eres de Colombia? — Sí, lo soy."}
+    ],
+    ejercicios: [
+      {q:"I ___ a student.", opciones:["am","is","are"], correcta:0,
+       exp:"Con <b>I</b> siempre va <b>am</b>."},
+      {q:"She ___ my sister.", opciones:["am","is","are"], correcta:1,
+       exp:"Con he, she, it va <b>is</b>."},
+      {q:"We ___ here.", opciones:["is","are","am"], correcta:1,
+       exp:"Con we, you, they va <b>are</b>."},
+      {q:"Elige la oración correcta.", opciones:["Am Ana.","I am Ana.","I Ana."], correcta:1,
+       exp:"El sujeto no se puede quitar: <b>I am Ana</b>."}
+    ]
+  },
+  lectura: {
+    titulo: "My family",
+    texto: [
+      "I am Marta. I am thirty years old.",
+      "This is my family. We are four.",
+      "My husband is Pedro. He is tall. He is not young, and I am not young too.",
+      "My daughter is a girl of ten. She is small.",
+      "My son is a boy of seven. He is not tall, but he is fast.",
+      "We are a good family."
+    ],
+    glosario: {
+      "years":"años","old":"de edad","family":"familia","four":"cuatro",
+      "husband":"esposo","daughter":"hija","son":"hijo","fast":"rápido",
+      "of":"de","are":"somos / son","not":"no"
+    },
+    preguntas: [
+      {q:"How many people are in the family?", opciones:["Three","Four","Ten"], correcta:1,
+       exp:"«We are four»."},
+      {q:"Who is tall?", opciones:["Marta","Pedro","The boy"], correcta:1,
+       exp:"«My husband is Pedro. He is tall»."},
+      {q:"How old is the girl?", opciones:["Seven","Ten","Thirty"], correcta:1,
+       exp:"«My daughter is a girl of ten»."}
+    ]
+  },
+  escritura: {
+    tema: "Quién soy",
+    instrucciones: "Escribe entre 30 y 45 palabras sobre ti y sobre dos personas de tu familia. Usa <b>I am</b>, <b>he is</b>, <b>she is</b> y <b>we are</b>, y escribe también una frase con <b>not</b>.",
+    minPalabras: 30,
+    lista: [
+      "Empecé cada frase con el sujeto: I, he, she, we, they.",
+      "Usé am con I, is con he y she, are con we y they.",
+      "Escribí una frase negativa con not.",
+      "Dije mi nombre y mi edad.",
+      "Hablé de dos personas de mi familia."
+    ],
+    modelo: "I am Luis. I am forty years old. I am from Medellín.\n\nThis is my family. We are three.\n\nMy wife is Rosa. She is young. She is not tall.\n\nMy son is a boy of twelve. He is tall and he is fast.\n\nWe are a small family, but we are good."
+  }
+},
+
+/* ===================== CIMIENTOS 4 ===================== */
+{
+  dia: 25, ruta: "cimientos",
+  titulo: "Los días y las primeras preguntas",
+  foco: "Preguntar y responder lo básico",
+  vocab: [
+    {w:"Monday", t:"lunes", e:"I work on Monday.", et:"Trabajo el lunes."},
+    {w:"Friday", t:"viernes", e:"Friday is a good day.", et:"El viernes es un buen día."},
+    {w:"Sunday", t:"domingo", e:"On Sunday I am at home.", et:"El domingo estoy en casa."},
+    {w:"today", t:"hoy", e:"Today is Monday.", et:"Hoy es lunes."},
+    {w:"hour", t:"hora", e:"One hour, please.", et:"Una hora, por favor."},
+    {w:"question", t:"pregunta", e:"I have a question.", et:"Tengo una pregunta."},
+    {w:"how", t:"cómo", e:"How are you?", et:"¿Cómo estás?"},
+    {w:"year", t:"año", e:"I am thirty years old.", et:"Tengo treinta años."},
+    {w:"from", t:"de (lugar)", e:"I am from Cali.", et:"Soy de Cali."},
+    {w:"to live", t:"vivir", e:"I live in a small town.", et:"Vivo en un pueblo pequeño."}
+  ],
+  gramatica: {
+    titulo: "Las cuatro preguntas que más vas a oír",
+    explicacion: [
+      "Hay cuatro preguntas que te van a hacer siempre, y conviene saberlas de memoria, enteras:<br><b>What is your name?</b> (¿cómo te llamas?) → <i>My name is Ana.</i><br><b>Where are you from?</b> (¿de dónde eres?) → <i>I am from Colombia.</i><br><b>How old are you?</b> (¿cuántos años tienes?) → <i>I am thirty years old.</i><br><b>How are you?</b> (¿cómo estás?) → <i>I am good, thank you.</i>",
+      "Fíjate en una cosa importante: la edad se dice con <b>to be</b>, no con tener. Se dice <i>I <b>am</b> thirty years old</i>. Decir <i>I have thirty years</i> es el error más común y se nota mucho.",
+      "Los días de la semana son: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday. Siempre se escriben con <b>mayúscula</b>, aunque vayan en medio de la frase. Y van con <b>on</b>: <i>on Monday</i>.",
+      "Para responder corto a una pregunta de sí o no: <i>Are you from Perú? — <b>Yes, I am</b> / <b>No, I am not</b>.</i>"
+    ],
+    ejemplos: [
+      {en:"What is your name? — My name is Carlos.", es:"¿Cómo te llamas? — Me llamo Carlos."},
+      {en:"How old are you? — I am twenty-five years old.", es:"¿Cuántos años tienes? — Tengo veinticinco años."},
+      {en:"I work on Monday, but on Sunday I am at home.", es:"Trabajo el lunes, pero el domingo estoy en casa."}
+    ],
+    ejercicios: [
+      {q:"___ is your name?", opciones:["How","What","Where"], correcta:1,
+       exp:"Es una fórmula fija: <b>What is your name?</b>"},
+      {q:"Elige la forma correcta de decir tu edad.", opciones:["I have 30 years.","I am 30 years old.","I am 30 years."], correcta:1,
+       exp:"La edad va con el verbo to be: <b>I am 30 years old</b>."},
+      {q:"I work ___ Monday.", opciones:["in","on","at"], correcta:1,
+       exp:"Con los días se usa <b>on</b>: on Monday."},
+      {q:"___ are you from?", opciones:["Where","How","What"], correcta:0,
+       exp:"Para el lugar: <b>Where are you from?</b>"}
+    ]
+  },
+  lectura: {
+    titulo: "A new neighbour",
+    texto: [
+      "\"Good morning. I am your new neighbour.\"",
+      "\"Hello! What is your name?\"",
+      "\"My name is Sara.\"",
+      "\"Where are you from, Sara?\"",
+      "\"I am from Perú. And you?\"",
+      "\"I am from here. How old are you?\"",
+      "\"I am twenty-two years old. I live in number ten, with my sister.\"",
+      "\"Welcome. On Sunday we are at home. Coffee?\"",
+      "\"Yes, please. Thank you!\""
+    ],
+    glosario: {
+      "neighbour":"vecina","welcome":"bienvenida","coffee":"café","sister":"hermana",
+      "here":"aquí","with":"con","twenty":"veinte","new":"nueva","your":"tu"
+    },
+    preguntas: [
+      {q:"Where is Sara from?", opciones:["From here","From Perú","From Colombia"], correcta:1,
+       exp:"«I am from Perú»."},
+      {q:"How old is Sara?", opciones:["Ten","Twenty-two","Thirty"], correcta:1,
+       exp:"«I am twenty-two years old»."},
+      {q:"Who does Sara live with?", opciones:["Alone","With her sister","With her mother"], correcta:1,
+       exp:"«I live in number ten, with my sister»."}
+    ]
+  },
+  escritura: {
+    tema: "Responde las cuatro preguntas",
+    instrucciones: "Escribe entre 30 y 50 palabras respondiendo a las cuatro preguntas: cómo te llamas, de dónde eres, cuántos años tienes y cómo estás. Después di qué haces el lunes y qué haces el domingo.",
+    minPalabras: 30,
+    lista: [
+      "Respondí a las cuatro preguntas, cada una en su frase.",
+      "Dije mi edad con I am … years old, no con have.",
+      "Escribí los días con mayúscula.",
+      "Usé on delante de los días.",
+      "Revisé que todas las frases tienen sujeto."
+    ],
+    modelo: "My name is Daniela. I am from Bogotá, but I live in Chía.\n\nI am twenty-eight years old. Today I am good, thank you.\n\nOn Monday I work. I am in the office at eight. On Friday I work too, but only for five hours.\n\nOn Sunday I am at home with my family. Sunday is my good day."
+  }
+},
+
+/* ===================== CIMIENTOS 5 ===================== */
+{
+  dia: 26, ruta: "cimientos",
+  titulo: "Tus primeras frases completas",
+  foco: "Unir sujeto, verbo y objeto",
+  vocab: [
+    {w:"to have", t:"tener", e:"I have two sisters.", et:"Tengo dos hermanas."},
+    {w:"to want", t:"querer", e:"I want a coffee.", et:"Quiero un café."},
+    {w:"to like", t:"gustar", e:"I like my job.", et:"Me gusta mi trabajo."},
+    {w:"to eat", t:"comer", e:"We eat at one.", et:"Comemos a la una."},
+    {w:"to drink", t:"beber / tomar", e:"I drink water.", et:"Tomo agua."},
+    {w:"to read", t:"leer", e:"I read in English.", et:"Leo en inglés."},
+    {w:"to write", t:"escribir", e:"I write my name.", et:"Escribo mi nombre."},
+    {w:"here", t:"aquí", e:"My family is here.", et:"Mi familia está aquí."},
+    {w:"with", t:"con", e:"I live with my mother.", et:"Vivo con mi madre."},
+    {w:"a lot", t:"mucho", e:"I work a lot.", et:"Trabajo mucho."}
+  ],
+  gramatica: {
+    titulo: "Sujeto, verbo y objeto: el orden no se mueve",
+    explicacion: [
+      "Una frase en inglés se arma casi siempre igual: <b>quién + qué hace + qué cosa</b>. <i><b>I</b> (quién) <b>drink</b> (qué hace) <b>water</b> (qué cosa).</i> En español movemos las palabras con libertad; en inglés ese orden <b>no se mueve</b>.",
+      "El tiempo y el lugar van <b>al final</b>, o al principio, pero nunca entre el verbo y la cosa: se dice <i>I read books <b>every day</b></i> o <i><b>Every day</b> I read books</i>, pero nunca <i>I read every day books</i>.",
+      "Para decir que <b>no</b> haces algo se usa <b>don't</b> delante del verbo: <i>I <b>don't</b> drink coffee</i>, <i>They <b>don't</b> work on Sunday</i>. Con he y she se usa <b>doesn't</b>: <i>He <b>doesn't</b> eat meat</i>.",
+      "Dos palabras para unir: <b>and</b> (y) y <b>but</b> (pero). <i>I read and I write.</i> <i>I want a coffee, but I don't have money.</i>"
+    ],
+    ejemplos: [
+      {en:"I have two sisters and I live with my mother.", es:"Tengo dos hermanas y vivo con mi madre."},
+      {en:"I like my job, but I work a lot.", es:"Me gusta mi trabajo, pero trabajo mucho."},
+      {en:"I don't drink coffee. I drink water every day.", es:"No tomo café. Tomo agua todos los días."}
+    ],
+    ejercicios: [
+      {q:"Elige la oración correcta.", opciones:["I drink every day water.","I drink water every day.","Water I drink every day."], correcta:1,
+       exp:"Primero qué bebes y al final cuándo: <b>I drink water every day</b>."},
+      {q:"I ___ drink coffee.", opciones:["no","don't","not"], correcta:1,
+       exp:"Para negar un verbo normal se usa <b>don't</b> delante."},
+      {q:"I want a coffee, ___ I don't have money.", opciones:["and","but","with"], correcta:1,
+       exp:"Las dos ideas se oponen, así que van unidas con <b>but</b>."},
+      {q:"He ___ eat meat.", opciones:["don't","doesn't","not"], correcta:1,
+       exp:"Con he, she, it la negación es <b>doesn't</b>."}
+    ]
+  },
+  lectura: {
+    titulo: "My day in ten lines",
+    texto: [
+      "My name is Jorge. I live here, in a small town.",
+      "I have a wife and two sons. We live with my mother.",
+      "I work a lot. I don't work on Sunday.",
+      "In the morning I drink water, and I eat bread with coffee.",
+      "I like my job, but I want more hours at home.",
+      "Today I read in English. I don't read fast, but I read.",
+      "I write my first lines today. This is my family, this is my day."
+    ],
+    glosario: {
+      "town":"pueblo","wife":"esposa","sons":"hijos","work":"trabajo (verbo)",
+      "morning":"mañana","bread":"pan","job":"trabajo","more":"más",
+      "fast":"rápido","first":"primeras","lines":"líneas","this":"este"
+    },
+    preguntas: [
+      {q:"Who does Jorge live with?", opciones:["Alone","With his wife, two sons and his mother","With his brother"], correcta:1,
+       exp:"«I have a wife and two sons. We live with my mother»."},
+      {q:"When does he not work?", opciones:["On Sunday","On Monday","In the morning"], correcta:0,
+       exp:"«I don't work on Sunday»."},
+      {q:"What does he say about reading in English?", opciones:["He reads fast","He doesn't read fast, but he reads","He doesn't read"], correcta:1,
+       exp:"«I don't read fast, but I read»."}
+    ]
+  },
+  escritura: {
+    tema: "Mi día en diez líneas",
+    instrucciones: "Escribe entre 35 y 60 palabras sobre tu día: quién eres, con quién vives, qué haces, qué te gusta y qué no haces. Usa el orden <b>sujeto + verbo + objeto</b>, une frases con <b>and</b> y <b>but</b>, y escribe una frase con <b>don't</b>.",
+    minPalabras: 35,
+    lista: [
+      "Cada frase tiene sujeto, verbo y, si hace falta, el objeto.",
+      "El tiempo y el lugar los puse al principio o al final.",
+      "Uní dos frases con and y dos con but.",
+      "Escribí una frase negativa con don't.",
+      "Usé por lo menos cinco palabras nuevas de hoy."
+    ],
+    modelo: "My name is Elena. I live here, in Cali.\n\nI have one daughter. We live with my sister.\n\nI work a lot, but I like my job. I don't work on Sunday.\n\nIn the morning I drink coffee and I eat bread. At one I eat with my daughter.\n\nI want to read in English. Today I write my first lines. It is not easy, but I am here."
+  }
 }
 
 ];
@@ -2724,11 +3123,17 @@ const EXAMEN_FINAL_PREGUNTAS = 30;
 const dia = n => CURSO[n-1];
 /* Rutas: los días 1-14 son la base; los que lleven ruta:"avanzado" van aparte. */
 const RUTAS = {
-  base:     { nombre:"Ruta base",     desc:"De cero a leer y escribir solo" },
-  avanzado: { nombre:"Ruta avanzada", desc:"Nivel B1: estructuras y textos largos" }
+  cimientos: { nombre:"Ruta de cimientos", desc:"Desde cero: alfabeto, números y primeras frases" },
+  base:      { nombre:"Ruta base",         desc:"De cero a leer y escribir solo" },
+  avanzado:  { nombre:"Ruta avanzada",     desc:"Nivel B1: estructuras y textos largos" }
 };
+/* Al terminar una ruta se ofrece la siguiente. */
+const SIGUIENTE_RUTA = { cimientos:"base", base:"avanzado", avanzado:null };
 const rutaDe = l => (l && l.ruta) || "base";
-const rutaActual = () => (S.nivel === "avanzado" && diasDeRuta("avanzado").length ? "avanzado" : "base");
+const rutaActual = () => {
+  const r = RUTAS[S.nivel] ? S.nivel : "base";
+  return diasDeRuta(r).length ? r : "base";
+};
 const diasDeRuta = r => CURSO.filter(l => rutaDe(l) === r);
 const misDias = () => diasDeRuta(rutaActual());
 const totalDias = () => misDias().length;
@@ -3404,7 +3809,7 @@ function terminarPrueba(){
   const total = res.length * 5;
   S.nivel = nivel;
   S.pruebaVista = true;
-  if (nivel === "avanzado") vista.dia = diasDeRuta("avanzado")[0].dia;
+  if (nivel !== "base" && diasDeRuta(nivel).length) vista.dia = diasDeRuta(nivel)[0].dia;
   S.prueba = {
     fecha: new Date().toLocaleDateString("es"),
     aciertos: aciertos, total: total, nivel: nivel, temas: temas,
@@ -3425,8 +3830,8 @@ function etiquetaDia(d){
   const l = dia(d);
   if (!l) return "Día " + d;
   if (rutaDe(l) === "base") return "Día " + d;
-  const n = diasDeRuta(rutaDe(l)).findIndex(x => x.dia === d) + 1;
-  return "Avanzado · Día " + n;
+  const corto = rutaDe(l) === "avanzado" ? "Avanzado" : "Cimientos";
+  return corto + " · Día " + numeroEnRuta(d);
 }
 const diaDominado = d => !!(S.prueba && S.prueba.diasFirmes && S.prueba.diasFirmes.indexOf(d) >= 0);
 
@@ -3579,6 +3984,7 @@ function pintarInicio(){
   const pendiente = primerPasoPendiente(d);
   const hechosHoy = PASOS_DIA.filter(p => pasoHecho(d, p.id)).length;
   const dExamen = diaExamenPendiente();
+  const sig = SIGUIENTE_RUTA[rutaActual()];
   const st = estadisticas();
 
   $("#screen-inicio").innerHTML =
@@ -3626,15 +4032,16 @@ function pintarInicio(){
         "</div>").join("") +
     "</div>") +
 
-    (todo && rutaActual() === "base" && diasDeRuta("avanzado").length ?
+    (todo && sig && diasDeRuta(sig).length ?
       '<div class="card" style="border-color:var(--accent)">' +
         '<p class="eyebrow">Lo que sigue</p>' +
-        '<p style="margin-bottom:.7rem"><b>' + ico("medalla") + " Ruta avanzada</b><br>" +
-        '<span class="small muted">' + plural(diasDeRuta("avanzado").length, "día", "días") +
-        " de nivel B1: condicionales, pasiva, estilo indirecto, phrasal verbs y textos largos. " +
-        "Pide 25 palabras por sesión y el examen se aprueba con el 85 %.</span></p>" +
-        '<button class="btn btn-primary btn-block" type="button" data-accion="cambiar-ruta" data-r="avanzado">' +
-        "Empezar la ruta avanzada</button></div>" : "") +
+        '<p style="margin-bottom:.7rem"><b>' + ico("medalla") + " " + esc(RUTAS[sig].nombre) + "</b><br>" +
+        '<span class="small muted">' + plural(diasDeRuta(sig).length, "día", "días") + ". " +
+        esc(RUTAS[sig].desc) + "." +
+        (sig === "avanzado" ? " Pide 25 palabras por sesión y el examen se aprueba con el 85 %." : "") +
+        "</span></p>" +
+        '<button class="btn btn-primary btn-block" type="button" data-accion="cambiar-ruta" data-r="' + sig + '">' +
+        "Empezar la " + esc(RUTAS[sig].nombre.toLowerCase()) + "</button></div>" : "") +
 
     (todo && !finalAprobado() ?
       '<div class="card" style="border-color:var(--primary)">' +
@@ -3697,7 +4104,8 @@ function pintarPlan(){
       '<p class="small muted">' + esc(RUTAS[r].desc) + " · " + plural(dias.length, "día", "días") + "</p>" +
       (mia ? "" :
         '<button class="btn btn-ghost btn-sm" type="button" data-accion="cambiar-ruta" data-r="' + r + '">' +
-        (r === "avanzado" ? "Pasar a esta ruta (exige más)" : "Volver a esta ruta") + "</button>") +
+        (r === "avanzado" ? "Pasar a esta ruta (exige más)"
+         : r === "cimientos" ? "Empezar por aquí" : "Seguir esta ruta") + "</button>") +
       "</div>";
 
     const sems = semanasDe(dias);
@@ -4860,13 +5268,12 @@ document.addEventListener("click", function(ev){
       break;
     case "cerrar-glosa": { const c = $("#glossbox"); if (c) c.hidden = true; break; }
     case "cambiar-ruta": {
-      const r = t.dataset.r;
-      S.nivel = (r === "avanzado") ? "avanzado" : (S.nivel === "avanzado" ? "base" : S.nivel || "base");
+      const r = RUTAS[t.dataset.r] ? t.dataset.r : "base";
+      S.nivel = r;
       guardar();
       vista.dia = primerDiaPendiente();
       pintarPlan();
-      toast(r === "avanzado" ? "Ruta avanzada activada: más palabras por sesión y examen más exigente."
-                             : "De vuelta a la ruta base.");
+      toast("Ahora sigues la " + RUTAS[r].nombre.toLowerCase() + ".");
       break;
     }
     case "prueba-abrir":   empezarPrueba(); break;

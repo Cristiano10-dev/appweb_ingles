@@ -58,16 +58,24 @@ marca los días que ya controla y recomienda por dónde empezar. Según el nivel
 cambian las tarjetas por sesión (10, 20 o 25), el listón del examen (60, 70 u
 85 %) y el mínimo al escribir.
 
-Hay dos rutas, y el plan las muestra las dos:
+Hay tres rutas, y el plan las muestra todas:
 
+- **Ruta de cimientos**, 5 días para quien no sabe nada: el alfabeto y los
+  sonidos que no existen en español, números y colores, el verbo to be, los días
+  y las cuatro preguntas que siempre te harán, y las primeras frases completas.
+  10 palabras por día, lecturas de 47 a 81 palabras y textos de 20 a 35.
 - **Ruta base**, 14 días, de cero a escribir solo.
 - **Ruta avanzada**, 7 días de nivel B1: present perfect frente a pasado simple,
   futuros y primer condicional, condicionales 2 y 3, voz pasiva, estilo
   indirecto, phrasal verbs y registro formal. 25 palabras por día, lecturas de
   250 a 290 palabras y cinco preguntas de comprensión.
 
-Para añadir días a una ruta, pon `ruta: "avanzado"` en el objeto del día; sin
-ese campo el día pertenece a la base.
+Al terminar una ruta se ofrece la siguiente.
+
+Para añadir días a una ruta, pon `ruta: "cimientos"` o `ruta: "avanzado"` en el
+objeto del día; sin ese campo el día pertenece a la base. El número de `dia` debe
+seguir la posición en el arreglo, así que los días nuevos se añaden al final
+aunque su ruta vaya primero en el plan.
 
 ## Entrada con cuenta
 
