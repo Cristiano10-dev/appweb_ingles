@@ -2362,7 +2362,8 @@ function tarjetaCuenta(){
   }
 
   return '<div class="card"><p class="eyebrow">Tu cuenta</p>' +
-    '<p style="margin-bottom:.3rem"><b>' + esc(sesion.email) + '</b> <span class="chip chip-ok">conectado</span></p>' +
+    '<p style="margin-bottom:.3rem;overflow-wrap:anywhere"><b>' + esc(sesion.email) +
+    '</b> <span class="chip chip-ok">conectado</span></p>' +
     '<p class="small muted">Última copia en la nube: ' + esc(fechaCorta(sesion.guardadoEn)) +
     ". Se guarda sola cada vez que estudias.</p>" + aviso +
     '<div class="btn-row">' +
