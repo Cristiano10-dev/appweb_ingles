@@ -11,52 +11,54 @@
    1. TOKENS DE DISEÑO
    ============================================================ */
 :root{
-  --bg:#f4f6f9;
-  --bg-elev:#ffffff;
-  --bg-soft:#eef1f6;
-  --text:#101822;
-  --text-soft:#4d5869;
-  --line:#d8dee8;
-  --line-strong:#b9c2d0;
-  --primary:#1a4fd6;
-  --primary-ink:#ffffff;
-  --primary-soft:#e4ebfd;
-  --ok:#0f7a4a;
-  --ok-soft:#dff3e8;
-  --bad:#b3261e;
-  --bad-soft:#fdeaea;
-  --warn:#8a5a00;
-  --warn-soft:#fdf1da;
-  --accent:#6b3fc0;
-  --accent-soft:#efe8fc;
-  --shadow:0 1px 2px rgba(16,24,34,.07), 0 6px 18px rgba(16,24,34,.07);
-  --shadow-sm:0 1px 2px rgba(16,24,34,.08);
-  --r-s:10px; --r-m:14px; --r-l:20px; --r-pill:999px;
+  /* Papel cálido, tinta casi negra y un solo acento sobrio. */
+  --bg:#FBFAF8;
+  --bg-elev:#FFFFFF;
+  --bg-soft:#F3F1EC;
+  --text:#191917;
+  --text-soft:#6B6660;
+  --line:#E7E3DB;
+  --line-strong:#D2CCC1;
+  --primary:#1B1B19;
+  --primary-ink:#FDFCFA;
+  --primary-soft:#EDEAE3;
+  --ok:#15674E;
+  --ok-soft:#E8F1EE;
+  --bad:#99302B;
+  --bad-soft:#F9ECEA;
+  --warn:#845212;
+  --warn-soft:#F8F0E1;
+  --accent:#3F3D7A;
+  --accent-soft:#ECEBF5;
+  --shadow:0 1px 2px rgba(25,25,23,.05), 0 10px 30px -14px rgba(25,25,23,.22);
+  --shadow-sm:0 1px 2px rgba(25,25,23,.06);
+  --r-s:9px; --r-m:13px; --r-l:18px; --r-pill:999px;
   --ff:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --ff-read:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --ff-display:ui-serif,Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;
+  --ff-read:ui-serif,Georgia,"Iowan Old Style","Times New Roman",serif;
   --maxw:760px;
 }
 html[data-theme="dark"]{
-  --bg:#0e141b;
-  --bg-elev:#18212c;
-  --bg-soft:#212c3a;
-  --text:#e9eef5;
-  --text-soft:#a7b4c6;
-  --line:#2c3847;
-  --line-strong:#43536a;
-  --primary:#8fb0ff;
-  --primary-ink:#0b1220;
-  --primary-soft:#1e2b45;
-  --ok:#5fd39a;
-  --ok-soft:#142c22;
-  --bad:#ff9b94;
-  --bad-soft:#3a1d1c;
-  --warn:#ffcb6b;
-  --warn-soft:#352a12;
-  --accent:#c4a7ff;
-  --accent-soft:#2a2140;
-  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
-  --shadow-sm:0 1px 2px rgba(0,0,0,.45);
+  --bg:#0B0B0C;
+  --bg-elev:#141416;
+  --bg-soft:#1C1C20;
+  --text:#F2F0EC;
+  --text-soft:#A6A19A;
+  --line:#2A2A2E;
+  --line-strong:#3E3E44;
+  --primary:#F2F0EC;
+  --primary-ink:#141416;
+  --primary-soft:#242428;
+  --ok:#62C3A4;
+  --ok-soft:#13251F;
+  --bad:#EE9A93;
+  --bad-soft:#2C1A18;
+  --warn:#E2B469;
+  --warn-soft:#2A2114;
+  --accent:#ABA8EA;
+  --accent-soft:#1E1D2E;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 14px 34px -16px rgba(0,0,0,.75);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.55);
 }
 
 /* ============================================================
@@ -74,10 +76,11 @@ body{
   -webkit-font-smoothing:antialiased;
   padding-bottom:calc(76px + env(safe-area-inset-bottom));
 }
-h1,h2,h3,h4{line-height:1.25;margin:0 0 .5rem}
-h1{font-size:1.5rem;letter-spacing:-.01em}
-h2{font-size:1.25rem}
-h3{font-size:1.06rem}
+h1,h2,h3,h4{line-height:1.22;margin:0 0 .5rem}
+h1{font-family:var(--ff-display);font-size:1.75rem;font-weight:600;letter-spacing:-.018em}
+h2{font-family:var(--ff-display);font-size:1.3rem;font-weight:600;letter-spacing:-.012em}
+h2 .small,h2 .muted{font-family:var(--ff)}
+h3{font-size:1.05rem}
 p{margin:0 0 .85rem}
 ul,ol{margin:0 0 .85rem;padding-left:1.2rem}
 li{margin-bottom:.3rem}
@@ -104,11 +107,13 @@ h1[tabindex="-1"]:focus{outline:none}
   display:flex;align-items:center;gap:.6rem;
   padding:.6rem .9rem;
 }
-.brand{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:1rem;margin-right:auto}
+.brand{display:flex;align-items:center;gap:.55rem;font-family:var(--ff-display);
+  font-weight:600;font-size:1.05rem;letter-spacing:-.01em;margin-right:auto}
 .brand-mark{
   width:30px;height:30px;border-radius:9px;flex:none;
   background:var(--primary);color:var(--primary-ink);
-  display:grid;place-items:center;font-size:.8rem;font-weight:800;
+  display:grid;place-items:center;font-size:.82rem;font-weight:600;
+  font-family:var(--ff-display);letter-spacing:.02em;
 }
 .icon-btn{
   background:var(--bg-soft);border:1px solid var(--line);
@@ -134,7 +139,7 @@ main{max-width:var(--maxw);margin:0 auto;padding:1rem .9rem 2rem}
   font-size:.72rem;font-weight:600;color:var(--text-soft);
   min-height:52px;
 }
-.nav-btn .ico{font-size:1.15rem;line-height:1}
+.nav-btn .ic{width:1.35rem;height:1.35rem}
 .nav-btn[aria-current="page"]{color:var(--primary);background:var(--primary-soft)}
 .nav-btn:hover{color:var(--text)}
 
@@ -151,9 +156,9 @@ main{max-width:var(--maxw);margin:0 auto;padding:1rem .9rem 2rem}
   display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
   background:var(--bg-soft);color:var(--text);
   border:1px solid var(--line-strong);
-  border-radius:var(--r-pill);
+  border-radius:var(--r-m);
   padding:.7rem 1.15rem;min-height:48px;
-  font-weight:650;cursor:pointer;text-align:center;
+  font-weight:600;cursor:pointer;text-align:center;letter-spacing:-.005em;
   transition:transform .08s ease, filter .12s ease;
 }
 .btn:active{transform:scale(.98)}
@@ -180,11 +185,17 @@ html[data-theme="dark"] .btn:hover{filter:brightness(1.12)}
 .chip-primary{background:var(--primary-soft);color:var(--primary);border-color:transparent}
 .chip-accent{background:var(--accent-soft);color:var(--accent);border-color:transparent}
 
+.ic{
+  width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:-.19em;
+  fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
+}
+.ic-g{width:1.5em;height:1.5em;stroke-width:1.45}
+.ic-xl{width:2.4em;height:2.4em;stroke-width:1.25}
 .muted{color:var(--text-soft)}
 .small{font-size:.88rem}
 .center{text-align:center}
 .stack>*+*{margin-top:.8rem}
-.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-soft);margin-bottom:.25rem}
+.eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-soft);margin-bottom:.4rem}
 
 /* Barra de progreso */
 .bar{height:10px;background:var(--bg-soft);border-radius:var(--r-pill);overflow:hidden;border:1px solid var(--line)}
@@ -199,8 +210,10 @@ html[data-theme="dark"] .btn:hover{filter:brightness(1.12)}
   border:1px solid var(--line);background:var(--bg-soft);
   border-radius:var(--r-m);padding:.5rem .2rem;text-align:center;
   font-size:.72rem;font-weight:700;color:var(--text-soft);cursor:pointer;
+  min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
 }
-.week-day b{display:block;font-size:1rem;color:var(--text)}
+.week-day .ic{width:.85rem;height:.85rem;stroke-width:2.4}
+.week-day b{display:block;font-size:1rem;color:var(--text);font-family:var(--ff-display);font-weight:600}
 .week-day.done{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
 .week-day.done b{color:var(--ok)}
 .week-day.today{border-color:var(--primary);border-width:2px}
@@ -208,7 +221,7 @@ html[data-theme="dark"] .btn:hover{filter:brightness(1.12)}
 /* Estadísticas */
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
 .stat{background:var(--bg-soft);border-radius:var(--r-m);padding:.75rem;border:1px solid var(--line)}
-.stat .n{font-size:1.6rem;font-weight:800;line-height:1.1;display:block}
+.stat .n{font-family:var(--ff-display);font-size:1.7rem;font-weight:600;line-height:1.1;display:block;letter-spacing:-.02em}
 .stat .l{font-size:.8rem;color:var(--text-soft);font-weight:600}
 
 /* Lista del plan */
@@ -231,19 +244,20 @@ html[data-theme="dark"] .btn:hover{filter:brightness(1.12)}
 /* Pasos de la lección */
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:.3rem;margin-bottom:1rem}
 .step-btn{
+  position:relative;
   background:var(--bg-elev);border:1px solid var(--line);
   border-radius:var(--r-m);padding:.5rem .2rem;cursor:pointer;
   font-size:.69rem;font-weight:700;color:var(--text-soft);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   min-height:58px;line-height:1.15;text-align:center;overflow-wrap:anywhere;
 }
-.step-btn.step-examen{border-style:dashed}
-.step-btn.step-examen.done,.step-btn.step-examen[aria-selected="true"]{border-style:solid}
-.step-btn .ico{font-size:1.1rem;line-height:1}
+.step-btn.step-examen{background:var(--bg-soft)}
+.step-btn.step-examen[aria-selected="true"]{background:var(--primary)}
+.step-btn .ic{width:1.3rem;height:1.3rem}
 .step-btn[aria-selected="true"]{background:var(--primary);color:var(--primary-ink);border-color:transparent}
 .step-btn.done{border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
-.step-btn.done .ico::after{content:" ✓";font-size:.75rem;color:var(--ok)}
-.step-btn[aria-selected="true"].done .ico::after{color:var(--primary-ink)}
+.step-btn .visto{position:absolute;top:6px;right:6px;width:.85rem;height:.85rem;color:var(--ok);stroke-width:2.6}
+.step-btn[aria-selected="true"] .visto{color:var(--primary-ink)}
 
 /* Tarjeta de vocabulario */
 .flash{
@@ -251,7 +265,7 @@ html[data-theme="dark"] .btn:hover{filter:brightness(1.12)}
   padding:1.5rem 1.1rem;text-align:center;box-shadow:var(--shadow);
   min-height:230px;display:flex;flex-direction:column;justify-content:center;gap:.6rem;
 }
-.flash .word{font-size:2rem;font-weight:800;letter-spacing:-.02em;word-break:break-word}
+.flash .word{font-family:var(--ff-display);font-size:2.1rem;font-weight:600;letter-spacing:-.022em;word-break:break-word}
 .flash .tr{font-size:1.2rem;color:var(--primary);font-weight:700}
 .flash .ex{font-family:var(--ff-read);font-size:1.05rem;color:var(--text-soft);font-style:italic}
 .flash .ex-tr{font-size:.9rem;color:var(--text-soft)}
@@ -275,7 +289,7 @@ html[data-theme="dark"] .btn:hover{filter:brightness(1.12)}
 .opt.is-sel{background:var(--primary-soft);border-color:var(--primary);color:var(--primary);font-weight:700}
 .nota{
   display:inline-flex;align-items:baseline;justify-content:center;gap:.1rem;
-  font-size:3rem;font-weight:800;line-height:1;
+  font-family:var(--ff-display);font-size:3rem;font-weight:600;line-height:1;letter-spacing:-.03em;
   padding:1rem 1.6rem;border-radius:var(--r-l);
 }
 .nota span{font-size:1.3rem;font-weight:700;opacity:.75}
@@ -387,6 +401,23 @@ textarea:focus{border-color:var(--primary)}
 .compare{display:grid;gap:.8rem}
 @media(min-width:700px){.compare{grid-template-columns:1fr 1fr}}
 
+/* Portada de acceso */
+body.sin-sesion{padding-bottom:0}
+body.sin-sesion .nav{display:none}
+body.sin-sesion .brand{visibility:hidden}
+.acceso{max-width:420px;margin:0 auto;padding:1.4rem 0 2.5rem}
+.acceso-cab{text-align:center;margin-bottom:1.6rem}
+.acceso-cab h1{font-size:2rem;margin:.9rem 0 .5rem}
+.acceso-cab p{margin:0 auto;max-width:34ch}
+.brand-mark.grande{width:54px;height:54px;border-radius:16px;font-size:1.35rem;margin:0 auto}
+.acceso-caja{box-shadow:var(--shadow)}
+.acceso-puntos{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;gap:.75rem}
+.acceso-puntos li{display:flex;gap:.7rem;align-items:flex-start;font-size:.95rem;color:var(--text-soft)}
+.acceso-puntos .ic{margin-top:.15rem;color:var(--text)}
+.btn-plano{background:none;border:0;min-height:40px;color:var(--text-soft);
+  text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.btn-plano:hover{color:var(--text)}
+
 /* Aviso */
 .notice{
   background:var(--warn-soft);color:var(--warn);
@@ -423,7 +454,7 @@ dialog::backdrop{background:rgba(5,10,18,.55)}
     background:none;border:0;padding:0;gap:.15rem;
   }
   .nav-btn{flex-direction:row;gap:.4rem;font-size:.9rem;min-height:42px;padding:.45rem .8rem}
-  .nav-btn .ico{font-size:1rem}
+  .nav-btn .ic{width:1.15rem;height:1.15rem}
   .topbar-in{padding:.65rem 1rem}
   main{padding:1.6rem 1rem 3rem}
   .stats{grid-template-columns:repeat(4,1fr)}
@@ -448,9 +479,9 @@ dialog::backdrop{background:rgba(5,10,18,.55)}
 
 <header class="topbar">
   <div class="topbar-in">
-    <div class="brand"><span class="brand-mark" aria-hidden="true">EN</span><span>Inglés <span class="full">paso a paso</span></span></div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true">en</span><span>Inglés <span class="full">paso a paso</span></span></div>
     <nav class="nav" aria-label="Secciones principales" id="nav"></nav>
-    <button type="button" class="icon-btn" id="themeBtn" aria-label="Cambiar a modo oscuro"><span aria-hidden="true">🌙</span></button>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Cambiar a modo oscuro"></button>
   </div>
 </header>
 
@@ -462,6 +493,7 @@ dialog::backdrop{background:rgba(5,10,18,.55)}
   <section class="screen" id="screen-repaso" aria-labelledby="t-repaso" tabindex="-1" hidden></section>
   <section class="screen" id="screen-progreso" aria-labelledby="t-progreso" tabindex="-1" hidden></section>
   <section class="screen" id="screen-final" aria-labelledby="t-final" tabindex="-1" hidden></section>
+  <section class="screen" id="screen-acceso" aria-labelledby="t-acceso" tabindex="-1" hidden></section>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -469,7 +501,7 @@ dialog::backdrop{background:rgba(5,10,18,.55)}
 <dialog id="confirmDlg" aria-labelledby="cd-title">
   <h2 id="cd-title" style="margin-top:0">¿Reiniciar todo el progreso?</h2>
   <p class="muted small">Se borrarán las palabras aprendidas, los ejercicios, los días completados y los textos que escribiste. Esta acción no se puede deshacer.</p>
-  <p class="muted small" id="cdNube" hidden>⚠️ También se borrará tu copia en la nube, así que desaparecerá de tus otros dispositivos.</p>
+  <p class="muted small" id="cdNube" hidden>También se borrará tu copia en la nube, así que desaparecerá de tus otros dispositivos.</p>
   <div class="btn-row">
     <button type="button" class="btn btn-ghost" id="cdCancel" autofocus>Cancelar</button>
     <button type="button" class="btn btn-danger" id="cdOk">Sí, borrar todo</button>
@@ -1813,16 +1845,53 @@ const CURSO = [
 (function(){
 "use strict";
 
+/* ---------- iconos (SVG propios, sin emojis ni librerías) ----------
+   Trazo de 24x24 que hereda el color del texto. */
+const ICONOS = {
+  inicio:    '<path d="M3 10.3 12 3l9 7.3"/><path d="M5.6 9.2V20a1 1 0 0 0 1 1H10v-5.2h4V21h3.4a1 1 0 0 0 1-1V9.2"/>',
+  plan:      '<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10.5h18"/>',
+  leccion:   '<path d="M4 19.2V5.1A2.6 2.6 0 0 1 6.6 2.5H20v16H6.6a2.6 2.6 0 0 0 0 5.2H20"/>',
+  repaso:    '<path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 3.5v6h-6"/>',
+  progreso:  '<path d="M4 3v16.5a1.5 1.5 0 0 0 1.5 1.5H21"/><path d="m8 15 3.5-4 3 2.6L20 7"/>',
+  vocab:     '<path d="m12 2.8 9 4.6-9 4.6-9-4.6Z"/><path d="m3.4 12.2 8.6 4.4 8.6-4.4"/><path d="m3.4 16.8 8.6 4.4 8.6-4.4"/>',
+  gramatica: '<path d="m3 6.2 1.6 1.6L7.4 5"/><path d="M11 6.4h10"/><path d="m3 12.7 1.6 1.6 2.8-2.8"/><path d="M11 12.9h10"/><path d="m3 19.2 1.6 1.6 2.8-2.8"/><path d="M11 19.4h10"/>',
+  lectura:   '<path d="M2.5 4h5.3a4 4 0 0 1 4 4v12.5a3 3 0 0 0-3-2.6H2.5Z"/><path d="M21.5 4h-5.3a4 4 0 0 0-4 4v12.5a3 3 0 0 1 3-2.6h6.3Z"/>',
+  escritura: '<path d="M11.5 20.5H21"/><path d="M16.2 3.4a2.1 2.1 0 0 1 3 3L7.6 18 3.5 19.2l1.2-4.1Z"/>',
+  examen:    '<path d="m22 9.6-10-4.8-10 4.8 10 4.8Z"/><path d="M6.4 12v4.6c0 1.3 2.5 2.4 5.6 2.4s5.6-1.1 5.6-2.4V12"/><path d="M21.4 9.9v5"/>',
+  check:     '<path d="m5 12.8 4.4 4.3L19 7.6"/>',
+  equis:     '<path d="M6.2 6.2 17.8 17.8M17.8 6.2 6.2 17.8"/>',
+  flecha:    '<path d="m9.5 5.5 6.6 6.5-6.6 6.5"/>',
+  racha:     '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5Z"/>',
+  subir:     '<path d="M12 20.5V12"/><path d="m8.4 15.2 3.6-3.5 3.6 3.5"/><path d="M19.5 17.2A4.6 4.6 0 0 0 17.6 8.6h-1.2A7.4 7.4 0 1 0 4.3 15.6"/>',
+  bajar:     '<path d="M12 11.6v8.5"/><path d="m8.4 16.6 3.6 3.5 3.6-3.5"/><path d="M19.5 17.2A4.6 4.6 0 0 0 17.6 8.6h-1.2A7.4 7.4 0 1 0 4.3 15.6"/>',
+  salir:     '<path d="M9.5 20.5H5.5a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2h4"/><path d="m16 16.5 4.5-4.5L16 7.5"/><path d="M20.5 12h-11"/>',
+  borrar:    '<path d="M3.5 6.2h17"/><path d="M8.6 6.2V4.4a1.4 1.4 0 0 1 1.4-1.4h4a1.4 1.4 0 0 1 1.4 1.4v1.8"/><path d="M18.4 6.2v13.4a2 2 0 0 1-2 2H7.6a2 2 0 0 1-2-2V6.2"/><path d="M10.2 11v6M13.8 11v6"/>',
+  aviso:     '<path d="m10.3 4-8 13.8A2 2 0 0 0 4 20.8h16a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0Z"/><path d="M12 9.4v4.2"/><path d="M12 17.2h.01"/>',
+  sol:       '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/>',
+  luna:      '<path d="M20.8 13.4A8.6 8.6 0 1 1 10.6 3.2a6.7 6.7 0 0 0 10.2 10.2Z"/>',
+  brillo:    '<path d="m12 3.2 1.9 5 5.1 1.9-5.1 1.9L12 17l-1.9-5-5.1-1.9 5.1-1.9Z"/><path d="m18.6 15.4.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/>',
+  diana:     '<circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1"/>',
+  texto:     '<path d="M14 2.8H6.6a2 2 0 0 0-2 2v14.4a2 2 0 0 0 2 2h10.8a2 2 0 0 0 2-2V8.4Z"/><path d="M14 2.8v5.6h5.4"/><path d="M8.4 13.4h7.2M8.4 17h4.8"/>',
+  medalla:   '<circle cx="12" cy="8.4" r="5.6"/><path d="m8.6 13.4-1.3 7.2 4.7-2.7 4.7 2.7-1.3-7.2"/>',
+  candado:   '<rect x="4" y="10.6" width="16" height="10.4" rx="2"/><path d="M8 10.6V7.4a4 4 0 0 1 8 0v3.2"/>',
+  correo:    '<rect x="2.8" y="4.8" width="18.4" height="14.4" rx="2.4"/><path d="m3.4 7.6 8.6 5.6 8.6-5.6"/>',
+  mundo:     '<circle cx="12" cy="12" r="9"/><path d="M3.2 10.5h17.6M3.2 14.5h17.6"/><path d="M12 3a15 15 0 0 1 0 18A15 15 0 0 1 12 3Z"/>'
+};
+function ico(nombre, clase){
+  return '<svg class="ic' + (clase ? " " + clase : "") + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    (ICONOS[nombre] || "") + "</svg>";
+}
+
 /* ---------- utilidades ---------- */
 const $  = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.prototype.slice.call(r.querySelectorAll(s));
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const PASOS = [
-  {id:"vocab",    ico:"🃏", nombre:"Vocabulario", corto:"Vocab."},
-  {id:"gramatica",ico:"🧩", nombre:"Gramática", corto:"Gramát."},
-  {id:"lectura",  ico:"📖", nombre:"Lectura"},
-  {id:"escritura",ico:"✍️", nombre:"Escritura"},
-  {id:"examen",   ico:"🎓", nombre:"Examen"}
+  {id:"vocab",    ico:"vocab",     nombre:"Vocabulario", corto:"Vocab."},
+  {id:"gramatica",ico:"gramatica", nombre:"Gramática", corto:"Gramát."},
+  {id:"lectura",  ico:"lectura",   nombre:"Lectura"},
+  {id:"escritura",ico:"escritura", nombre:"Escritura"},
+  {id:"examen",   ico:"examen",    nombre:"Examen"}
 ];
 /* Los cuatro pasos de contenido: son los que marcan el día como completado.
    El examen es un quinto paso aparte, con su propia nota. */
@@ -1830,13 +1899,13 @@ const PASOS_DIA = PASOS.filter(p => p.id !== "examen");
 const EXAMEN_PREGUNTAS = 12;
 const EXAMEN_APROBADO = 0.7;
 const SECCIONES = [
-  {id:"inicio",   ico:"🏠", nombre:"Inicio"},
-  {id:"plan",     ico:"🗓️", nombre:"Plan"},
-  {id:"leccion",  ico:"📘", nombre:"Lección"},
-  {id:"repaso",   ico:"🔁", nombre:"Repaso"},
-  {id:"progreso", ico:"📈", nombre:"Progreso"}
+  {id:"inicio",   ico:"inicio",   nombre:"Inicio"},
+  {id:"plan",     ico:"plan",     nombre:"Plan"},
+  {id:"leccion",  ico:"leccion",  nombre:"Lección"},
+  {id:"repaso",   ico:"repaso",   nombre:"Repaso"},
+  {id:"progreso", ico:"progreso", nombre:"Progreso"}
 ];
-const PANTALLAS = SECCIONES.map(s => s.id).concat(["final"]);
+const PANTALLAS = SECCIONES.map(s => s.id).concat(["final", "acceso"]);
 const EXAMEN_FINAL_PREGUNTAS = 30;
 const dia = n => CURSO[n-1];
 const contarPalabras = t => (String(t).trim().match(/[^\s]+/g) || []).length;
@@ -1878,8 +1947,8 @@ function avisoAlmacenamiento(lleno){
   const n = $("#storageNotice");
   n.hidden = false;
   n.innerHTML = lleno
-    ? "⚠️ <b>No se pudo guardar.</b> El almacenamiento del navegador está lleno o bloqueado. Puedes seguir estudiando, pero el progreso de esta sesión se perderá al recargar. Copia tus textos antes de cerrar."
-    : "⚠️ <b>Este navegador no permite guardar el progreso</b> (modo privado o cookies bloqueadas). La app funciona igual, pero al recargar la página empezarás de nuevo.";
+    ? "<b>No se pudo guardar.</b> El almacenamiento del navegador está lleno o bloqueado. Puedes seguir estudiando, pero el progreso de esta sesión se perderá al recargar. Copia tus textos antes de cerrar."
+    : "<b>Este navegador no permite guardar el progreso</b> (modo privado o cookies bloqueadas). La app funciona igual, pero al recargar la página empezarás de nuevo.";
 }
 
 /* ---------- estado ---------- */
@@ -2035,7 +2104,7 @@ function aplicarTema(){
   const t = S.tema || sistema;
   document.documentElement.setAttribute("data-theme", t);
   const b = $("#themeBtn");
-  b.innerHTML = '<span aria-hidden="true">' + (t === "dark" ? "☀️" : "🌙") + "</span>";
+  b.innerHTML = ico(t === "dark" ? "sol" : "luna", "ic-g");
   b.setAttribute("aria-label", t === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
 }
 $("#themeBtn").addEventListener("click", () => {
@@ -2175,6 +2244,12 @@ async function entrar(email, pass){
   });
   guardarSesionDe(d, false);
   await sincronizarAlEntrar();
+  tras_entrar();
+}
+function tras_entrar(){
+  nube.email = "";
+  vista.dia = primerDiaPendiente();
+  ir("inicio", {});
 }
 async function registrar(email, pass){
   const d = await apiNube("/auth/v1/signup", { method: "POST", body: { email: email, password: pass } });
@@ -2182,6 +2257,7 @@ async function registrar(email, pass){
     guardarSesionDe(d, false);
     await sincronizarAlEntrar();
     nube.mensaje = "Cuenta creada. Tu progreso ya se guarda en la nube.";
+    tras_entrar();
   } else {
     nube.mensaje = "Cuenta creada. Te enviamos un correo de confirmación: ábrelo y luego entra aquí.";
   }
@@ -2190,6 +2266,7 @@ async function salir(){
   try { await apiNube("/auth/v1/logout", { method: "POST", conSesion: true, body: {} }); } catch(e){}
   escribirSesion(null);
   nube.conflicto = null;
+  ir("acceso", {});
 }
 async function recuperar(email){
   await apiNube("/auth/v1/recover", { method: "POST", body: { email: email } });
@@ -2299,7 +2376,7 @@ async function borrarEnNube(){
    y si el registro está abierto. Se piden una vez y el texto se adapta. */
 let ajustesPedidos = false;
 async function pedirAjustesNube(){
-  if (ajustesPedidos || !nubeActiva() || sesion) return;
+  if (ajustesPedidos || !nubeActiva() || (sesion && vista.seccion !== "acceso")) return;
   ajustesPedidos = true;
   try {
     const d = await apiNube("/auth/v1/settings");
@@ -2335,7 +2412,8 @@ function tarjetaCuenta(){
         : "Usa un correo real: el servidor te pedirá confirmarlo.</p>") +
       aviso +
       '<div class="campo"><label for="nbEmail">Correo</label>' +
-        '<input id="nbEmail" type="email" inputmode="email" autocomplete="email" placeholder="tucorreo@ejemplo.com"></div>' +
+        '<input id="nbEmail" type="email" inputmode="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" value="' +
+          esc(nube.email || "") + '"></div>' +
       '<div class="campo"><label for="nbPass">Contraseña</label>' +
         '<input id="nbPass" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres"></div>' +
       '<div class="btn-row">' +
@@ -2367,13 +2445,16 @@ function tarjetaCuenta(){
     '<p class="small muted">Última copia en la nube: ' + esc(fechaCorta(sesion.guardadoEn)) +
     ". Se guarda sola cada vez que estudias.</p>" + aviso +
     '<div class="btn-row">' +
-      '<button class="btn btn-ok" type="button" data-accion="nube-subir"' + (nube.ocupado ? " disabled" : "") + ">⬆️ Guardar ahora</button>" +
-      '<button class="btn btn-ghost" type="button" data-accion="nube-bajar"' + (nube.ocupado ? " disabled" : "") + ">⬇️ Traer de la nube</button>" +
+      '<button class="btn btn-ok" type="button" data-accion="nube-subir"' + (nube.ocupado ? " disabled" : "") + ">" +
+        ico("subir") + " Guardar ahora</button>" +
+      '<button class="btn btn-ghost" type="button" data-accion="nube-bajar"' + (nube.ocupado ? " disabled" : "") + ">" +
+        ico("bajar") + " Traer de la nube</button>" +
     "</div>" +
     '<button class="btn btn-ghost btn-sm btn-block" style="margin-top:.6rem" type="button" data-accion="nube-salir">Cerrar sesión</button>' +
     "</div>";
 }
 function refrescarCuenta(){
+  if (vista.seccion === "acceso") { pintarAcceso(); return; }
   const z = $("#zonaCuenta");
   if (z) z.innerHTML = tarjetaCuenta();
   else if (vista.seccion === "progreso") pintarProgreso();
@@ -2386,11 +2467,16 @@ function pintarNav(){
   $("#nav").innerHTML = SECCIONES.map(s =>
     '<button class="nav-btn" type="button" data-nav="' + s.id + '"' +
     (vista.seccion === s.id ? ' aria-current="page"' : "") + '>' +
-    '<span class="ico" aria-hidden="true">' + s.ico + '</span>' + s.nombre + "</button>"
+    ico(s.ico, "ic-g") + "<span>" + s.nombre + "</span></button>"
   ).join("");
 }
+/* Sin sesión no se entra: la app queda detrás de la portada. */
+function requiereAcceso(){ return nubeActiva() && !sesion; }
+
 function ir(seccion, opciones){
   opciones = opciones || {};
+  if (requiereAcceso() && seccion !== "acceso") seccion = "acceso";
+  document.body.classList.toggle("sin-sesion", seccion === "acceso");
   if (seccion === "leccion") {
     vista.dia = opciones.dia || vista.dia || 1;
     vista.paso = opciones.paso || primerPasoPendiente(vista.dia);
@@ -2406,7 +2492,61 @@ function ir(seccion, opciones){
 }
 function pintar(){
   ({inicio:pintarInicio, plan:pintarPlan, leccion:pintarLeccion, repaso:pintarRepaso,
-    progreso:pintarProgreso, final:pintarFinal})[vista.seccion]();
+    progreso:pintarProgreso, final:pintarFinal, acceso:pintarAcceso})[vista.seccion]();
+}
+
+/* ============================================================
+   PANTALLA: ACCESO (portada con inicio de sesión)
+   ============================================================ */
+function pintarAcceso(){
+  const n = nube;
+  const aviso = n.mensaje
+    ? '<div class="feedback ' + (n.error ? "bad" : "ok") + '" role="status" aria-live="polite"><b>' +
+      (n.error ? "No se pudo" : "Listo") + "</b>" + esc(n.mensaje) + "</div>"
+    : '<div role="status" aria-live="polite" class="sr-only"></div>';
+
+  const puntos = [
+    ["plan", plural(CURSO.length, "día de lecciones", "días de lecciones") + ", de cero a escribir solo"],
+    ["vocab", CURSO.reduce((a,l) => a + l.vocab.length, 0) + " palabras con ejemplo y traducción"],
+    ["examen", "Exámenes por día, repaso y examen final"]
+  ];
+
+  $("#screen-acceso").innerHTML =
+    '<div class="acceso">' +
+      '<div class="acceso-cab">' +
+        '<span class="brand-mark grande" aria-hidden="true">en</span>' +
+        '<h1 id="t-acceso">Inglés paso a paso</h1>' +
+        '<p class="muted">Aprende a leer y escribir en inglés con un plan diario. ' +
+        "Para empezar, entra con tu cuenta.</p>" +
+      "</div>" +
+
+      '<div class="card acceso-caja">' +
+        aviso +
+        '<div class="campo"><label for="nbEmail">Correo</label>' +
+          '<input id="nbEmail" type="email" inputmode="email" autocomplete="email" ' +
+          'autocapitalize="off" spellcheck="false" placeholder="tucorreo@ejemplo.com" value="' +
+          esc(nube.email || "") + '"></div>' +
+        '<div class="campo"><label for="nbPass">Contraseña</label>' +
+          '<input id="nbPass" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres"></div>' +
+        '<button class="btn btn-primary btn-block" type="button" data-accion="nube-entrar"' +
+          (n.ocupado ? " disabled" : "") + ">" + (n.ocupado ? "Un momento…" : "Entrar") + "</button>" +
+        (n.registroAbierto === false ? "" :
+          '<button class="btn btn-ghost btn-block" style="margin-top:.6rem" type="button" data-accion="nube-registrar"' +
+          (n.ocupado ? " disabled" : "") + ">Crear una cuenta</button>") +
+        '<button class="btn btn-plano btn-block" style="margin-top:.5rem" type="button" data-accion="nube-recuperar">' +
+          "He olvidado mi contraseña</button>" +
+      "</div>" +
+
+      '<ul class="acceso-puntos">' + puntos.map(x =>
+        "<li>" + ico(x[0]) + "<span>" + esc(x[1]) + "</span></li>").join("") + "</ul>" +
+
+      '<p class="small muted center" style="margin-top:1.2rem">' +
+        (n.autoconfirm === true
+          ? "Al crear la cuenta entras al momento."
+          : "Usa un correo real: el servidor te pedirá confirmarlo.") +
+        " Tu progreso queda guardado en tu cuenta y te sigue en cualquier dispositivo.</p>" +
+    "</div>";
+  pedirAjustesNube();
 }
 
 /* ============================================================
@@ -2425,7 +2565,7 @@ function pintarInicio(){
 
   $("#screen-inicio").innerHTML =
     '<p class="eyebrow">Tu plan de ' + CURSO.length + ' días</p>' +
-    '<h1 id="t-inicio">' + (todo ? "¡Terminaste los " + CURSO.length + " días! 🎉" : "Día " + d + ": " + esc(l.titulo)) + "</h1>" +
+    '<h1 id="t-inicio">' + (todo ? "¡Terminaste los " + CURSO.length + " días!" : "Día " + d + ": " + esc(l.titulo)) + "</h1>" +
     '<p class="muted">' + (todo
       ? "Puedes repasar cualquier día o comparar tu primer texto con el último."
       : esc(l.foco) + ". Hoy tienes 4 pasos: vocabulario, gramática, lectura y escritura.") + "</p>" +
@@ -2443,14 +2583,14 @@ function pintarInicio(){
         '<button type="button" class="week-day ' + (diaHecho(c.dia) ? "done" : "") + (c.dia === d && !todo ? " today" : "") +
         '" data-dia="' + c.dia + '" aria-label="Día ' + c.dia + ": " + esc(c.titulo) +
         (diaHecho(c.dia) ? " (completado)" : "") + '"><b>' + c.dia + "</b>" +
-        (diaHecho(c.dia) ? "✓" : "·") + "</button>").join("") + "</div>";
+        (diaHecho(c.dia) ? ico("check") : "") + "</button>").join("") + "</div>";
       }).join("") +
     "</div>" +
 
     '<div class="card">' +
       '<div class="stats" style="grid-template-columns:repeat(2,1fr)">' +
-        '<div class="stat"><span class="n">' + rachaViva() + '</span><span class="l">🔥 Días seguidos</span></div>' +
-        '<div class="stat"><span class="n">' + st.palabras + '</span><span class="l">🃏 Palabras que sé</span></div>' +
+        '<div class="stat"><span class="n">' + rachaViva() + '</span><span class="l">' + ico("racha") + ' Días seguidos</span></div>' +
+        '<div class="stat"><span class="n">' + st.palabras + '</span><span class="l">' + ico("vocab") + ' Palabras que sé</span></div>' +
       "</div>" +
     "</div>" +
 
@@ -2460,22 +2600,22 @@ function pintarInicio(){
       '<p class="small muted" style="margin-bottom:.7rem">' + hechosHoy + ' de 4 pasos listos · unos 30 minutos por paso</p>' +
       PASOS_DIA.map(p =>
         '<div style="display:flex;align-items:center;gap:.6rem;padding:.35rem 0">' +
-          '<span aria-hidden="true" style="font-size:1.1rem">' + p.ico + "</span>" +
+          ico(p.ico, "ic-g") +
           '<span style="flex:1">' + p.nombre + "</span>" +
           '<span class="chip ' + (pasoHecho(d, p.id) ? "chip-ok" : "") + '">' +
-            (pasoHecho(d, p.id) ? "✓ Listo" : (p.id === pendiente ? "Siguiente" : "Pendiente")) + "</span>" +
+            (pasoHecho(d, p.id) ? ico("check") + " Listo" : (p.id === pendiente ? "Siguiente" : "Pendiente")) + "</span>" +
         "</div>").join("") +
     "</div>") +
 
     (todo && !finalAprobado() ?
       '<div class="card" style="border-color:var(--primary)">' +
         '<p class="eyebrow">Último paso</p>' +
-        '<p style="margin-bottom:.7rem"><b>🎓 Examen final</b><br>' +
+        '<p style="margin-bottom:.7rem"><b>' + ico("examen") + " Examen final</b><br>" +
         '<span class="small muted">' + EXAMEN_FINAL_PREGUNTAS + " preguntas de los " + CURSO.length +
         " días" + (S.examenFinal ? ". Mejor nota: <b>" + S.examenFinal.mejor + " de " +
           S.examenFinal.total + "</b>" : "") + ".</span></p>" +
         '<button class="btn btn-primary btn-block" type="button" data-accion="final-abrir">' +
-        (S.examenFinal ? "Repetir el examen final" : "Hacer el examen final") + "</button></div>" : "") +
+        ico("examen") + (S.examenFinal ? " Repetir el examen final" : " Hacer el examen final") + "</button></div>" : "") +
 
     (dExamen ?
       '<div class="card">' +
@@ -2486,7 +2626,7 @@ function pintarInicio(){
         (examenDe(dExamen) ? ". Mejor nota hasta ahora: <b>" + examenDe(dExamen).mejor +
           " de " + examenDe(dExamen).total + "</b>" : "") + ".</span></p>" +
         '<button class="btn btn-ok btn-block" type="button" data-accion="ir-examen" data-examen-dia="' + dExamen + '">' +
-        (examenDe(dExamen) ? "🎓 Repetir el examen del día " : "🎓 Hacer el examen del día ") + dExamen + "</button>" +
+        ico("examen") + (examenDe(dExamen) ? " Repetir el examen del día " : " Hacer el examen del día ") + dExamen + "</button>" +
       "</div>" : "") +
 
     (todo && !dExamen ? "" :
@@ -2507,7 +2647,7 @@ function pintarPlan(){
   $("#screen-plan").innerHTML =
     '<p class="eyebrow">Plan de estudio</p>' +
     '<h1 id="t-plan">Los ' + CURSO.length + ' días</h1>' +
-    '<p class="muted">Puedes abrir cualquier día cuando quieras. Los días que terminaste quedan marcados con un ✓.</p>' +
+    '<p class="muted">Puedes abrir cualquier día cuando quieras. Los días que terminaste quedan marcados.</p>' +
     semanas().map(function(sem, iSem){
       return (semanas().length > 1
         ? '<h2 class="semana-h" style="margin:1.4rem 0 .7rem">Semana ' + (iSem+1) + ' <span class="small muted">· días ' +
@@ -2516,14 +2656,14 @@ function pintarPlan(){
       const hecho = diaHecho(l.dia);
       const n = PASOS_DIA.filter(p => pasoHecho(l.dia, p.id)).length;
       return '<button class="day-item ' + (hecho ? "done" : "") + '" type="button" data-dia="' + l.dia + '">' +
-        '<span class="num" aria-hidden="true">' + (hecho ? "✓" : l.dia) + "</span>" +
+        '<span class="num" aria-hidden="true">' + (hecho ? ico("check") : l.dia) + "</span>" +
         '<span class="t"><b>Día ' + l.dia + ": " + esc(l.titulo) + "</b>" +
         '<span>' + esc(l.foco) + " · " + (hecho ? "Completado" : n + " de 4 pasos") +
         (examenDe(l.dia)
-          ? " · " + (examenAprobado(l.dia) ? "🎓 examen " : "examen ") +
+          ? " · " + (examenAprobado(l.dia) ? "examen aprobado " : "examen ") +
             examenDe(l.dia).mejor + "/" + examenDe(l.dia).total
           : "") + "</span></span>" +
-        '<span class="go" aria-hidden="true">›</span>' +
+        '<span class="go">' + ico("flecha") + "</span>" +
         '<span class="sr-only">Tema de escritura: ' + esc(l.escritura.tema) + "</span></button>";
       }).join("");
     }).join("") +
@@ -2534,12 +2674,12 @@ function tarjetaExamenFinal(){
   const listo = diasHechos() === CURSO.length;
   return '<div class="card" style="margin-top:1.6rem;border-color:var(--primary)">' +
     '<p class="eyebrow">Al terminar el plan</p>' +
-    "<h2>🎓 Examen final</h2>" +
+    "<h2>" + ico("examen") + " Examen final</h2>" +
     "<p>" + EXAMEN_FINAL_PREGUNTAS + " preguntas de los " + CURSO.length +
       " días, mezcladas: vocabulario, frases para completar y gramática.</p>" +
     (f
       ? '<p class="small"><span class="chip ' + (f.aprobado ? "chip-ok" : "") + '">' +
-        (f.aprobado ? "🎓 Aprobado" : "Sin aprobar") + "</span> Mejor nota: <b>" +
+        (f.aprobado ? ico("check") + " Aprobado" : "Sin aprobar") + "</span> Mejor nota: <b>" +
         f.mejor + " de " + f.total + "</b> · " + plural(f.intentos, "intento", "intentos") + "</p>"
       : '<p class="small muted">' + (listo
           ? "Ya terminaste los " + CURSO.length + " días: es tu momento."
@@ -2570,7 +2710,8 @@ function pintarLeccion(){
         (p.id === "examen" ? " step-examen" : "") + '" type="button" role="tab" ' +
         'aria-selected="' + (vista.paso === p.id ? "true" : "false") + '" data-paso="' + p.id +
         '" aria-label="Paso: ' + p.nombre + '">' +
-        '<span class="ico" aria-hidden="true">' + p.ico + "</span>" + (p.corto || p.nombre) + "</button>").join("") +
+        ico(p.ico, "ic-g") + "<span>" + (p.corto || p.nombre) + "</span>" +
+        (pasoHecho(d, p.id) ? ico("check", "visto") : "") + "</button>").join("") +
     "</div>" +
     '<div id="pasoBody">' + cuerpo + "</div>";
 
@@ -2581,8 +2722,8 @@ function navPasos(l, idPaso){
   const i = PASOS.findIndex(p => p.id === idPaso);
   const prev = PASOS[i-1], sig = PASOS[i+1];
   return '<div class="btn-row" style="margin-top:1.2rem">' +
-    (prev ? '<button class="btn btn-ghost" type="button" data-paso="' + prev.id + '">‹ ' + prev.nombre + "</button>" : "") +
-    (sig ? '<button class="btn btn-primary" type="button" data-paso="' + sig.id + '">' + sig.nombre + " ›</button>"
+    (prev ? '<button class="btn btn-ghost" type="button" data-paso="' + prev.id + '">' + prev.nombre + "</button>" : "") +
+    (sig ? '<button class="btn btn-primary" type="button" data-paso="' + sig.id + '">' + sig.nombre + ico("flecha") + "</button>"
          : '<button class="btn btn-primary" type="button" data-nav="plan">Volver al plan</button>') +
     "</div>";
 }
@@ -2617,18 +2758,18 @@ function tarjetaVocab(l){
     '<div aria-live="polite" class="sr-only">' + (revelada ? esc(v.w) + ": " + esc(v.t) : "") + "</div>" +
     (revelada
       ? '<div class="btn-row" style="margin-top:.8rem">' +
-          '<button class="btn btn-ok" type="button" data-accion="vocab-sabe">👍 La sé</button>' +
-          '<button class="btn btn-warn" type="button" data-accion="vocab-repasar">🔁 Repasar</button>' +
+          '<button class="btn btn-ok" type="button" data-accion="vocab-sabe">' + ico("check") + " La sé</button>" +
+          '<button class="btn btn-warn" type="button" data-accion="vocab-repasar">' + ico("repaso") + " Repasar</button>" +
         "</div>"
       : '<button class="btn btn-primary btn-block" style="margin-top:.8rem" type="button" data-accion="vocab-revelar">Mostrar traducción</button>') +
     '<div class="btn-row" style="margin-top:.6rem">' +
-      '<button class="btn btn-ghost btn-sm" type="button" data-accion="vocab-prev"' + (i === 0 ? " disabled" : "") + ">‹ Anterior</button>" +
-      '<button class="btn btn-ghost btn-sm" type="button" data-accion="vocab-next"' + (i >= total-1 ? " disabled" : "") + ">Siguiente ›</button>" +
+      '<button class="btn btn-ghost btn-sm" type="button" data-accion="vocab-prev"' + (i === 0 ? " disabled" : "") + ">Anterior</button>" +
+      '<button class="btn btn-ghost btn-sm" type="button" data-accion="vocab-next"' + (i >= total-1 ? " disabled" : "") + ">Siguiente" + ico("flecha") + "</button>" +
     "</div>" +
     (marcada ? '<p class="small center muted" style="margin-top:.5rem">Esta tarjeta está marcada como <b>' +
       (marcada === "sabe" ? "la sé" : "para repasar") + "</b>.</p>" : "") +
     (respondidas === total
-      ? '<div class="feedback ok" style="margin-top:.8rem"><b>¡Vocabulario terminado!</b> Marcaste las ' + total + " palabras del día.</div>"
+      ? '<div class="feedback ok" style="margin-top:.8rem"><b>' + ico("check") + ' ¡Vocabulario terminado!</b> Marcaste las ' + total + " palabras del día.</div>"
       : "");
 }
 function refrescarVocab(){
@@ -2648,7 +2789,7 @@ function marcarVocab(valor){
     const diaCompleto = completarPaso(l.dia, "vocab");
     vista.revelada = false;
     pintarLeccion();
-    if (diaCompleto) festejarDia(l.dia); else toast("Paso de vocabulario completado ✓");
+    if (diaCompleto) festejarDia(l.dia); else toast("Paso de vocabulario completado");
     return;
   }
   if (i < total - 1) vista.tarjeta = i + 1;
@@ -2693,7 +2834,8 @@ function bloquePregunta(d, tipo, i, e, prefijo){
         "<span>" + esc(o) + "</span></button>";
     }).join("") + "</div>" +
     (r ? '<div class="feedback ' + (r.elegida === e.correcta ? "ok" : "bad") + '">' +
-          "<b>" + (r.elegida === e.correcta ? "✓ Correcto" : "✗ Respuesta correcta: " + esc(e.opciones[e.correcta])) + "</b>" +
+          "<b>" + (r.elegida === e.correcta ? ico("check") + " Correcto"
+            : ico("equis") + " Respuesta correcta: " + esc(e.opciones[e.correcta])) + "</b>" +
           e.exp + "</div>" : "") +
     "</div>";
 }
@@ -2707,7 +2849,7 @@ function resumenEjercicios(l, tipo){
   if (resp.length < lista.length)
     return '<p class="small muted center">Respondidos ' + resp.length + " de " + lista.length + "</p>";
   return '<div class="feedback ' + (ok.length === lista.length ? "ok" : "bad") + '"><b>' +
-    (ok.length === lista.length ? "¡Perfecto! " : "") + "Resultado: " + ok.length + " de " + lista.length + " correctos.</b>" +
+    (ok.length === lista.length ? ico("check") + " ¡Perfecto! " : "") + "Resultado: " + ok.length + " de " + lista.length + " correctos.</b>" +
     (ok.length === lista.length
       ? "Puedes pasar al siguiente paso."
       : "Los que fallaste están guardados en la pantalla de <b>Repaso</b> para volver a intentarlos.") + "</div>";
@@ -2731,7 +2873,7 @@ function responder(clave, k){
     const paso = tipo === "g" ? "gramatica" : "lectura";
     const completo = completarPaso(d, paso);
     $$(".step-btn").forEach(b => { if (b.dataset.paso === paso) b.classList.add("done"); });
-    if (completo) festejarDia(d); else toast("Paso de " + (tipo === "g" ? "gramática" : "lectura") + " completado ✓");
+    if (completo) festejarDia(d); else toast("Paso de " + (tipo === "g" ? "gramática" : "lectura") + " completado");
   }
 }
 
@@ -2769,7 +2911,7 @@ function mostrarGlosa(k){
   $$('.kw[data-kw="' + k + '"]').forEach(b => b.classList.add("seen"));
   const caja = $("#glossbox");
   caja.innerHTML = "<span><b>" + esc(k) + "</b> = " + esc(g[k]) + "</span>" +
-    '<button type="button" class="gb-x" data-accion="cerrar-glosa" aria-label="Cerrar la traducción">\u2715</button>';
+    '<button type="button" class="gb-x" data-accion="cerrar-glosa" aria-label="Cerrar la traducción">' + ico("equis") + "</button>";
   caja.hidden = false;
 }
 
@@ -2881,7 +3023,7 @@ function pasoExamen(l){
         : "") +
       (previo
         ? '<div class="feedback ' + (previo.aprobado ? "ok" : "bad") + '"><b>' +
-          (previo.aprobado ? "✓ Aprobado" : "Último intento no aprobado") +
+          (previo.aprobado ? ico("check") + " Aprobado" : "Último intento no aprobado") +
           "</b>Mejor nota: <b>" + previo.mejor + " de " + previo.total + "</b> (" +
           Math.round(previo.mejor * 100 / previo.total) + "%) · " +
           plural(previo.intentos, "intento", "intentos") + " · " + esc(previo.fecha) + "</div>"
@@ -2901,7 +3043,7 @@ function pasoExamen(l){
     const aprobado = aciertos >= Math.ceil(ex.preguntas.length * EXAMEN_APROBADO);
     html += '<div class="card center">' +
       '<div class="nota ' + (aprobado ? "nota-ok" : "nota-bad") + '">' + aciertos + "<span>/" + ex.preguntas.length + "</span></div>" +
-      "<h2 style=\"margin:.6rem 0 .2rem\">" + (aprobado ? "¡Aprobado! 🎓" : "Casi: repasa y vuelve") + "</h2>" +
+      "<h2 style=\"margin:.6rem 0 .2rem\">" + (aprobado ? "¡Aprobado!" : "Casi: repasa y vuelve") + "</h2>" +
       '<p class="muted">Has acertado el ' + pct + "% de las preguntas.</p>" +
       (aprobado ? "" : '<p class="small muted">Necesitas ' + Math.ceil(ex.preguntas.length * EXAMEN_APROBADO) +
         " aciertos para aprobar. Lo que fallaste ya está en tu <b>Repaso</b>.</p>") +
@@ -2935,7 +3077,7 @@ function pasoExamen(l){
       }).join("") + "</div>" +
       (ex.enviado
         ? '<div class="feedback ' + (acierto ? "ok" : "bad") + '"><b>' +
-          (acierto ? "✓ Correcto" : (elegida === undefined ? "Sin responder. " : "") +
+          (acierto ? ico("check") + " Correcto" : ico("equis") + " " + (elegida === undefined ? "Sin responder. " : "") +
             "Respuesta correcta: " + esc(q.opciones[q.correcta])) + "</b>" +
           (q.meta.exp ? q.meta.exp : "") + "</div>"
         : "") +
@@ -3000,7 +3142,7 @@ function entregarExamen(){
   $("#pasoBody").innerHTML = pasoExamen(dia(vista.dia));
   $$(".step-btn").forEach(b => { if (b.dataset.paso === "examen" && aprobado) b.classList.add("done"); });
   window.scrollTo({top: 0});
-  toast(aprobado ? "🎓 ¡Examen aprobado! " + aciertos + "/" + total
+  toast(aprobado ? "¡Examen aprobado! " + aciertos + "/" + total
                  : "Examen entregado: " + aciertos + "/" + total);
 }
 
@@ -3076,7 +3218,7 @@ function pintarFinal(){
           : "") +
         (previo
           ? '<div class="feedback ' + (previo.aprobado ? "ok" : "bad") + '"><b>' +
-            (previo.aprobado ? "🎓 Aprobado" : "Último resultado") + "</b>Mejor nota: <b>" +
+            (previo.aprobado ? ico("check") + " Aprobado" : "Último resultado") + "</b>Mejor nota: <b>" +
             previo.mejor + " de " + previo.total + "</b> (" +
             Math.round(previo.mejor * 100 / previo.total) + "%) · " +
             plural(previo.intentos, "intento", "intentos") + " · " + esc(previo.fecha) + "</div>"
@@ -3110,7 +3252,7 @@ function pintarFinal(){
       '<div class="card center">' +
         '<div class="nota ' + (aprobado ? "nota-ok" : "nota-bad") + '">' + aciertos +
           "<span>/" + total + "</span></div>" +
-        '<h2 style="margin:.6rem 0 .2rem">' + (aprobado ? "🎓 ¡Examen final aprobado!" : "Aún no: repasa y vuelve") + "</h2>" +
+        '<h2 style="margin:.6rem 0 .2rem">' + (aprobado ? "¡Examen final aprobado!" : "Aún no: repasa y vuelve") + "</h2>" +
         '<p class="muted">Has acertado el ' + pct + "% de las " + total + " preguntas.</p>" +
         (aprobado
           ? '<p class="small muted">Terminaste ' + plural(diasHechos(), "día", "días") + " del plan y conoces " +
@@ -3162,7 +3304,7 @@ function pintarFinal(){
       }).join("") + "</div>" +
       (ex.enviado
         ? '<div class="feedback ' + (acierto ? "ok" : "bad") + '"><b>' +
-          (acierto ? "✓ Correcto" : (elegida === undefined ? "Sin responder. " : "") +
+          (acierto ? ico("check") + " Correcto" : ico("equis") + " " + (elegida === undefined ? "Sin responder. " : "") +
             "Respuesta correcta: " + esc(q.opciones[q.correcta])) + "</b>" +
           (q.meta.exp ? q.meta.exp : "") + "</div>"
         : "") +
@@ -3228,7 +3370,7 @@ function entregarFinal(){
   guardar();
   pintarFinal();
   window.scrollTo({top: 0});
-  toast(aprobado ? "🎓 ¡Examen final aprobado! " + aciertos + "/" + total
+  toast(aprobado ? "¡Examen final aprobado! " + aciertos + "/" + total
                  : "Examen final: " + aciertos + "/" + total + (mejora ? " (tu mejor nota)" : ""));
 }
 
@@ -3248,7 +3390,7 @@ function pasoEscritura(l){
         '<span class="small muted" id="guardadoInfo">' +
           (guardadoTxt ? "Guardado el " + esc(guardadoTxt.fecha) : "Sin guardar") + "</span></div>" +
       '<div class="btn-row" style="margin-top:.8rem">' +
-        '<button class="btn btn-ghost" type="button" data-accion="guardar-texto">💾 Guardar borrador</button>' +
+        '<button class="btn btn-ghost" type="button" data-accion="guardar-texto">' + ico("subir") + " Guardar borrador</button>" +
         '<button class="btn btn-primary" type="button" data-accion="terminar-texto">Terminar y ver el texto modelo</button>' +
       "</div>" +
     "</div>" +
@@ -3271,7 +3413,7 @@ function montarEscritura(l){
   const pinta = () => {
     const n = contarPalabras(ta.value);
     cont.textContent = n + (n === 1 ? " palabra" : " palabras") +
-      (n < l.escritura.minPalabras ? " · faltan " + (l.escritura.minPalabras - n) : " · suficiente ✓");
+      (n < l.escritura.minPalabras ? " · faltan " + (l.escritura.minPalabras - n) : " · ya es suficiente");
   };
   ta.addEventListener("input", pinta);
   pinta();
@@ -3286,7 +3428,7 @@ function guardarTexto(terminar){
   S.textos[l.dia] = { texto: txt, palabras: n, fecha: new Date().toLocaleDateString("es") };
   guardar();
   $("#guardadoInfo").textContent = "Guardado el " + S.textos[l.dia].fecha;
-  if (!terminar) { toast("Borrador guardado 💾"); return; }
+  if (!terminar) { toast("Borrador guardado"); return; }
   if (n < l.escritura.minPalabras) {
     toast("Guardado, pero faltan " + (l.escritura.minPalabras - n) + " palabras para completar el paso");
     return;
@@ -3295,11 +3437,11 @@ function guardarTexto(terminar){
   $("#modeloZone").innerHTML = bloqueModelo(l);
   $$(".step-btn").forEach(b => { if (b.dataset.paso === "escritura") b.classList.add("done"); });
   $("#modeloZone").scrollIntoView({behavior:"smooth", block:"start"});
-  if (completo) festejarDia(l.dia); else toast("Paso de escritura completado ✓");
+  if (completo) festejarDia(l.dia); else toast("Paso de escritura completado");
 }
 
 function festejarDia(d){
-  toast("🎉 ¡Día " + d + " completado! Racha: " + plural(rachaViva(), "día", "días"));
+  toast("¡Día " + d + " completado! Racha: " + plural(rachaViva(), "día", "días"));
 }
 
 /* ============================================================
@@ -3414,8 +3556,8 @@ function reproductorMazo(){
     '<div aria-live="polite" class="sr-only">' + (mazo.revelada ? esc(frente) + ": " + esc(dorso) : "") + "</div>" +
     (mazo.revelada
       ? '<div class="btn-row" style="margin-top:.8rem">' +
-          '<button class="btn btn-ok" type="button" data-accion="mazo-sabe">👍 La sé</button>' +
-          '<button class="btn btn-warn" type="button" data-accion="mazo-repasar">🔁 Repasar</button>' +
+          '<button class="btn btn-ok" type="button" data-accion="mazo-sabe">' + ico("check") + " La sé</button>" +
+          '<button class="btn btn-warn" type="button" data-accion="mazo-repasar">' + ico("repaso") + " Repasar</button>" +
         "</div>"
       : '<button class="btn btn-primary btn-block" style="margin-top:.8rem" type="button" data-accion="mazo-revelar">Mostrar traducción</button>') +
     '<button class="btn btn-ghost btn-sm btn-block" style="margin-top:.6rem" type="button" data-accion="mazo-salir">Terminar la sesión</button>';
@@ -3441,8 +3583,8 @@ function refrescarRepasoBody(){
 /* ---------- palabras marcadas ---------- */
 function cuerpoPalabras(palabras){
   if (!palabras.length) {
-    return '<div class="card empty"><span class="big" aria-hidden="true">✨</span>No tienes palabras pendientes. ' +
-      "Cuando marques una tarjeta como «Repasar», aparecerá aquí.</div>";
+    return '<div class="card empty">' + ico("brillo", "ic-xl") + "<span>No tienes palabras pendientes. " +
+      "Cuando marques una tarjeta como «Repasar», aparecerá aquí.</span></div>";
   }
   return palabras.map(p =>
     '<div class="card card-tight">' +
@@ -3453,15 +3595,15 @@ function cuerpoPalabras(palabras){
       "</div>" +
       '<p class="ex" style="font-family:var(--ff-read);font-style:italic;margin:.4rem 0 .1rem">“' + esc(p.item.e) + "”</p>" +
       '<p class="small muted" style="margin:0 0 .6rem">' + esc(p.item.et) + "</p>" +
-      '<button class="btn btn-ok btn-sm" type="button" data-accion="ya-la-se" data-clave="' + p.clave + '">👍 Ya la sé</button>' +
+      '<button class="btn btn-ok btn-sm" type="button" data-accion="ya-la-se" data-clave="' + p.clave + '">' + ico("check") + " Ya la sé</button>" +
     "</div>").join("");
 }
 
 /* ---------- ejercicios fallados ---------- */
 function cuerpoEjercicios(fallos){
   if (!fallos.length) {
-    return '<div class="card empty"><span class="big" aria-hidden="true">🎯</span>No hay ejercicios fallados. ' +
-      "Si fallas alguno en la lección o en un examen, podrás repetirlo aquí.</div>";
+    return '<div class="card empty">' + ico("diana", "ic-xl") + "<span>No hay ejercicios fallados. " +
+      "Si fallas alguno en la lección o en un examen, podrás repetirlo aquí.</span></div>";
   }
   return '<p class="small muted">Vuelve a intentarlo. Si aciertas, el ejercicio sale de la lista ' +
     "(tu porcentaje de aciertos no cambia).</p>" +
@@ -3480,7 +3622,8 @@ function bloqueRepaso(f){
     "</div>" +
     (estado !== undefined
       ? '<div class="feedback ' + (estado === f.ej.correcta ? "ok" : "bad") + '"><b>' +
-        (estado === f.ej.correcta ? "✓ Correcto, este sale del repaso" : "✗ Respuesta correcta: " + esc(f.ej.opciones[f.ej.correcta])) +
+        (estado === f.ej.correcta ? ico("check") + " Correcto, este sale del repaso"
+          : ico("equis") + " Respuesta correcta: " + esc(f.ej.opciones[f.ej.correcta])) +
         "</b>" + f.ej.exp + "</div>" +
         (estado === f.ej.correcta ? "" :
          '<button class="btn btn-ghost btn-sm" style="margin-top:.6rem" type="button" data-accion="reintentar" data-clave="' + f.clave + '">Intentar de nuevo</button>')
@@ -3498,7 +3641,7 @@ function responderRepaso(clave, k){
     guardar();
     const nodo = $('[data-rq="' + clave + '"]');
     if (nodo) nodo.outerHTML = bloqueRepaso(f);
-    toast("¡Correcto! Sale de la lista de repaso ✓");
+    toast("¡Correcto! Sale de la lista de repaso");
     setTimeout(() => { if (vista.seccion === "repaso" && repasoTab === "ejercicios") pintarRepaso(); }, 1400);
   } else {
     const nodo = $('[data-rq="' + clave + '"]');
@@ -3525,24 +3668,24 @@ function pintarProgreso(){
     "</div>" +
     '<div class="stats" style="margin-top:.7rem">' +
       '<div class="stat"><span class="n">' + examenesAprobados() + "/" + CURSO.length +
-        '</span><span class="l">🎓 Exámenes aprobados</span></div>' +
+        '</span><span class="l">' + ico("examen") + " Exámenes aprobados</span></div>" +
       '<div class="stat"><span class="n">' + (notaMedia() === null ? "—" : notaMedia() + "%") +
         '</span><span class="l">Nota media</span></div>' +
     "</div>" +
     '<div style="margin-top:.7rem">' +
       (S.examenFinal
         ? '<div class="stat" style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">' +
-          '<span class="n" style="font-size:1.3rem">' + (S.examenFinal.aprobado ? "🎓 " : "") +
+          '<span class="n" style="font-size:1.3rem">' + (S.examenFinal.aprobado ? ico("medalla") + " " : "") +
           S.examenFinal.mejor + "/" + S.examenFinal.total + "</span>" +
           '<span class="l" style="flex:1">Examen final · ' +
           (S.examenFinal.aprobado ? "aprobado" : "sin aprobar") + " · " +
           plural(S.examenFinal.intentos, "intento", "intentos") + "</span>" +
           '<button class="btn btn-sm btn-ghost" type="button" data-accion="final-abrir">Abrir</button></div>'
-        : '<button class="btn btn-ghost btn-block btn-sm" type="button" data-accion="final-abrir">🎓 Hacer el examen final de los ' +
+        : '<button class="btn btn-ghost btn-block btn-sm" type="button" data-accion="final-abrir">' + ico("examen") + " Hacer el examen final de los " +
           CURSO.length + " días</button>") +
     "</div>" +
-    '<p class="small muted" style="margin:.8rem 0 0">🔥 Racha actual: <b>' + plural(rachaViva(), "día", "días") +
-      '</b> · 🔁 Por repasar: <b>' + plural(st.porRepasar, "palabra", "palabras") +
+    '<p class="small muted" style="margin:.8rem 0 0">' + ico("racha") + " Racha actual: <b>" + plural(rachaViva(), "día", "días") +
+      "</b> · " + ico("repaso") + " Por repasar: <b>" + plural(st.porRepasar, "palabra", "palabras") +
       "</b> y <b>" + plural(erroresRepaso().length, "ejercicio", "ejercicios") + "</b></p></div>";
 
   html += '<h2 style="margin-top:1.3rem">Comparar tu escritura</h2>';
@@ -3560,17 +3703,17 @@ function pintarProgreso(){
       '<p class="small muted center">Diferencia: <b>' + (t7.palabras - t1.palabras >= 0 ? "+" : "") +
         (t7.palabras - t1.palabras) + " palabras</b> entre el primer texto y el último.</p>";
   } else {
-    html += '<div class="card empty"><span class="big" aria-hidden="true">📝</span>' +
+    html += '<div class="card empty">' + ico("texto", "ic-xl") + "<span>" +
       "Guarda el texto de <b>dos días distintos</b> y aquí verás el primero y el último, uno al lado del otro." +
       '<p class="small" style="margin-top:.6rem">' +
         (guardados.length ? "Llevas 1 texto guardado (día " + guardados[0] + "). Falta al menos uno más."
-                          : "Todavía no has guardado ningún texto.") + "</p></div>";
+                          : "Todavía no has guardado ningún texto.") + "</p></span></div>";
   }
 
   html += '<h2 style="margin-top:1.4rem">Todos tus textos</h2>';
   const claves = Object.keys(S.textos).map(Number).sort((a,b) => a-b);
   if (!claves.length) {
-    html += '<div class="card empty"><span class="big" aria-hidden="true">✍️</span>Todavía no has guardado ningún texto.</div>';
+    html += '<div class="card empty">' + ico("escritura", "ic-xl") + "<span>Todavía no has guardado ningún texto.</span></div>";
   } else {
     html += claves.map(d =>
       '<details class="card"><summary style="cursor:pointer;font-weight:650">Día ' + d + " · " +
@@ -3582,7 +3725,7 @@ function pintarProgreso(){
   html += '<div class="card" style="margin-top:1.6rem">' +
     '<p class="eyebrow">Zona de reinicio</p>' +
     '<p class="small muted">Borra todo tu progreso y empieza el plan desde cero. Se pedirá confirmación.</p>' +
-    '<button class="btn btn-danger btn-block" type="button" data-accion="reiniciar">🗑️ Reiniciar mi progreso</button>' +
+    '<button class="btn btn-danger btn-block" type="button" data-accion="reiniciar">' + ico("borrar") + " Reiniciar mi progreso</button>" +
     "</div>" +
     '<p class="small muted center" style="margin-top:1rem">' +
       (Store.disponible ? "Tu progreso se guarda solo en este navegador." : "Sin almacenamiento: el progreso no se conservará al recargar.") + "</p>";
@@ -3621,7 +3764,7 @@ document.addEventListener("click", function(ev){
     case "terminar-texto":guardarTexto(true); break;
     case "ya-la-se":
       S.vocab[t.dataset.clave] = "sabe"; guardar(); pintarRepaso();
-      toast("Palabra movida a «la sé» 👍");
+      toast("Palabra movida a «la sé»");
       break;
     case "reintentar":
       if (S.repasoTmp) delete S.repasoTmp[t.dataset.clave];
@@ -3653,6 +3796,7 @@ document.addEventListener("click", function(ev){
     case "nube-registrar": {
       const email = ($("#nbEmail").value || "").trim();
       const pass = $("#nbPass").value || "";
+      nube.email = email;
       if (!validaCorreo(email)) { nube.error = true; nube.mensaje = "Escribe un correo válido."; refrescarCuenta(); break; }
       if (pass.length < 6) { nube.error = true; nube.mensaje = "La contraseña debe tener al menos 6 caracteres."; refrescarCuenta(); break; }
       const crear = t.dataset.accion === "nube-registrar";
@@ -3662,6 +3806,7 @@ document.addEventListener("click", function(ev){
     }
     case "nube-recuperar": {
       const email = ($("#nbEmail").value || "").trim();
+      nube.email = email;
       if (!validaCorreo(email)) { nube.error = true; nube.mensaje = "Escribe primero tu correo arriba."; refrescarCuenta(); break; }
       conNube(() => recuperar(email), "Si ese correo tiene cuenta, te llegará un enlace para cambiar la contraseña.");
       break;
@@ -3739,25 +3884,40 @@ $("#cdOk").addEventListener("click", function(){
   toast("Progreso reiniciado. ¡A empezar de nuevo!");
 });
 
-/* guardar antes de cerrar, por si quedó algo pendiente */
-window.addEventListener("beforeunload", () => { clearTimeout(guardadoPendiente); Store.escribir(S); });
+/* Guardar antes de que la página desaparezca. "beforeunload" no es fiable en
+   móviles (iOS no lo dispara al cerrar la pestaña), así que se usan también
+   "pagehide" y el cambio de visibilidad, que sí llegan. */
+function guardarYa(){
+  clearTimeout(guardadoPendiente);
+  Store.escribir(S);
+}
+window.addEventListener("pagehide", guardarYa);
+window.addEventListener("beforeunload", guardarYa);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") guardarYa(); });
 
 /* arranque */
 vista.dia = primerDiaPendiente();
 pintarNav();
-ir("inicio", {});
+if (nubeActiva()) sesion = leerSesion();
+ir(requiereAcceso() ? "acceso" : "inicio", {});
 
 /* si había sesión guardada, se comprueba contra la nube sin molestar */
 if (nubeActiva()) {
-  sesion = leerSesion();
   if (sesion) {
     (async () => {
       try {
         const t = await tokenValido();
-        if (!t) { refrescarCuenta(); return; }
+        if (!t) {
+          /* el servidor rechazó la sesión guardada: de vuelta a la portada */
+          nube.error = true; nube.mensaje = "Tu sesión caducó. Vuelve a entrar.";
+          ir("acceso", {});
+          return;
+        }
         if (!sesion.listo) await sincronizarAlEntrar();
         else await revisarAlVolver();
-      } catch(e){ /* sin conexión: la app sigue funcionando con lo local */ }
+      } catch(e){ /* sin conexión: se sigue con la sesión guardada y lo local */ }
+      if (requiereAcceso()) { ir("acceso", {}); nube.error = true;
+        nube.mensaje = "Tu sesión caducó. Vuelve a entrar."; refrescarCuenta(); return; }
       if (vista.seccion === "progreso") refrescarCuenta();
       if (nube.conflicto) toast("Hay una copia más reciente en la nube. Míralo en Progreso.");
     })();

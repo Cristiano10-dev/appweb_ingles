@@ -46,6 +46,21 @@ Para publicar una versión nueva: haz push y vuelve a desplegar el Worker
 cambiando la constante `SHA` por el commit nuevo. `/estado` dice qué versión
 está publicada y si ya está guardada.
 
+## Entrada con cuenta
+
+La app está detrás de una portada: sin iniciar sesión no se ve el contenido. Quien
+ya tiene la sesión guardada entra directo, sin esperar al servidor, y puede estudiar
+aunque se quede sin conexión; solo se vuelve a pedir la contraseña si el servidor
+rechaza la sesión.
+
+## Aspecto
+
+Sin emojis: los iconos son SVG propios de trazo, definidos en `ICONOS` y pintados
+con `ico(nombre)`, que heredan el color del texto. La paleta es papel cálido con
+tinta casi negra y un solo acento; los títulos y las cifras van en serif y la
+interfaz en la tipografía del sistema. Todo el texto pasa 4.5:1 de contraste en
+los dos modos.
+
 ## Cuenta y copia en la nube (Supabase)
 
 En **Progreso** puedes crear una cuenta con correo y contraseña para que el
