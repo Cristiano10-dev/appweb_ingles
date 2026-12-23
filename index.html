@@ -272,6 +272,95 @@ html[data-theme="dark"] .btn:hover{filter:brightness(1.12)}
 .flash .ex{font-family:var(--ff-read);font-size:1.05rem;color:var(--text-soft);font-style:italic}
 .flash .ex-tr{font-size:.9rem;color:var(--text-soft)}
 
+/* ============================================================
+   DIAGRAMAS DE GRAMÁTICA
+   Piezas reutilizables para explicar con dibujo en vez de párrafo.
+   ============================================================ */
+.diag{
+  background:var(--bg-soft);border:1px solid var(--line);
+  border-radius:var(--r-m);padding:.9rem .85rem;margin:0 0 1rem;
+}
+.diag h4{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--text-soft);margin:0 0 .75rem}
+.diag .pie{font-size:.85rem;color:var(--text-soft);margin:.7rem 0 0}
+.diag code{font-family:var(--ff-read);font-style:italic;font-size:1em;background:none}
+
+/* Línea de tiempo */
+.cinta{position:relative;padding:1.4rem 0 .4rem}
+.cinta::before{content:"";position:absolute;left:0;right:0;top:1.75rem;height:2px;background:var(--line-strong)}
+.cinta-fila{position:relative;display:flex;justify-content:space-between;gap:.4rem}
+.hito{position:relative;flex:1;text-align:center;font-size:.8rem;color:var(--text-soft);padding-top:1.1rem}
+.hito::before{content:"";position:absolute;top:-.35rem;left:50%;transform:translateX(-50%);
+  width:11px;height:11px;border-radius:50%;background:var(--bg-elev);border:2px solid var(--text)}
+.hito b{display:block;font-family:var(--ff-read);font-size:1rem;color:var(--text);font-weight:600;margin-top:.15rem}
+.hito.suave::before{border-color:var(--line-strong)}
+
+/* Dos reglas enfrentadas con su tramo de tiempo */
+.tramos{display:grid;gap:.75rem}
+.tramo{display:grid;grid-template-columns:7.5rem 1fr;gap:.6rem;align-items:center;font-size:.85rem}
+.tramo .et{font-weight:650;color:var(--text)}
+.tramo .via{position:relative;height:26px;background:var(--bg-elev);border:1px solid var(--line);border-radius:var(--r-pill)}
+.tramo .punto{position:absolute;top:50%;transform:translate(-50%,-50%);width:13px;height:13px;
+  border-radius:50%;background:var(--bad)}
+.tramo .rango{position:absolute;top:50%;transform:translateY(-50%);height:13px;border-radius:var(--r-pill);background:var(--ok)}
+.tramo .ahora{position:absolute;right:.4rem;top:50%;transform:translateY(-50%);font-size:.68rem;color:var(--text-soft)}
+
+/* Frase por bloques */
+.frasediag{display:flex;flex-wrap:wrap;gap:.35rem;align-items:stretch;margin-bottom:.5rem}
+.bq{border-radius:var(--r-s);padding:.4rem .6rem;font-family:var(--ff-read);font-size:1.02rem;
+  border:1px solid transparent;line-height:1.2}
+.bq i{display:block;font-family:var(--ff);font-style:normal;font-size:.62rem;letter-spacing:.08em;
+  text-transform:uppercase;opacity:.75;margin-top:.15rem}
+.bq-s{background:var(--primary-soft);color:var(--text)}
+.bq-v{background:var(--ok-soft);color:var(--ok)}
+.bq-o{background:var(--accent-soft);color:var(--accent)}
+.bq-t{background:var(--warn-soft);color:var(--warn)}
+.mal{color:var(--bad);font-family:var(--ff-read);font-size:.95rem}
+.mal s{opacity:.8}
+
+/* Tabla mínima */
+.tabla2{width:100%;border-collapse:collapse;font-size:.92rem}
+.tabla2 td{padding:.32rem .5rem;border-bottom:1px solid var(--line)}
+.tabla2 tr:last-child td{border-bottom:0}
+.tabla2 td:first-child{color:var(--text-soft);width:40%}
+.tabla2 b{font-family:var(--ff-read);font-size:1.05rem}
+
+/* Dos columnas enfrentadas */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.vs>div{background:var(--bg-elev);border:1px solid var(--line);border-radius:var(--r-s);padding:.6rem}
+.vs h5{margin:0 0 .35rem;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-soft);font-weight:600}
+.vs p{margin:0;font-family:var(--ff-read);font-size:.98rem}
+.vs .mini{font-family:var(--ff);font-size:.8rem;color:var(--text-soft);margin-top:.3rem}
+
+/* Escalera para comparativos */
+.escalera{display:flex;align-items:flex-end;gap:.5rem;height:92px}
+.escalon{flex:1;background:var(--primary-soft);border-radius:var(--r-s) var(--r-s) 0 0;
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:.35rem;
+  font-family:var(--ff-read);font-size:.9rem;color:var(--text)}
+.escalon.e2{background:var(--accent-soft);color:var(--accent)}
+.escalon.e3{background:var(--ok-soft);color:var(--ok)}
+
+/* Giro de la pasiva */
+.giro{display:grid;gap:.5rem}
+.giro .linea{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;font-family:var(--ff-read);font-size:1rem}
+.giro .flecha{color:var(--text-soft);font-family:var(--ff)}
+
+@media (max-width:359px){
+  .vs{grid-template-columns:1fr}
+  .tramo{grid-template-columns:1fr;gap:.25rem}
+}
+
+details.mas{margin-top:.2rem}
+details.mas summary{
+  cursor:pointer;font-weight:600;font-size:.92rem;color:var(--text-soft);
+  padding:.5rem 0;list-style:none;display:flex;align-items:center;gap:.4rem;min-height:40px;
+}
+details.mas summary::-webkit-details-marker{display:none}
+details.mas summary::before{content:"+";font-size:1.05rem;line-height:1}
+details[open].mas summary::before{content:"−"}
+details.mas summary:hover{color:var(--text)}
+details.mas p:first-of-type{margin-top:.2rem}
+
 /* Ejercicios */
 .q{border:1px solid var(--line);border-radius:var(--r-m);padding:.9rem;margin-bottom:.8rem;background:var(--bg-elev)}
 .q .qt{font-weight:650;margin-bottom:.6rem}
@@ -511,6 +600,7 @@ dialog::backdrop{background:rgba(5,10,18,.55)}
   <section class="screen" id="screen-prueba" aria-labelledby="t-prueba" tabindex="-1" hidden></section>
   <section class="screen" id="screen-bienvenida" aria-labelledby="t-bienvenida" tabindex="-1" hidden></section>
   <section class="screen" id="screen-panel" aria-labelledby="t-panel" tabindex="-1" hidden></section>
+  <section class="screen" id="screen-corto" aria-labelledby="t-corto" tabindex="-1" hidden></section>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -572,6 +662,7 @@ const CURSO = [
   ],
   gramatica: {
     titulo: "to be (ser / estar) y there is / there are (hay)",
+    diagrama: '<h4>El verbo to be de un vistazo</h4><table class="tabla2"><tr><td>I</td><td><b>am</b></td></tr><tr><td>he / she / it</td><td><b>is</b></td></tr><tr><td>you / we / they</td><td><b>are</b></td></tr></table><div class="vs" style="margin-top:.7rem"><div><h5>una cosa</h5><p>there <b>is</b> a table</p></div><div><h5>varias</h5><p>there <b>are</b> two tables</p></div></div>',
     explicacion: [
       "En inglés, <b>to be</b> significa <b>ser</b> y también <b>estar</b>. Cambia de forma según la persona: <b>I am</b> (yo soy/estoy), <b>he / she / it is</b> (él, ella, eso es/está), <b>you / we / they are</b> (tú, nosotros, ellos son/están).",
       "Para negar, se añade <b>not</b> después del verbo: <i>I am not tired</i> (no estoy cansado). Para preguntar, el verbo va primero: <i>Are you a student?</i> (¿eres estudiante?).",
@@ -665,6 +756,7 @@ const CURSO = [
   ],
   gramatica: {
     titulo: "Present simple: la -s de he, she, it",
+    diagrama: '<h4>Dónde cae la -s</h4><table class="tabla2"><tr><td>I / you / we / they</td><td><b>work</b></td></tr><tr><td>he / she / it</td><td><b>works</b></td></tr></table><p class="pie">En negativo la -s vuelve al auxiliar: <code>he doesn’t work</code>, nunca <code>doesn’t works</code>.</p>',
     explicacion: [
       "El presente simple sirve para hablar de rutinas y de cosas que son siempre verdad: <i>I work</i>, <i>you work</i>, <i>we work</i>, <i>they work</i>.",
       "La única diferencia importante: con <b>he, she, it</b> el verbo lleva <b>-s</b> al final. <i>He works</i>, <i>she studies</i>, <i>it starts</i>. Los verbos terminados en -o, -ch, -sh, -ss llevan <b>-es</b>: <i>he goes</i>, <i>she watches</i>. Si termina en consonante + y, cambia a <b>-ies</b>: <i>study → studies</i>.",
@@ -947,6 +1039,7 @@ const CURSO = [
   ],
   gramatica: {
     titulo: "Preguntas con wh-, preposiciones in / on / at y comparativos",
+    diagrama: '<h4>in, on, at: de lo amplio a lo exacto</h4><table class="tabla2"><tr><td>in — lo amplio</td><td><b>in May · in the morning · in Lima</b></td></tr><tr><td>on — el día o la superficie</td><td><b>on Monday · on the table</b></td></tr><tr><td>at — el punto exacto</td><td><b>at seven · at home · at the gym</b></td></tr></table><p class="pie">Cuanto más exacto es el sitio o la hora, más corta la palabra: in → on → at.</p>',
     explicacion: [
       "Las <b>preguntas con wh-</b> siguen este orden: palabra wh- + auxiliar + sujeto + verbo. <i>Where <b>do you</b> live?</i>, <i>What time <b>does the gym</b> open?</i>, <i>Why <b>is</b> the plan cheaper?</i> Con el verbo to be no hace falta auxiliar.",
       "Preposiciones de <b>tiempo</b>: <b>in</b> para meses, años y partes del día (<i>in January, in the morning</i>); <b>on</b> para días y fechas (<i>on Monday, on the weekend</i>); <b>at</b> para horas exactas y «at night» (<i>at seven, at night</i>).",
@@ -1141,6 +1234,7 @@ const CURSO = [
   ],
   gramatica: {
     titulo: "Repaso: los tres tiempos y las estructuras de la semana",
+    diagrama: '<h4>Los tres tiempos</h4><div class="cinta"><div class="cinta-fila"><span class="hito suave">antes<b>I worked</b></span><span class="hito">hoy<b>I work</b></span><span class="hito suave">después<b>I will work</b></span></div></div>',
     explicacion: [
       "<b>Presente</b>: rutinas y cosas siempre verdaderas. <i>I work / he works</i>. Negación y pregunta con do / does. Recuerda la -s de he, she, it.",
       "<b>Pasado</b>: lo que ya terminó. Regulares con -ed (<i>worked</i>), irregulares de memoria (<i>went, ate, took, wrote, sent</i>). Negación y pregunta con did + verbo simple. El verbo to be usa was / were.",
@@ -1236,6 +1330,7 @@ const CURSO = [
   ],
   gramatica: {
     titulo: "Present continuous: lo que pasa en este momento",
+    diagrama: '<h4>Rutina o ahora mismo</h4><div class="vs"><div><h5>todos los días</h5><p>I <b>work</b> at eight</p><p class="mini">presente simple</p></div><div><h5>en este momento</h5><p>I <b>am working</b> now</p><p class="mini">am/is/are + verbo-ing</p></div></div><p class="pie">Si aparece <code>now</code>, <code>at the moment</code> o <code>Look!</code>, casi siempre es continuo.</p>',
     explicacion: [
       "El <b>presente continuo</b> sirve para lo que ocurre <b>ahora</b>. Se forma con <b>am / is / are + verbo terminado en -ing</b>: <i>I am writing</i>, <i>she is working</i>, <i>they are waiting</i>.",
       "Reglas de ortografía del -ing: si el verbo termina en -e muda, se quita la e (<i>write → writing</i>, <i>smile → smiling</i>); si termina en una vocal corta + consonante, se dobla la consonante (<i>run → running</i>, <i>sit → sitting</i>).",
@@ -1329,6 +1424,7 @@ const CURSO = [
   ],
   gramatica: {
     titulo: "Contables e incontables: a / an, some / any, much / many",
+    diagrama: '<h4>Lo que se cuenta y lo que no</h4><div class="vs"><div><h5>contables</h5><p>an egg · two eggs</p><p class="mini">how <b>many</b> · a <b>few</b> · some / any</p></div><div><h5>incontables</h5><p>rice · water · money</p><p class="mini">how <b>much</b> · a <b>little</b> · nunca con -s</p></div></div><p class="pie">Para contarlos hace falta un envase: <code>two kilos of rice</code>.</p>',
     explicacion: [
       "Hay palabras <b>contables</b> (se pueden contar: <i>one egg, two eggs</i>) e <b>incontables</b> (no se cuentan de uno en uno: <i>water, rice, sugar, money</i>). Los incontables no tienen plural: nunca se dice <i>two rices</i>, sino <i>two kilos of rice</i>.",
       "<b>a / an</b> solo va con contables en singular: <i>a bottle</i>, <i>an egg</i> (se usa <b>an</b> antes de sonido de vocal). <b>The</b> se usa cuando ya sabemos de qué cosa hablamos: <i>I bought an onion. <b>The</b> onion was very big.</i>",
@@ -1610,6 +1706,7 @@ const CURSO = [
   ],
   gramatica: {
     titulo: "Superlativos, adverbios de modo y too / enough",
+    diagrama: '<h4>Un escalón más</h4><div class="escalera"><div class="escalon" style="height:40%">cheap</div><div class="escalon e2" style="height:68%">cheaper than</div><div class="escalon e3" style="height:100%">the cheapest</div></div><p class="pie">Corto: -er / the -est. Largo: more … than / the most … Irregulares: good → better → the best.</p>',
     explicacion: [
       "El <b>superlativo</b> dice que algo es el máximo del grupo. Con adjetivos cortos: <b>the</b> + adjetivo + <b>-est</b> (<i>the oldest, the biggest, the cheapest</i>). Con adjetivos largos: <b>the most</b> + adjetivo (<i>the most beautiful, the most important</i>). Irregulares: good → <b>the best</b>, bad → <b>the worst</b>.",
       "No hay que confundirlo con el comparativo del día 5: <i>cheaper <b>than</b></i> compara dos cosas; <i><b>the</b> cheapest</i> señala una entre todas.",
@@ -1703,6 +1800,7 @@ const CURSO = [
   ],
   gramatica: {
     titulo: "Orden de las palabras, puntuación y errores típicos",
+    diagrama: '<h4>El orden no se mueve</h4><div class="frasediag"><span class="bq bq-s">She<i>sujeto</i></span><span class="bq bq-v">studies<i>verbo</i></span><span class="bq bq-o">English<i>objeto</i></span><span class="bq bq-t">every day<i>cuándo</i></span></div><p class="mal"><s>She studies every day English</s> — el tiempo no se mete en medio</p><p class="mal"><s>Studies English every day</s> — el sujeto nunca se quita</p>',
     explicacion: [
       "El orden normal en inglés es <b>sujeto + verbo + objeto</b>, y casi no se mueve: <i>She studies English every day.</i> La expresión de tiempo va al final o al principio, nunca entre el verbo y el objeto: <i>Every day she studies English</i> sí, <i>She studies every day English</i> no.",
       "El <b>sujeto nunca se omite</b>, aunque en español sí: se dice <i><b>It</b> is raining</i> y <i><b>I</b> am tired</i>, no <i>Is raining</i> ni <i>Am tired</i>. El adjetivo va <b>delante</b> del sustantivo: <i>a <b>red</b> car</i>, no <i>a car red</i>.",
@@ -1895,6 +1993,7 @@ const CURSO = [
   ],
   gramatica: {
     titulo: "Present perfect y pasado simple: cuál usar",
+    diagrama: '<h4>El mismo pasado, contado de dos maneras</h4><div class="tramos"><div class="tramo"><span class="et">Past simple</span><span class="via"><i class="punto" style="left:28%"></i><span class="ahora">ahora</span></span></div><div class="tramo"><span class="et">Present perfect</span><span class="via"><i class="rango" style="left:28%;right:3.4rem"></i><span class="ahora">ahora</span></span></div></div><div class="vs" style="margin-top:.7rem"><div><h5>un punto cerrado</h5><p>I worked there <b>in 2019</b></p><p class="mini">lleva fecha, ya terminó</p></div><div><h5>un tramo que llega a hoy</h5><p>I have worked here <b>since 2019</b></p><p class="mini">sin fecha o sigue abierto</p></div></div>',
     explicacion: [
       "Los dos hablan del pasado, pero responden a preguntas distintas. El <b>pasado simple</b> cuenta algo <b>cerrado, con su momento</b>: <i>I worked there <b>in 2019</b></i>, <i>she called me <b>yesterday</b></i>. Si la frase lleva o sugiere cuándo pasó, va pasado simple.",
       "El <b>present perfect</b> (have/has + participio) conecta el pasado con <b>ahora</b>: una experiencia sin fecha (<i>I have worked in three countries</i>), algo que empezó antes y <b>sigue</b> (<i>I have worked here since 2019</i>) o un resultado que todavía importa (<i>I have lost my keys</i>: aún no las tengo).",
@@ -2100,6 +2199,7 @@ const CURSO = [
   ],
   gramatica: {
     titulo: "Condicionales 2 y 3: lo imaginario y lo imposible",
+    diagrama: '<h4>Lo imaginario y lo que ya no se puede cambiar</h4><div class="vs"><div><h5>2.º · hoy, poco probable</h5><p>If I <b>had</b> time, I <b>would</b> read</p><p class="mini">pasado simple → would + verbo</p></div><div><h5>3.º · ya pasó</h5><p>If I <b>had had</b> time, I <b>would have</b> read</p><p class="mini">had + participio → would have + participio</p></div></div><p class="mal" style="margin-top:.6rem"><s>If I would have known…</s> — dentro del if nunca va would</p>',
     explicacion: [
       "El <b>segundo condicional</b> habla de algo <b>imaginario o poco probable ahora</b>: <b>if</b> + pasado simple, y en la otra parte <b>would</b> + verbo. <i>If I had more time, I would read more.</i> No es pasado de verdad: el verbo en pasado solo marca que es hipotético. Con el verbo to be se usa <b>were</b> para todas las personas en lenguaje cuidado: <i>If I <b>were</b> you…</i>",
       "El <b>tercer condicional</b> habla de lo que <b>ya no se puede cambiar</b>: <b>if</b> + had + participio, y en la otra parte <b>would have</b> + participio. <i>If they had asked earlier, I would have accepted.</i> Se usa para arrepentirse, explicar o reprochar.",
@@ -2202,6 +2302,7 @@ const CURSO = [
   ],
   gramatica: {
     titulo: "La pasiva: be + participio",
+    diagrama: '<h4>La frase se da la vuelta</h4><div class="giro"><div class="linea"><span class="bq bq-s">The baker<i>quién</i></span><span class="bq bq-v">bakes<i>acción</i></span><span class="bq bq-o">the bread<i>qué</i></span></div><div class="linea"><span class="flecha">↓ si lo que importa es el pan, no el panadero</span></div><div class="linea"><span class="bq bq-o">The bread<i>qué</i></span><span class="bq bq-v">is baked<i>be + participio</i></span><span class="bq bq-s">(by the baker)<i>opcional</i></span></div></div>',
     explicacion: [
       "La pasiva se usa cuando <b>importa más la acción que quien la hace</b>: en procesos, normas, noticias y textos técnicos. Se forma con el verbo <b>to be</b> en el tiempo que toque + <b>participio</b>: <i>the bags <b>are packed</b></i> (presente), <i>the order <b>was shipped</b></i> (pasado), <i>the room <b>will be cleaned</b></i> (futuro), <i>the machine <b>has been repaired</b></i> (present perfect).",
       "Quien hace la acción se puede añadir con <b>by</b>, pero muchas veces se omite justo porque no interesa: <i>The bags are packed <b>by hand</b></i>, <i>The letter was written <b>by my sister</b></i>, frente a <i>The shop was closed in 2020</i> (no decimos quién la cerró).",
@@ -2304,6 +2405,7 @@ const CURSO = [
   ],
   gramatica: {
     titulo: "Estilo indirecto: say, tell, ask y el verbo que retrocede",
+    diagrama: '<h4>El verbo retrocede un paso</h4><table class="tabla2"><tr><td>“I <b>am</b> tired”</td><td>She said she <b>was</b> tired</td></tr><tr><td>“I <b>work</b> here”</td><td>He said he <b>worked</b> there</td></tr><tr><td>“I <b>will</b> call”</td><td>She said she <b>would</b> call</td></tr><tr><td>“I <b>have</b> paid”</td><td>He said he <b>had</b> paid</td></tr></table><p class="pie"><code>tell</code> siempre lleva a quién: <code>he told me</code>. <code>say</code> no lo lleva.</p>',
     explicacion: [
       "Al contar lo que alguien dijo, el verbo <b>retrocede un paso</b> en el tiempo: presente → pasado, pasado → pasado perfecto, will → would, can → could, must → had to. <i>\"I am tired\" → She said she <b>was</b> tired.</i> <i>\"I will call\" → He said he <b>would</b> call.</i>",
       "<b>Say</b> y <b>tell</b> no son intercambiables: <i>say</i> va sin persona o con <i>to</i> (<i>he said that…</i>, <i>he said to me</i>), y <i>tell</i> siempre lleva a quién (<i>he <b>told me</b> that…</i>). Nunca <i>he said me</i>.",
@@ -2676,6 +2778,7 @@ const CURSO = [
   ],
   gramatica: {
     titulo: "El plural, a / an y el orden del adjetivo",
+    diagrama: '<h4>Una o varias</h4><table class="tabla2"><tr><td>una</td><td><b>a</b> car · <b>an</b> apple</td></tr><tr><td>varias</td><td>two car<b>s</b> · three apple<b>s</b></td></tr></table><div class="frasediag" style="margin-top:.7rem"><span class="bq bq-t">a red<i>color</i></span><span class="bq bq-o">car<i>cosa</i></span></div><p class="mal"><s>a car red</s> — el color va delante y nunca lleva -s</p>',
     explicacion: [
       "Para decir que hay <b>más de uno</b>, en inglés se añade una <b>-s</b> al final, igual que en español: <i>one car</i> → <i>two car<b>s</b></i>, <i>one letter</i> → <i>three letter<b>s</b></i>. Si la palabra termina en -s, -ch, -sh o -x, se añade <b>-es</b>: <i>bus → buses</i>.",
       "Para decir <b>un</b> o <b>una</b> se usa <b>a</b>: <i>a man</i>, <i>a car</i>. Pero si la palabra empieza por sonido de vocal (a, e, i, o, u), se usa <b>an</b>: <i>an apple</i>, <i>an hour</i>. Es solo para que suene bien.",
@@ -2754,6 +2857,7 @@ const CURSO = [
   ],
   gramatica: {
     titulo: "am, is, are: el verbo más usado del inglés",
+    diagrama: '<h4>El verbo to be de un vistazo</h4><table class="tabla2"><tr><td>I</td><td><b>am</b></td></tr><tr><td>he / she / it</td><td><b>is</b></td></tr><tr><td>you / we / they</td><td><b>are</b></td></tr></table><div class="vs" style="margin-top:.7rem"><div><h5>una cosa</h5><p>there <b>is</b> a table</p></div><div><h5>varias</h5><p>there <b>are</b> two tables</p></div></div>',
     explicacion: [
       "En español decimos «yo soy» y «yo estoy». En inglés es <b>la misma palabra</b>: el verbo <b>to be</b>. Solo cambia la forma según quién habla: <b>I am</b>, <b>you are</b>, <b>he is</b>, <b>she is</b>, <b>it is</b>, <b>we are</b>, <b>they are</b>.",
       "Es obligatorio decir quién: en español puedes decir «soy Ana», pero en inglés <b>nunca se quita el I</b>. Se dice <i><b>I am</b> Ana</i>, nunca <i>am Ana</i>.",
@@ -2916,6 +3020,7 @@ const CURSO = [
   ],
   gramatica: {
     titulo: "Sujeto, verbo y objeto: el orden no se mueve",
+    diagrama: '<h4>El orden no se mueve</h4><div class="frasediag"><span class="bq bq-s">She<i>sujeto</i></span><span class="bq bq-v">studies<i>verbo</i></span><span class="bq bq-o">English<i>objeto</i></span><span class="bq bq-t">every day<i>cuándo</i></span></div><p class="mal"><s>She studies every day English</s> — el tiempo no se mete en medio</p><p class="mal"><s>Studies English every day</s> — el sujeto nunca se quita</p>',
     explicacion: [
       "Una frase en inglés se arma casi siempre igual: <b>quién + qué hace + qué cosa</b>. <i><b>I</b> (quién) <b>drink</b> (qué hace) <b>water</b> (qué cosa).</i> En español movemos las palabras con libertad; en inglés ese orden <b>no se mueve</b>.",
       "El tiempo y el lugar van <b>al final</b>, o al principio, pero nunca entre el verbo y la cosa: se dice <i>I read books <b>every day</b></i> o <i><b>Every day</b> I read books</i>, pero nunca <i>I read every day books</i>.",
@@ -3119,7 +3224,7 @@ const SECCIONES = [
   {id:"repaso",   ico:"repaso",   nombre:"Repaso"},
   {id:"progreso", ico:"progreso", nombre:"Progreso"}
 ];
-const PANTALLAS = SECCIONES.map(s => s.id).concat(["final", "acceso", "prueba", "bienvenida", "panel"]);
+const PANTALLAS = SECCIONES.map(s => s.id).concat(["final", "acceso", "prueba", "bienvenida", "panel", "corto"]);
 const EXAMEN_FINAL_PREGUNTAS = 30;
 const dia = n => CURSO[n-1];
 /* Rutas: los días 1-14 son la base; los que lleven ruta:"avanzado" van aparte. */
@@ -3778,7 +3883,164 @@ function ir(seccion, opciones){
 function pintar(){
   ({inicio:pintarInicio, plan:pintarPlan, leccion:pintarLeccion, repaso:pintarRepaso,
     progreso:pintarProgreso, final:pintarFinal, acceso:pintarAcceso,
-    prueba:pintarPrueba, bienvenida:pintarBienvenida, panel:pintarPanel})[vista.seccion]();
+    prueba:pintarPrueba, bienvenida:pintarBienvenida, panel:pintarPanel,
+    corto:pintarCorto})[vista.seccion]();
+}
+
+/* ============================================================
+   MODO CORTO
+   Para el día que se llega cansado: ocho tarjetas y tres ejercicios,
+   unos cinco minutos. No miente diciendo que terminaste la lección,
+   pero sí cuenta para la racha, porque estudiar es estudiar.
+   ============================================================ */
+const CORTO_TARJETAS = 8, CORTO_EJERCICIOS = 3;
+let corto = null;   // {items, i, revelada, respuestas, sabidas, aciertos}
+
+function armarCorto(){
+  const items = [];
+  /* Tarjetas: primero lo que marcó para repasar, luego lo que no ha visto. */
+  const paraRepasar = listaRepaso().map(x => ({tipo:"carta", clave:x.clave, v:x.item, d:x.d}));
+  const sinVer = [];
+  const d = primerDiaPendiente();
+  const orden = misDias().slice();
+  const iActual = orden.findIndex(l => l.dia === d);
+  if (iActual > 0) orden.unshift.apply(orden, orden.splice(iActual, 1));
+  orden.forEach(l => l.vocab.forEach((v, i) => {
+    const clave = l.dia + ":" + i;
+    if (!S.vocab[clave]) sinVer.push({tipo:"carta", clave:clave, v:v, d:l.dia});
+  }));
+  /* Primero lo que pidió repasar, y solo se rellena con lo nuevo si falta. */
+  barajar(paraRepasar).slice(0, CORTO_TARJETAS).forEach(x => items.push(x));
+  if (items.length < CORTO_TARJETAS) {
+    barajar(sinVer.slice(0, 40)).slice(0, CORTO_TARJETAS - items.length).forEach(x => items.push(x));
+  }
+
+  /* Ejercicios: los fallados primero; si no hay, los del día en curso. */
+  const ejs = [];
+  erroresRepaso().forEach(f => ejs.push({tipo:"ej", clave:f.clave, ej:f.ej, d:f.d}));
+  misDias().forEach(l => l.gramatica.ejercicios.forEach((e, i) => {
+    const clave = l.dia + ":g:" + i;
+    if (!S.ejercicios[clave]) ejs.push({tipo:"ej", clave:clave, ej:e, d:l.dia});
+  }));
+  barajar(ejs.slice(0, 20)).slice(0, CORTO_EJERCICIOS).forEach(x => items.push(x));
+
+  return items;
+}
+function empezarCorto(){
+  const items = armarCorto();
+  if (!items.length) { toast("No queda nada suelto que repasar: entra en una lección."); return; }
+  corto = { items: items, i: 0, revelada: false, respuestas: {}, sabidas: 0, aciertos: 0 };
+  medir("corto_abre", {total: items.length});
+  ir("corto", {});
+}
+function avanzarCorto(){
+  corto.i++;
+  corto.revelada = false;
+  if (corto.i >= corto.items.length) {
+    const hoy = hoyISO();
+    const yaContaba = S.racha.ultima === hoy;
+    registrarRacha();
+    guardar();
+    medir("corto_termina", {n: corto.sabidas + corto.aciertos, total: corto.items.length});
+    corto.fin = true;
+    corto.sumoRacha = !yaContaba;
+  }
+  pintarCorto();
+  window.scrollTo({top:0});
+}
+function responderCorto(i, k){
+  if (!corto || corto.respuestas[i] !== undefined) return;
+  const it = corto.items[i];
+  corto.respuestas[i] = k;
+  if (k === it.ej.correcta) {
+    corto.aciertos++;
+    if (S.ejercicios[it.clave]) S.ejercicios[it.clave].superado = true;
+    if (S.fallosExamen) delete S.fallosExamen[it.clave];
+  } else if (!S.ejercicios[it.clave]) {
+    S.fallosExamen = S.fallosExamen || {};
+    S.fallosExamen[it.clave] = true;
+  }
+  guardar();
+  pintarCorto();
+}
+function pintarCorto(){
+  const z = $("#screen-corto");
+  if (!corto) { ir("inicio", {}); return; }
+
+  if (corto.fin) {
+    z.innerHTML = '<p class="eyebrow">Sesión corta</p>' +
+      '<h1 id="t-corto">Listo por hoy</h1>' +
+      '<div class="card center">' +
+        '<div class="nota nota-ok">' + (corto.sabidas + corto.aciertos) +
+          "<span>/" + corto.items.length + "</span></div>" +
+        '<p class="muted" style="margin-top:.8rem">' +
+          plural(corto.sabidas, "palabra repasada", "palabras repasadas") + " y " +
+          plural(corto.aciertos, "ejercicio acertado", "ejercicios acertados") + ".</p>" +
+        (corto.sumoRacha
+          ? '<p class="small"><span class="chip chip-ok">' + ico("racha") + " Racha de " +
+            plural(rachaViva(), "día", "días") + "</span></p>"
+          : '<p class="small muted">Tu racha de hoy ya estaba guardada.</p>') +
+        '<p class="small muted">Esto no completa la lección del día, pero cuenta: ' +
+        "mejor cinco minutos que nada.</p>" +
+        '<div class="btn-row" style="margin-top:.8rem">' +
+          '<button class="btn btn-primary" type="button" data-accion="continuar">Seguir con la lección</button>' +
+          '<button class="btn btn-ghost" type="button" data-nav="inicio">Dejarlo aquí</button>' +
+        "</div></div>";
+    return;
+  }
+
+  const it = corto.items[corto.i];
+  const n = corto.items.length;
+  let cuerpo;
+  if (it.tipo === "carta") {
+    cuerpo = '<div class="flash">' +
+      '<span class="word">' + esc(it.v.w) + "</span>" +
+      (corto.revelada
+        ? '<span class="tr">' + esc(it.v.t) + "</span>" +
+          '<p class="ex" style="margin:.4rem 0 0">“' + esc(it.v.e) + "”</p>" +
+          '<p class="ex-tr" style="margin:0">' + esc(it.v.et) + "</p>"
+        : '<p class="muted small" style="margin:0">¿Recuerdas qué significa?</p>') +
+      "</div>" +
+      (corto.revelada
+        ? '<div class="btn-row" style="margin-top:.8rem">' +
+            '<button class="btn btn-ok" type="button" data-accion="corto-sabe">' + ico("check") + " La sé</button>" +
+            '<button class="btn btn-warn" type="button" data-accion="corto-repasar">' + ico("repaso") + " Repasar</button>" +
+          "</div>"
+        : '<button class="btn btn-primary btn-block" style="margin-top:.8rem" type="button" data-accion="corto-revelar">Mostrar traducción</button>');
+  } else {
+    const elegida = corto.respuestas[corto.i];
+    cuerpo = '<div class="q" data-cq="' + corto.i + '">' +
+      '<p class="qt"><span class="chip" style="margin-right:.4rem">' + esc(etiquetaDia(it.d)) + "</span><br>" +
+        esc(it.ej.q).replace(/___/g, '<span class="gap">____</span>') + "</p>" +
+      '<div class="opts">' + it.ej.opciones.map(function(o, k){
+        let cls = "opt";
+        if (elegida !== undefined) {
+          if (k === it.ej.correcta) cls += " is-ok";
+          else if (elegida === k) cls += " is-bad";
+        }
+        return '<button type="button" class="' + cls + '" data-co="' + corto.i + "|" + k + '"' +
+          (elegida !== undefined ? " disabled" : "") + ">" +
+          '<span class="mark" aria-hidden="true">' + String.fromCharCode(65+k) + "</span><span>" +
+          esc(o) + "</span></button>";
+      }).join("") + "</div>" +
+      (elegida !== undefined
+        ? '<div class="feedback ' + (elegida === it.ej.correcta ? "ok" : "bad") + '"><b>' +
+          (elegida === it.ej.correcta ? ico("check") + " Correcto"
+            : ico("equis") + " Respuesta correcta: " + esc(it.ej.opciones[it.ej.correcta])) + "</b>" +
+          it.ej.exp + "</div>" +
+          '<button class="btn btn-primary btn-block" style="margin-top:.8rem" type="button" data-accion="corto-siguiente">Siguiente</button>'
+        : "") +
+      "</div>";
+  }
+
+  z.innerHTML = '<p class="eyebrow">Sesión corta · unos 5 minutos</p>' +
+    '<h1 id="t-corto">Cinco minutos</h1>' +
+    '<div class="card-tight" style="margin-bottom:.9rem">' +
+      '<div class="bar"><i style="width:' + Math.round(corto.i * 100 / n) + '%"></i></div>' +
+      '<p class="small muted center" style="margin:.4rem 0 0">' + (corto.i + 1) + " de " + n +
+      " · " + (it.tipo === "carta" ? "palabra" : "ejercicio") + "</p></div>" +
+    cuerpo +
+    '<button class="btn btn-plano btn-block" style="margin-top:.8rem" type="button" data-nav="inicio">Dejarlo para luego</button>';
 }
 
 /* ============================================================
@@ -4222,6 +4484,9 @@ function pintarInicio(){
       "</div>" : "") +
 
     (todo && !dExamen ? "" :
+    '<button class="btn btn-ghost btn-block" style="margin-bottom:.6rem" type="button" data-accion="corto-abrir">' +
+      ico("racha") + " Hoy solo tengo 5 minutos</button>" +
+
     '<button class="btn btn-primary btn-block" type="button" data-accion="continuar">' +
       (todo ? "Repasar el día " + misDias()[misDias().length-1].dia
             : (hechosHoy ? "Continuar el día " + d : "Empezar el día " + d)) + "</button>") +
@@ -4314,7 +4579,7 @@ function pintarLeccion(){
   const cuerpo = render(l);
 
   $("#screen-leccion").innerHTML =
-    '<p class="eyebrow">' + etiquetaDia(d) + " de " + totalDias() + " · " + esc(RUTAS[rutaDe(l)].nombre) + "</p>" +
+    '<p class="eyebrow">' + etiquetaDia(d) + " de " + diasDeRuta(rutaDe(l)).length + "</p>" +
     '<h1 id="t-leccion">' + esc(l.titulo) + "</h1>" +
     '<div class="steps" role="tablist" aria-label="Pasos de la lección">' +
       PASOS.map(p =>
@@ -4418,9 +4683,18 @@ function marcarVocab(valor){
 /* ---------- paso 2: gramática ---------- */
 function pasoGramatica(l){
   const g = l.gramatica;
+  /* El diagrama primero y solo dos párrafos a la vista: el resto, plegado.
+     Quien llega cansado no debería encontrarse un muro de texto. */
+  const visibles = g.explicacion.slice(0, 2);
+  const resto = g.explicacion.slice(2);
   return '<p class="eyebrow">Paso 2 · Gramática</p>' +
     '<div class="card"><h2>' + esc(g.titulo) + "</h2>" +
-      g.explicacion.map(p => "<p>" + p + "</p>").join("") +
+      (g.diagrama ? '<div class="diag">' + g.diagrama + "</div>" : "") +
+      visibles.map(p => "<p>" + p + "</p>").join("") +
+      (resto.length
+        ? "<details class=\"mas\"><summary>Más detalle (" + resto.length + ")</summary>" +
+          resto.map(p => "<p>" + p + "</p>").join("") + "</details>"
+        : "") +
     "</div>" +
     '<div class="card"><p class="eyebrow">Tres ejemplos</p>' +
       g.ejemplos.map(e =>
@@ -5392,7 +5666,7 @@ function pintarProgreso(){
    EVENTOS (delegación)
    ============================================================ */
 document.addEventListener("click", function(ev){
-  const t = ev.target.closest("[data-nav],[data-dia],[data-paso],[data-accion],[data-resp],[data-rep],[data-kw],[data-ex],[data-fx],[data-pr],[data-rtab]");
+  const t = ev.target.closest("[data-nav],[data-dia],[data-paso],[data-accion],[data-resp],[data-rep],[data-kw],[data-ex],[data-fx],[data-pr],[data-co],[data-rtab]");
   if (!t) return;
 
   if (t.dataset.nav)  { ir(t.dataset.nav, {}); return; }
@@ -5404,6 +5678,7 @@ document.addEventListener("click", function(ev){
   if (t.dataset.ex)   { const p = t.dataset.ex.split("|"); responderExamen(+p[0], +p[1]); return; }
   if (t.dataset.fx)   { const p = t.dataset.fx.split("|"); responderFinal(+p[0], +p[1]); return; }
   if (t.dataset.pr)   { const p = t.dataset.pr.split("|"); responderPrueba(+p[0], +p[1]); return; }
+  if (t.dataset.co)   { const p = t.dataset.co.split("|"); responderCorto(+p[0], +p[1]); return; }
   if (t.dataset.rtab) { repasoTab = t.dataset.rtab; pintarRepaso(); return; }
 
   switch (t.dataset.accion) {
@@ -5436,6 +5711,13 @@ document.addEventListener("click", function(ev){
       toast("Ahora sigues la " + RUTAS[r].nombre.toLowerCase() + ".");
       break;
     }
+    case "corto-abrir":    empezarCorto(); break;
+    case "corto-revelar":  corto.revelada = true; pintarCorto(); break;
+    case "corto-sabe":
+      S.vocab[corto.items[corto.i].clave] = "sabe"; corto.sabidas++; guardar(); avanzarCorto(); break;
+    case "corto-repasar":
+      S.vocab[corto.items[corto.i].clave] = "repasar"; guardar(); avanzarCorto(); break;
+    case "corto-siguiente": avanzarCorto(); break;
     case "panel-abrir":    datosPanel = null; ir("panel", {}); break;
     case "panel-recargar": datosPanel = null; pintarPanel(); break;
     case "prueba-abrir":   empezarPrueba(); break;

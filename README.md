@@ -92,6 +92,20 @@ tinta casi negra y un solo acento; los títulos y las cifras van en serif y la
 interfaz en la tipografía del sistema. Todo el texto pasa 4.5:1 de contraste en
 los dos modos.
 
+## Sesión corta y diagramas
+
+En el inicio hay un botón de **"Hoy solo tengo 5 minutos"**: ocho tarjetas (primero
+las que marcó para repasar) y tres ejercicios (primero los fallados), uno a uno.
+No marca ningún paso como hecho, porque sería mentira, pero **sí suma racha**: el
+día que alguien llega cansado, cinco minutos valen más que abandonar.
+
+La gramática ya no es un muro de texto. Quince días llevan un **diagrama** en
+`gramatica.diagrama` (línea de tiempo, frase por bloques de color, tablas,
+escalera de comparativos, el giro de la pasiva), se ven solo los dos primeros
+párrafos y el resto queda plegado en "Más detalle". Los diagramas son HTML con
+clases reutilizables (`.cinta`, `.tramos`, `.frasediag`, `.vs`, `.tabla2`,
+`.escalera`, `.giro`), así que añadir uno nuevo no necesita imágenes.
+
 ## Medición
 
 La app anota en la tabla `public.eventos` qué se usa: cuándo se abre, qué día y
